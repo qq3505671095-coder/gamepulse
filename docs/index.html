@@ -9,9 +9,9 @@
   <meta property="og:description" content="6 款游戏、每日 08:15 官方快照、公告分类与 14 天观察期规则；样本不足时明确不输出趋势结论。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f2c4c'/%3E%3Cpath d='M8 34h12l5-12 7 24 6-18 5 8h13' stroke='%23f5b041' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/style.css">
-  <link rel="stylesheet" href="assets/brief.css">
+  <link rel="stylesheet" href="assets/workbench.css">
 </head>
-<body id="top">
+<body id="top" data-app="gamepulse">
   <header class="topbar">
     <div class="topbar-inner wrap">
       <a class="brand" href="#top" aria-label="GamePulse 首页">
@@ -19,22 +19,44 @@
         <span class="brand-name">GamePulse</span>
         <span class="brand-sub">Steam 热度与版本动态雷达</span>
       </a>
-      <nav class="nav" aria-label="主导航">
+      <div class="topbar-context"><span>Workspaces</span><span>/</span><b>GamePulse</b></div>
+      <div class="topbar-actions">
+        <button class="cmd-trigger" type="button" aria-label="快速跳转到分析视图"><span>快速跳转</span><kbd>Ctrl K</kbd></button>
+        <a class="gh" href="https://github.com/qq3505671095-coder/gamepulse" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wb-shell">
+    <aside class="wb-sidebar" aria-label="分析工作区">
+      <p class="side-label">Explorer</p>
+      <nav class="nav side-nav" aria-label="主导航">
         <button data-tab="overview" class="active">总览</button>
         <button data-tab="games">游戏</button>
         <button data-tab="method">公告与方法</button>
       </nav>
-      <a class="gh" href="https://github.com/qq3505671095-coder/gamepulse" target="_blank" rel="noopener">GitHub ↗</a>
-    </div>
-  </header>
-
+      <div class="side-context">
+        <h4>监测上下文</h4>
+        <dl>
+          <div><dt>数据源</dt><dd>Valve API</dd></div>
+          <div><dt>游戏</dt><dd>6 款</dd></div>
+          <div><dt>采集</dt><dd>每日 08:15</dd></div>
+          <div><dt>观察期</dt><dd>14 天</dd></div>
+        </dl>
+      </div>
+      <div class="side-bottom">
+        <a href="https://github.com/qq3505671095-coder/gamepulse/blob/main/DECISION_BRIEF.md" target="_blank" rel="noopener">一页决策简报 ↗</a>
+        <a href="https://github.com/qq3505671095-coder/gamepulse/blob/main/docs/weekly.md" target="_blank" rel="noopener">自动周报 ↗</a>
+        <a href="https://github.com/qq3505671095-coder/gamepulse/blob/main/README.md" target="_blank" rel="noopener">方法与复现说明 ↗</a>
+      </div>
+    </aside>
   <main>
     <section class="decision-shell">
       <div class="wrap decision">
         <div class="decision-main">
           <p class="decision-code">CASE 04 / LIVE MONITORING</p>
           <p class="decision-source">Valve 官方 API · 每日 08:15（北京时间）· 6 款 Steam 游戏</p>
-          <h1>现在能说，<br>游戏热度在变吗？</h1>
+          <h1>现在能说，游戏热度在变吗？</h1>
           <p class="decision-answer"><span class="answer-label">当前结论</span><span id="decisionState">正在读取最新观察期状态…</span> 在累计满 14 天前，这里只记录时间点快照与公告分类，<strong>不输出涨跌、异常波动或公告事件效应</strong>。</p>
           <div class="decision-actions">
             <button class="btn primary" data-goto="overview">查看当前数据</button>
@@ -133,6 +155,7 @@
       </div>
     </section>
   </main>
+  </div>
 
   <footer>
     <div class="foot wrap">
@@ -141,5 +164,6 @@
     </div>
   </footer>
   <script src="assets/app.js"></script>
+  <script src="assets/workbench.js"></script>
 </body>
 </html>

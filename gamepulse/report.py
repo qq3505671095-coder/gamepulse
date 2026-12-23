@@ -382,7 +382,7 @@ def build_readme(data: dict[str, Any]) -> str:
         "- **公告分类**：标题优先的关键词规则，分为版本更新 / 活动 / 赛事 / 补偿 / 维护 / 反作弊 / 其他，并汇总最近 30 天信号数量。",
         "- **公告前后初筛**：快照满 14 天后，对版本/活动/赛事公告比较公告前后各 3 个自然日的快照均值；未满 14 天显示“观察中”。",
         "- **运营动作映射**：达到观察门槛后，把待复查信号映射到验证动作、负责人和观察指标；观察期内不据此下结论。",
-        "- 看板三页：总览 / 游戏 / 公告与方法；数据质量检查、指标口径、周报与 Markdown 报告；移动端适配。",
+        "- 工作区：总览 / 游戏 / 公告与方法；侧边 Explorer、`Ctrl/Cmd+K` 快速跳转、数据质量检查、指标口径、周报与 Markdown 报告；移动端适配。",
         "- SQL 指标视图与查询示例（`sql/`），`python -m gamepulse sql` 一键跑通并输出校验结果。",
         "",
         "## 看板与报告",
@@ -501,7 +501,6 @@ def write_outputs(data: dict[str, Any]) -> dict[str, str]:
     docs_assets.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(WEB_DIR / "index.html", html_path)
     shutil.copyfile(WEB_DIR / "assets" / "style.css", docs_assets / "style.css")
-    shutil.copyfile(WEB_DIR / "assets" / "brief.css", docs_assets / "brief.css")
     shutil.copyfile(WEB_DIR / "assets" / "app.js", docs_assets / "app.js")
     markdown_path.write_text(markdown, encoding="utf-8")
     weekly_path.write_text(weekly, encoding="utf-8")
