@@ -117,6 +117,10 @@ class DashboardUpgradeTests(unittest.TestCase):
         search = json.loads((ROOT / "docs" / "data" / "search-index.json").read_text(encoding="utf-8"))
         self.assertGreaterEqual(search["total"], 90)
         self.assertIn("gamepulse:game:730", {row["id"] for row in search["records"]})
+        from gamepulse.search_index import build_records
+        self.assertEqual(len(build_records(json.loads((ROOT / "docs" / "data.json").read_text(encoding="utf-8")))), search["total"])
+        self.assertNotIn("DECISION_BRIEF.md", html)
+        self.assertNotIn("portfolio.github.io", html)
         self.assertIn("尚不足以下趋势或事件结论", (ROOT / "DECISION_BRIEF.md").read_text(encoding="utf-8"))
         self.assertIn("decisionState", app)
         self.assertTrue((ROOT / "GLOSSARY.md").exists())

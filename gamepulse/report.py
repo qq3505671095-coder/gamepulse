@@ -292,7 +292,7 @@ def build_html(data: dict[str, Any]) -> str:
       <div class="stat"><b>{data['stats']['news_items']}</b><span>官方公告</span></div>
       <div class="stat"><b>{_esc(data['stats']['latest_snapshot_date'] or '—')}</b><span>最新快照日期</span></div>
     </div>
-    <div class="meta">生成时间：{_esc(data['generated_at'])}（UTC） · 本项目为个人作品集演示，不代表 Valve 官方数据口径。</div>
+    <div class="meta">生成时间：{_esc(data['generated_at'])}（UTC） · 公开数据监测项目，不代表 Valve 官方数据口径。</div>
   </header>
   {''.join(cards_html)}
   <footer class="foot">
@@ -360,13 +360,12 @@ def build_readme(data: dict[str, Any]) -> str:
         "> 当样本不足时，系统应该拒绝给出趋势结论。本项目记录 6 款 Steam 游戏的官方时间点在线、周榜与公告，并明确展示哪些问题现在还不能判断。",
         "",
         "- 在线看板：https://qq3505671095-coder.github.io/gamepulse/",
-        "- 一页决策简报：https://github.com/qq3505671095-coder/gamepulse/blob/main/DECISION_BRIEF.md",
         "- 代码仓库：https://github.com/qq3505671095-coder/gamepulse",
         "- 本周周报：`reports/weekly_<ISO周>.md`（页面顶部“本周运营周报”也可打开）",
         "",
         "## 是什么 / 不是什么",
         "",
-        "**这是**一个带观察期门槛的公开信号监测案例，重点证明采样口径、数据新鲜度与判断纪律。"
+        "**这是**一个带观察期门槛的公开信号监测项目，重点证明采样口径、数据新鲜度与判断纪律。"
         "**这不是**已经验证的热度预测模型、DAU 面板或公告因果效应评估；当前时间跨度不足以支持趋势结论。",
         "",
         "## 当前证据状态",
@@ -434,16 +433,9 @@ def build_readme(data: dict[str, Any]) -> str:
         "- 公告分类是关键词规则（标题优先、正文前 300 字），可能有漏判/误判；公告前后初筛未控制周末与叠加活动，不是因果结论。",
         "- SteamCharts 是第三方统计，仅作历史背景。",
         "",
-        "## 作品集导航",
-        "",
-        "- [GoalScope · 足球 xG 与球探分析](https://github.com/qq3505671095-coder/goalscope)",
-        "- [ShopOps · 电商履约与订单风险分析](https://github.com/qq3505671095-coder/shopops)",
-        "- [IncrementLab · 增量营销与预算策略评估](https://github.com/qq3505671095-coder/incrementlab)",
-        "- [作品集入口页](https://qq3505671095-coder.github.io/portfolio/)",
-        "",
         "## 数据来源与限制",
         "",
-        "- Valve Steam Web API（官方）；SteamCharts（第三方历史背景）；仅作个人作品集演示，不代表 Valve 官方口径。",
+        "- Valve Steam Web API（官方）；SteamCharts（第三方历史背景）；公开数据监测展示，不代表 Valve 官方口径。",
         "- 完整注意事项见 `HANDOFF.md` 与看板“公告与方法”。",
         "",
         "---",

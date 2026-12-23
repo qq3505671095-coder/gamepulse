@@ -19,7 +19,7 @@
         <span class="brand-name">GamePulse</span>
         <span class="brand-sub">Steam 热度与版本动态雷达</span>
       </a>
-      <div class="topbar-context"><span>Workspaces</span><span>/</span><b>GamePulse</b></div>
+      <div class="topbar-context"><span>Project</span><span>/</span><b>GamePulse</b></div>
       <div class="topbar-actions">
         <button class="cmd-trigger" type="button" aria-label="搜索项目中的真实数据"><span>搜索数据</span><kbd>Ctrl K</kbd></button>
         <a class="gh" href="https://github.com/qq3505671095-coder/gamepulse" target="_blank" rel="noopener">GitHub ↗</a>
@@ -45,7 +45,6 @@
         </dl>
       </div>
       <div class="side-bottom">
-        <a href="https://github.com/qq3505671095-coder/gamepulse/blob/main/DECISION_BRIEF.md" target="_blank" rel="noopener">一页决策简报 ↗</a>
         <a href="https://github.com/qq3505671095-coder/gamepulse/blob/main/docs/weekly.md" target="_blank" rel="noopener">自动周报 ↗</a>
         <a href="https://github.com/qq3505671095-coder/gamepulse/blob/main/README.md" target="_blank" rel="noopener">方法与复现说明 ↗</a>
       </div>
@@ -54,18 +53,17 @@
     <section class="decision-shell">
       <div class="wrap decision">
         <div class="decision-main">
-          <p class="decision-code">CASE 04 / LIVE MONITORING</p>
+          <p class="decision-code">STEAM / LIVE MONITORING</p>
           <p class="decision-source">Valve 官方 API · 每日 08:15（北京时间）· 6 款 Steam 游戏</p>
           <h1>现在能说，游戏热度在变吗？</h1>
           <p class="decision-answer"><span class="answer-label">当前结论</span><span id="decisionState">正在读取最新观察期状态…</span> 在累计满 14 天前，这里只记录时间点快照与公告分类，<strong>不输出涨跌、异常波动或公告事件效应</strong>。</p>
           <div class="decision-actions">
             <button class="btn primary" data-goto="overview">查看当前数据</button>
             <button class="btn" data-goto="method">查看判断规则</button>
-            <a href="https://github.com/qq3505671095-coder/gamepulse/blob/main/DECISION_BRIEF.md" target="_blank" rel="noopener">一页决策简报 ↗</a>
           </div>
         </div>
         <aside class="decision-board">
-          <div class="board-status"><span>证据判断</span><span class="evidence-badge pending">当前不足以判断</span></div>
+          <div class="board-status"><span>观察状态</span><span class="evidence-badge pending">仍在观察期</span></div>
           <dl>
             <div><dt>现在能做什么</dt><dd>检查数据新鲜度、采集稳定性和公告分类；把待验证问题写成明确假设。</dd></div>
             <div><dt>现在不能做什么</dt><dd>不能把当前在线当 DAU，不能把不同采集时刻的差值包装成日环比或趋势。</dd></div>
@@ -121,6 +119,7 @@
 
     <section class="stats wrap" id="statStrip" aria-label="核心指标"></section>
 
+    <section class="wb-explorer wrap" id="wbExplorer" aria-label="搜索项目数据"></section>
     <section class="workspace wrap" id="workspace">
       <div class="section-head">
         <div><div class="eyebrow" id="paneKicker">WORKSPACE</div><h2 id="paneTitle">今日观察</h2></div>
@@ -159,8 +158,8 @@
 
   <footer>
     <div class="foot wrap">
-      <div>GamePulse · 数据：Valve Steam Web API（官方）+ SteamCharts（第三方历史背景）· 仅作个人作品集演示</div>
-      <div>作品集：<a href="https://qq3505671095-coder.github.io/goalscope/" target="_blank" rel="noopener">GoalScope</a> · <a href="https://qq3505671095-coder.github.io/shopops/" target="_blank" rel="noopener">ShopOps</a> · <a href="https://qq3505671095-coder.github.io/incrementlab/" target="_blank" rel="noopener">IncrementLab</a> · <a href="https://qq3505671095-coder.github.io/portfolio/" target="_blank" rel="noopener">全部作品</a></div>
+      <div>GamePulse · 数据：Valve Steam Web API（官方）+ SteamCharts（第三方历史背景）· 公开数据监测展示</div>
+      <div><a href="https://github.com/qq3505671095-coder/gamepulse" target="_blank" rel="noopener">源代码与复现说明 ↗</a> &nbsp;·&nbsp; 林存哲 · 2026</div>
     </div>
   </footer>
   <script src="assets/app.js"></script>
