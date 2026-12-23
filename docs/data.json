@@ -1,6 +1,6 @@
 {
   "title": "GamePulse · Steam 游戏热度与版本动态雷达",
-  "generated_at": "2026-12-22T15:39:51+00:00",
+  "generated_at": "2026-12-23T07:07:51+00:00",
   "games": [
     {
       "app_id": 730,
@@ -8,12 +8,12 @@
       "name": "Counter-Strike 2",
       "short_name": "CS2",
       "snapshot": {
-        "snapshot_date": "2026-12-22",
-        "captured_at": "2026-12-22T15:38:40+00:00",
-        "player_count": 1099316
+        "snapshot_date": "2026-12-23",
+        "captured_at": "2026-12-23T07:07:46+00:00",
+        "player_count": 583893
       },
-      "current_players": 1099316,
-      "current_vs_30d_pct": 41.52137967755274,
+      "current_players": 583893,
+      "current_vs_30d_pct": -24.832038336506244,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 776784.4,
@@ -128,10 +128,10 @@
         }
       ],
       "ranking": {
-        "snapshot_date": "2026-12-21",
+        "snapshot_date": "2026-12-22",
         "rank": 1,
         "last_week_rank": 1,
-        "peak_in_game": 1182415
+        "peak_in_game": 1211235
       },
       "ranking_text": "第 1 名（与上周持平）",
       "news": [
@@ -224,12 +224,12 @@
       "name": "Dota 2",
       "short_name": "Dota 2",
       "snapshot": {
-        "snapshot_date": "2026-12-22",
-        "captured_at": "2026-12-22T15:38:40+00:00",
-        "player_count": 760519
+        "snapshot_date": "2026-12-23",
+        "captured_at": "2026-12-23T07:07:46+00:00",
+        "player_count": 369317
       },
-      "current_players": 760519,
-      "current_vs_30d_pct": 26.008636238873528,
+      "current_players": 369317,
+      "current_vs_30d_pct": -38.80871942734888,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 603545.14,
@@ -344,10 +344,10 @@
         }
       ],
       "ranking": {
-        "snapshot_date": "2026-12-21",
+        "snapshot_date": "2026-12-22",
         "rank": 2,
         "last_week_rank": 2,
-        "peak_in_game": 774961
+        "peak_in_game": 766594
       },
       "ranking_text": "第 2 名（与上周持平）",
       "news": [
@@ -440,12 +440,12 @@
       "name": "Apex Legends",
       "short_name": "Apex",
       "snapshot": {
-        "snapshot_date": "2026-12-22",
-        "captured_at": "2026-12-22T15:38:40+00:00",
-        "player_count": 137166
+        "snapshot_date": "2026-12-23",
+        "captured_at": "2026-12-23T07:07:46+00:00",
+        "player_count": 78981
       },
-      "current_players": 137166,
-      "current_vs_30d_pct": 42.12343599565151,
+      "current_players": 78981,
+      "current_vs_30d_pct": -18.164478818566177,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 96511.88,
@@ -560,13 +560,23 @@
         }
       ],
       "ranking": {
-        "snapshot_date": "2026-12-21",
+        "snapshot_date": "2026-12-22",
         "rank": 8,
         "last_week_rank": 8,
-        "peak_in_game": 194982
+        "peak_in_game": 197101
       },
       "ranking_text": "第 8 名（与上周持平）",
       "news": [
+        {
+          "gid": "1852363463753330",
+          "title": "Apex Legends™ End of Year Sale",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463753330",
+          "author": "Electronic Arts",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-23T00:24:59+00:00",
+          "contents": "From December 22 - January 5, enjoy limited-time discounts on bundles and more. Check out the End of Year Sale for Apex Packs (not available in all territories) and Bundles including Legendary skins for Loba “Foxy Fatale,” Conduit “Cottontail,” Ballistic “Silver Fox,” and more.Drop in to Apex Legends™ and visit the Store tab today.",
+          "is_update": 0
+        },
         {
           "gid": "1852363463725892",
           "title": "Anti-Cheat Enforcement Update - 12/16/2026",
@@ -636,16 +646,6 @@
           "published_at": "2026-12-08T21:29:27+00:00",
           "contents": "Fight to take the train from the defending squad, or hold that festive train like your life depends on it.3 squads get on, only 1 gets offTake your pick from any Legend and one of 5 loadouts before you spawn. The 2 attacking squads spawn on the Dropship, while the defending squad (the Champions) spawn on the train. There’s no looting: health regenerates, and you have infinite Shield Cells and ammo, so the only thing you need to focus on is capturing that train.The first squad to hold the train for 3 rounds wins. Take and hold the trainThe clock starts when the train pulls into a station, then you’ve got 60 seconds to capture , fighting until there are no other squads left riding the train. I...",
           "is_update": 1
-        },
-        {
-          "gid": "1851095567588736",
-          "title": "Drop into the cold zone in style",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567588736",
-          "author": "Electronic Arts",
-          "feed_label": "Community Announcements",
-          "published_at": "2026-12-07T19:13:15+00:00",
-          "contents": "Winter has officially arrived in the Outlands! Shine up your loadout and squad up with your friends for the ultimate battle in Apex Legends™. Boot up and claim the Gold World's Edge Train Weapon charm to show off your holiday bling as you try to secure three match victories.Find out more about upcoming EA Play benefits at https://store.steampowered.com/subscriptions/ea or follow us on X (Twitter) and Instagram @eaplay.",
-          "is_update": 0
         }
       ],
       "update_news_30d": 7
@@ -653,9 +653,9 @@
   ],
   "stats": {
     "games": 3,
-    "official_snapshots": 3,
-    "news_items": 44,
-    "latest_snapshot_date": "2026-12-22"
+    "official_snapshots": 6,
+    "news_items": 45,
+    "latest_snapshot_date": "2026-12-23"
   },
   "sources": [
     "Valve Steam Web API：GetNumberOfCurrentPlayers / GetNewsForApp / GetMostPlayedGames",
