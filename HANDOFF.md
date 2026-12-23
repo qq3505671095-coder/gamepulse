@@ -4,6 +4,8 @@
 
 > 接手先看这一页，再进 `README.md`。当前状态是：已公开上线、已有真实数据和一次成功的 GitHub Actions 自动刷新，简历已同步。
 
+> 求职 + GamePulse 的统一总交接：`C:\Users\lll\Desktop\求职与GamePulse_总交接_2026-12-23.md`。
+
 ## 1. 一句话状态
 
 **GamePulse · Steam 游戏热度与版本动态雷达** 是一个面向游戏运营 / 数据运营岗位的个人作品集项目：用 Python 采集 Valve Steam 官方在线人数、周榜和开发者公告，结合 SteamCharts 首次导入的历史月度数据，写入 SQLite，并自动生成静态 HTML 看板与中文报告。
