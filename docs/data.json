@@ -1,6 +1,6 @@
 {
   "title": "GamePulse · Steam 公开信号监测",
-  "generated_at": "2026-12-23T13:10:11+00:00",
+  "generated_at": "2026-12-23T14:08:40+00:00",
   "games": [
     {
       "app_id": 730,
@@ -9,11 +9,11 @@
       "short_name": "CS2",
       "snapshot": {
         "snapshot_date": "2026-12-23",
-        "captured_at": "2026-12-23T12:30:00+00:00",
-        "player_count": 1071676
+        "captured_at": "2026-12-23T14:08:30+00:00",
+        "player_count": 1309932
       },
-      "current_players": 1071676,
-      "current_vs_30d_pct": 38.23486059939756,
+      "current_players": 1309932,
+      "current_vs_30d_pct": 68.96736272407895,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 775257.41,
@@ -345,15 +345,15 @@
         },
         {
           "snapshot_date": "2026-12-23",
-          "captured_at": "2026-12-23T12:30:00+00:00",
-          "player_count": 1071676
+          "captured_at": "2026-12-23T14:08:30+00:00",
+          "player_count": 1309932
         }
       ],
       "observation": {
         "days": 2,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": -2.51,
+        "latest_change_pct": 19.16,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -376,11 +376,11 @@
       "short_name": "Dota 2",
       "snapshot": {
         "snapshot_date": "2026-12-23",
-        "captured_at": "2026-12-23T12:30:00+00:00",
-        "player_count": 633795
+        "captured_at": "2026-12-23T14:08:30+00:00",
+        "player_count": 741384
       },
-      "current_players": 633795,
-      "current_vs_30d_pct": 5.79402102159472,
+      "current_players": 741384,
+      "current_vs_30d_pct": 23.752939800840945,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 599083.95,
@@ -686,15 +686,15 @@
         },
         {
           "snapshot_date": "2026-12-23",
-          "captured_at": "2026-12-23T12:30:00+00:00",
-          "player_count": 633795
+          "captured_at": "2026-12-23T14:08:30+00:00",
+          "player_count": 741384
         }
       ],
       "observation": {
         "days": 2,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": -16.66,
+        "latest_change_pct": -2.52,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -717,11 +717,11 @@
       "short_name": "Apex",
       "snapshot": {
         "snapshot_date": "2026-12-23",
-        "captured_at": "2026-12-23T12:30:00+00:00",
-        "player_count": 155948
+        "captured_at": "2026-12-23T14:08:30+00:00",
+        "player_count": 203840
       },
-      "current_players": 155948,
-      "current_vs_30d_pct": 63.86192467256353,
+      "current_players": 203840,
+      "current_vs_30d_pct": 114.18430967537483,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 95170.37,
@@ -1109,15 +1109,15 @@
         },
         {
           "snapshot_date": "2026-12-23",
-          "captured_at": "2026-12-23T12:30:00+00:00",
-          "player_count": 155948
+          "captured_at": "2026-12-23T14:08:30+00:00",
+          "player_count": 203840
         }
       ],
       "observation": {
         "days": 2,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": 13.69,
+        "latest_change_pct": 48.61,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -1140,11 +1140,11 @@
       "short_name": "PUBG",
       "snapshot": {
         "snapshot_date": "2026-12-23",
-        "captured_at": "2026-12-23T12:30:00+00:00",
-        "player_count": 701115
+        "captured_at": "2026-12-23T14:08:30+00:00",
+        "player_count": 840233
       },
-      "current_players": 701115,
-      "current_vs_30d_pct": 112.48816315323143,
+      "current_players": 840233,
+      "current_vs_30d_pct": 154.6509014793994,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 329954.85,
@@ -1537,8 +1537,8 @@
       "snapshot_history": [
         {
           "snapshot_date": "2026-12-23",
-          "captured_at": "2026-12-23T12:30:00+00:00",
-          "player_count": 701115
+          "captured_at": "2026-12-23T14:08:30+00:00",
+          "player_count": 840233
         }
       ],
       "observation": {
@@ -1568,11 +1568,11 @@
       "short_name": "Rust",
       "snapshot": {
         "snapshot_date": "2026-12-23",
-        "captured_at": "2026-12-23T12:30:00+00:00",
-        "player_count": 83579
+        "captured_at": "2026-12-23T14:08:30+00:00",
+        "player_count": 95165
       },
-      "current_players": 83579,
-      "current_vs_30d_pct": 6.63769543460675,
+      "current_players": 95165,
+      "current_vs_30d_pct": 21.420168774863924,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 78376.6,
@@ -1819,8 +1819,8 @@
       "snapshot_history": [
         {
           "snapshot_date": "2026-12-23",
-          "captured_at": "2026-12-23T12:30:00+00:00",
-          "player_count": 83579
+          "captured_at": "2026-12-23T14:08:30+00:00",
+          "player_count": 95165
         }
       ],
       "observation": {
@@ -1850,11 +1850,11 @@
       "short_name": "Warframe",
       "snapshot": {
         "snapshot_date": "2026-12-23",
-        "captured_at": "2026-12-23T12:30:00+00:00",
-        "player_count": 70220
+        "captured_at": "2026-12-23T14:08:30+00:00",
+        "player_count": 79807
       },
-      "current_players": 70220,
-      "current_vs_30d_pct": 12.099211793437314,
+      "current_players": 79807,
+      "current_vs_30d_pct": 27.40389911134795,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 62640.94,
@@ -2132,8 +2132,8 @@
       "snapshot_history": [
         {
           "snapshot_date": "2026-12-23",
-          "captured_at": "2026-12-23T12:30:00+00:00",
-          "player_count": 70220
+          "captured_at": "2026-12-23T14:08:30+00:00",
+          "player_count": 79807
         }
       ],
       "observation": {
