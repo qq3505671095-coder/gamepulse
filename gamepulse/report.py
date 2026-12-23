@@ -11,6 +11,7 @@ from .analyze import fmt_number, fmt_pct
 from .paths import DOCS_DIR, REPORTS_DIR, ensure_dirs
 
 WEB_DIR = Path(__file__).resolve().parent / "web"
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def _esc(value: Any) -> str:
@@ -173,7 +174,7 @@ h1{margin:8px 0 8px;font-size:34px;line-height:1.2}
 
 def build_markdown(data: dict[str, Any]) -> str:
     lines = [
-        "# GamePulse 游戏热度与版本动态雷达",
+        "# GamePulse · Steam 公开信号监测",
         "",
         f"> 生成时间：{data['generated_at']}（UTC） · 最新官方快照：{data['stats']['latest_snapshot_date'] or '—'}",
         "",
@@ -283,8 +284,8 @@ def build_html(data: dict[str, Any]) -> str:
 <div class="wrap">
   <header class="hero">
     <div class="eyebrow">GamePulse · Portfolio Project</div>
-    <h1>Steam 游戏热度与版本动态雷达</h1>
-    <p class="sub">把官方在线人数、官方周榜与官方公告放到同一个时间线上，帮助游戏运营快速判断“这周该看什么、哪条更新值得追踪”。</p>
+    <h1>Steam 公开信号监测</h1>
+    <p class="sub">记录官方时间点在线、周榜与公告；样本不足时只展示观察期，不把噪声写成趋势。</p>
     <div class="stats">
       <div class="stat"><b>{data['stats']['games']}</b><span>跟踪游戏</span></div>
       <div class="stat"><b>{data['stats']['official_snapshots']}</b><span>官方快照</span></div>
@@ -354,27 +355,34 @@ def build_readme(data: dict[str, Any]) -> str:
     s = data["stats"]
     games = "、".join(g["short_name"] for g in data["games"])
     lines = [
-        "# GamePulse · Steam 游戏热度与版本动态雷达",
+        "# GamePulse · Steam 公开信号监测",
         "",
-        "> 6 款游戏，每天 08:15 的一次热度体检。把官方在线、官方周榜、官方公告放进同一条时间线，并明确区分“已经能下结论”和“还在观察期”。",
+        "> 当样本不足时，系统应该拒绝给出趋势结论。本项目记录 6 款 Steam 游戏的官方时间点在线、周榜与公告，并明确展示哪些问题现在还不能判断。",
         "",
         "- 在线看板：https://qq3505671095-coder.github.io/gamepulse/",
+        "- 一页决策简报：https://github.com/qq3505671095-coder/gamepulse/blob/main/DECISION_BRIEF.md",
         "- 代码仓库：https://github.com/qq3505671095-coder/gamepulse",
         "- 本周周报：`reports/weekly_<ISO周>.md`（页面顶部“本周运营周报”也可打开）",
         "",
-        "## 这是什么",
+        "## 是什么 / 不是什么",
+        "",
+        "**这是**一个带观察期门槛的公开信号监测案例，重点证明采样口径、数据新鲜度与判断纪律。"
+        "**这不是**已经验证的热度预测模型、DAU 面板或公告因果效应评估；当前时间跨度不足以支持趋势结论。",
+        "",
+        "## 当前证据状态",
         "",
         f"每天通过 GitHub Actions 自动抓取 Valve 官方 API：`GetNumberOfCurrentPlayers`（当前在线时间点）、`GetNewsForApp`（只保留 Community Announcements）、`GetMostPlayedGames`（官方周榜），"
-        f"并结合 SteamCharts 的月度历史背景。当前跟踪 **{s['games']} 款游戏**（{games}），累计 **{s['official_snapshots']} 条官方快照**、**{s['news_items']} 条官方公告**；最新快照 {s['latest_snapshot_date']}。",
+        f"并结合 SteamCharts 的月度历史背景。当前跟踪 **{s['games']} 款游戏**（{games}），累计 **{s['official_snapshots']} 条官方快照**、**{s['news_items']} 条官方公告**；"
+        f"最新快照 {s['latest_snapshot_date']}，{s['games_observing']}/{s['games']} 款仍在观察期，单款最多累计 {s['tracked_days_max']} 天。当前只记录，不输出涨跌、异常或公告效应结论。",
         "",
-        "## 当前已实现",
+        "## 运行与判断规则",
         "",
         "- 每日 08:15（北京时间）自动刷新：SQLite 幂等 upsert、请求限速/重试、GitHub Actions 自动提交数据与看板。",
         "- **观察期规则**：累计不足 14 天只显示“观察中 X/14 天”，不写趋势结论；满 14 天后自动计算 7 日均值 vs 此前最多 28 天基线、比值与 z-score（|z|≥2 标记异常波动）。",
         "- **公告分类**：标题优先的关键词规则，分为版本更新 / 活动 / 赛事 / 补偿 / 维护 / 反作弊 / 其他，并汇总最近 30 天信号数量。",
         "- **公告前后初筛**：快照满 14 天后，对版本/活动/赛事公告比较公告前后各 3 个自然日的快照均值；未满 14 天显示“观察中”。",
-        "- **运营动作映射**：信号 → 动作 → 负责人 → 观察指标，四类场景直接可讲。",
-        "- 看板四页：总览 / 游戏 / 公告与方法；数据质量检查、指标口径、周报与 Markdown 报告；移动端适配。",
+        "- **运营动作映射**：达到观察门槛后，把待复查信号映射到验证动作、负责人和观察指标；观察期内不据此下结论。",
+        "- 看板三页：总览 / 游戏 / 公告与方法；数据质量检查、指标口径、周报与 Markdown 报告；移动端适配。",
         "- SQL 指标视图与查询示例（`sql/`），`python -m gamepulse sql` 一键跑通并输出校验结果。",
         "",
         "## 看板与报告",
@@ -426,36 +434,11 @@ def build_readme(data: dict[str, Any]) -> str:
         "- 公告分类是关键词规则（标题优先、正文前 300 字），可能有漏判/误判；公告前后初筛未控制周末与叠加活动，不是因果结论。",
         "- SteamCharts 是第三方统计，仅作历史背景。",
         "",
-        "## 简历写法（3 条）",
-        "",
-        f"- 独立搭建 Steam 游戏热度监测系统：6 款游戏、每日 08:15 自动采集 Valve 官方在线/周榜/公告，SQLite 幂等入库、GitHub Actions 定时刷新并发布 GitHub Pages 看板；累计 {s['official_snapshots']} 条快照、{s['news_items']} 条公告。",
-        "- 设计“观察期”数据纪律：不足 14 天只显示观察中，满 14 天后计算 7 日均值 vs 28 天基线、z-score 异常（|z|≥2）与公告前后 3 日初筛，避免用两天数据编趋势。",
-        "- 将公告按版本/活动/赛事/补偿/维护/反作弊分类，映射到“信号 → 动作 → 负责人 → 观察指标”的运营动作卡，并用原生 HTML/CSS/JS 做成响应式看板与自动周报。",
-        "",
-        "## 60–90 秒演示稿",
-        "",
-        "“GamePulse 是一个游戏运营向的数据监测项目。它每天北京时间 8:15 自动抓 6 款 Steam 游戏的官方当前在线、官方周榜和官方公告，写进 SQLite，再自动生成看板和每周运营周报。"
-        "我特别做了两条纪律：第一，当前在线只是时间点快照，不是 DAU；第二，累计快照不足 14 天时只显示‘观察中’，不编趋势和因果结论，满 14 天后才计算 7 日均值对 28 天基线的 z-score 和公告前后 3 天的初筛。"
-        "公告会按版本更新、活动、赛事、反作弊等分类，并映射成运营动作卡。整个项目有自动采集、SQL 指标视图、测试、数据质量检查和在线看板，数据每天自然增长。”",
-        "",
-        "## 面试高频 10 问",
-        "",
-        "1. **为什么当前在线不能等于 DAU？** 它是每天 08:15 的单点采样，不是全天去重活跃用户；Steam 只给当前在线，且不包含其他平台。",
-        "2. **为什么要 14 天观察期？** 7 日均值和基线标准差需要足够样本；不足 14 天时任何“趋势/异常”都只是噪声，所以先展示观察中。",
-        "3. **7 日均值 vs 基线怎么算？** 取最近 7 个每日快照均值，基线取剔除最近 7 天后、此前最多 28 天均值；z = (7 日均值 − 基线) / 基线标准差；|z|≥2 标异常。",
-        "4. **为什么不做“公告发布→在线上升”的因果结论？** 发公告与周末、版本更新、活动叠加高度相关；我们只做前后 3 日初筛并明确标注不是因果。",
-        "5. **公告分类怎么做的？** 标题优先的关键词规则：补偿/反作弊/维护/赛事/版本更新/活动/其他；标题没命中时再看正文前 300 字；会有误判。",
-        "6. **数据库怎么保证幂等？** 主键 `(app_id, snapshot_date)` / `(app_id, period)` / `gid`，用 `ON CONFLICT DO UPDATE` upsert；重复运行不会产生重复行。",
-        "7. **为什么加 PUBG、Rust、Warframe？** 覆盖大逃杀、生存沙盒、刷宝射击三种品类，避免只看 CS2/Dota 2/Apex 三款；先验证 API 可用再入库。",
-        "8. **看板为什么零前端框架？** 数据量小、发布在 GitHub Pages；原生 HTML/CSS/JS 无构建依赖，Actions 直接生成并提交即可。",
-        "9. **你怎么知道数据管道没坏？** 每次 report 自动跑数据质量检查（游戏数、快照新鲜度 ≤2 天、每款有快照、公告缓存等），测试与 Actions 也会检查。",
-        "10. **这个项目哪里还能改进？** 需要更多天快照才能验证观察期规则；公告分类可升级为人工标注/模型；可加社区热度（如直播观看）但要注意反爬与口径。",
-        "",
         "## 作品集导航",
         "",
         "- [GoalScope · 足球 xG 与球探分析](https://github.com/qq3505671095-coder/goalscope)",
-        "- [ShopOps · 电商经营与履约运营驾驶舱](https://github.com/qq3505671095-coder/shopops)",
-        "- [IncrementLab · 增量营销与预算分配实验室](https://github.com/qq3505671095-coder/incrementlab)",
+        "- [ShopOps · 电商履约与订单风险分析](https://github.com/qq3505671095-coder/shopops)",
+        "- [IncrementLab · 增量营销与预算策略评估](https://github.com/qq3505671095-coder/incrementlab)",
         "- [作品集入口页](https://qq3505671095-coder.github.io/portfolio/)",
         "",
         "## 数据来源与限制",
@@ -470,11 +453,45 @@ def build_readme(data: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def build_career_prep(data: dict[str, Any]) -> str:
+    s = data["stats"]
+    return "\n".join([
+        "# GamePulse 面试准备材料",
+        "",
+        "> 本地材料，不进入公开仓库。",
+        "",
+        "## 简历写法（3 条）",
+        "",
+        f"- 搭建 Steam 公开信号监测：6 款游戏、每日 08:15 采集 Valve 官方在线/周榜/公告，SQLite 幂等入库与 GitHub Actions 自动刷新；当前累计 {s['official_snapshots']} 条快照、{s['news_items']} 条公告。",
+        "- 设计 14 天观察期门槛：样本不足只记录、不下趋势或事件结论；达到门槛后才启用 7 日均值对基线、z-score 与公告前后初筛。",
+        "- 把当前在线、DAU、公告信号和事件效应明确分开，输出数据新鲜度、质量检查、SQL 指标视图与自动周报。",
+        "",
+        "## 60–90 秒演示稿",
+        "",
+        "“GamePulse 研究一个监测问题：数据攒到什么时候才足够支持游戏运营判断。它每天自动采集 6 款 Steam 游戏的官方时间点在线、周榜和公告。我先把口径拆开：当前在线不是 DAU，早期不同采集时刻的差值也不能当日环比。因此累计不足 14 天时只显示观察中，不输出趋势和公告效应；满 14 天后才启用 7 日对基线、z-score 和公告前后三天的初筛。现在项目主要证明监测纪律和工程可靠性，还没有足够天数支持增长结论。”",
+        "",
+        "## 面试高频 10 问",
+        "",
+        "1. **为什么当前在线不能等于 DAU？** 它是每日单点采样，不是全天去重活跃用户。",
+        "2. **为什么要 14 天观察期？** 7 日均值和基线方差需要足够样本；不足时趋势更可能是噪声。",
+        "3. **7 日均值 vs 基线怎么算？** 最近 7 个快照均值对比此前最多 28 个快照的均值和标准差。",
+        "4. **为什么不做公告因果结论？** 公告会与周末、活动、版本叠加，只做前后三天初筛。",
+        "5. **公告如何分类？** 标题优先的规则分类，正文前 300 字仅作回退，会有误判。",
+        "6. **数据库如何幂等？** 按业务主键 upsert，重复采集不会重复入库。",
+        "7. **为什么选这六款游戏？** 覆盖不同品类，并先验证 Steam API 可用。",
+        "8. **为什么不用前端框架？** 页面静态、数据量小，Actions 可直接生成并发布。",
+        "9. **如何发现管道坏了？** 数据质量检查、测试与 Actions 失败监控。",
+        "10. **下一步是什么？** 等 14 天自然补齐，验证窗口规则，并接入更可靠的业务信号。",
+        "",
+    ])
+
+
 def write_outputs(data: dict[str, Any]) -> dict[str, str]:
     ensure_dirs()
     markdown = build_markdown(data)
     weekly = build_weekly_markdown(data)
     readme = build_readme(data)
+    (ROOT / "CAREER_PREP.md").write_text(build_career_prep(data), encoding="utf-8")
     iso = datetime.now(timezone.utc).isocalendar()
     week_label = f"{iso[0]}-W{iso[1]:02d}"
     markdown_path = REPORTS_DIR / "latest.md"
@@ -484,6 +501,7 @@ def write_outputs(data: dict[str, Any]) -> dict[str, str]:
     docs_assets.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(WEB_DIR / "index.html", html_path)
     shutil.copyfile(WEB_DIR / "assets" / "style.css", docs_assets / "style.css")
+    shutil.copyfile(WEB_DIR / "assets" / "brief.css", docs_assets / "brief.css")
     shutil.copyfile(WEB_DIR / "assets" / "app.js", docs_assets / "app.js")
     markdown_path.write_text(markdown, encoding="utf-8")
     weekly_path.write_text(weekly, encoding="utf-8")

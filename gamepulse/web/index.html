@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GamePulse · Steam 游戏热度与版本动态雷达</title>
-  <meta name="description" content="GamePulse：每天追踪 6 款 Steam 游戏的官方在线、官方周榜、官方公告，提供观察期规则、公告分类与运营行动建议。">
-  <meta property="og:title" content="GamePulse · Steam 游戏热度与版本动态雷达">
-  <meta property="og:description" content="6 款游戏、每日 08:15 官方快照、公告分类与观察期规则；把热度信号变成运营动作。">
+  <title>GamePulse · Steam 公开信号监测</title>
+  <meta name="description" content="GamePulse：持续采集 6 款 Steam 游戏的官方在线、周榜与公告，并明确区分观察期证据与可判断信号。">
+  <meta property="og:title" content="GamePulse · Steam 公开信号监测">
+  <meta property="og:description" content="6 款游戏、每日 08:15 官方快照、公告分类与 14 天观察期规则；样本不足时明确不输出趋势结论。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f2c4c'/%3E%3Cpath d='M8 34h12l5-12 7 24 6-18 5 8h13' stroke='%23f5b041' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/brief.css">
 </head>
 <body id="top">
   <header class="topbar">
@@ -28,6 +29,34 @@
   </header>
 
   <main>
+    <section class="decision-shell">
+      <div class="wrap decision">
+        <div class="decision-main">
+          <p class="decision-code">CASE 04 / LIVE MONITORING</p>
+          <p class="decision-source">Valve 官方 API · 每日 08:15（北京时间）· 6 款 Steam 游戏</p>
+          <h1>现在能说，<br>游戏热度在变吗？</h1>
+          <p class="decision-answer"><span class="answer-label">当前结论</span><span id="decisionState">正在读取最新观察期状态…</span> 在累计满 14 天前，这里只记录时间点快照与公告分类，<strong>不输出涨跌、异常波动或公告事件效应</strong>。</p>
+          <div class="decision-actions">
+            <button class="btn primary" data-goto="overview">查看当前数据</button>
+            <button class="btn" data-goto="method">查看判断规则</button>
+            <a href="https://github.com/qq3505671095-coder/gamepulse/blob/main/DECISION_BRIEF.md" target="_blank" rel="noopener">一页决策简报 ↗</a>
+          </div>
+        </div>
+        <aside class="decision-board">
+          <div class="board-status"><span>证据判断</span><span class="evidence-badge pending">当前不足以判断</span></div>
+          <dl>
+            <div><dt>现在能做什么</dt><dd>检查数据新鲜度、采集稳定性和公告分类；把待验证问题写成明确假设。</dd></div>
+            <div><dt>现在不能做什么</dt><dd>不能把当前在线当 DAU，不能把不同采集时刻的差值包装成日环比或趋势。</dd></div>
+            <div><dt>何时可以判断</dt><dd>每款游戏累计满 14 个快照后，启用 7 日对基线、z-score 与公告前后观察。</dd></div>
+          </dl>
+        </aside>
+      </div>
+      <div class="wrap decision-metrics" aria-label="当前数据状态">
+        <div class="decision-metric"><b id="dmSnapshots">—</b><small>累计官方快照；由每日 Actions 自然补齐</small></div>
+        <div class="decision-metric"><b id="dmDays">—</b><small>单款游戏最多累计天数；满 14 天才激活趋势判断</small></div>
+        <div class="decision-metric"><b id="dmFreshness">—</b><small>最新快照日期与新鲜度</small></div>
+      </div>
+    </section>
     <section class="hero wrap">
       <div class="hero-copy">
         <div class="eyebrow">Valve Official API · Daily 08:15 CST Snapshot</div>

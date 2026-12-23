@@ -33,6 +33,18 @@ function gameBySlug(slug) { return state.data.games.find((g) => g.slug === slug)
 function renderHero() {
   const d = state.data, s = d.stats;
   $("#heroFoot").innerHTML = `<span><b>${s.games}</b> 款游戏</span><span><b>${int(s.official_snapshots)}</b> 条官方快照</span><span><b>${int(s.news_items)}</b> 条官方公告</span><span>最新快照 <b>${esc(s.latest_snapshot_date || "—")}</b></span>`;
+  const decisionState = $("#decisionState");
+  if (decisionState) {
+    decisionState.innerHTML = s.games_observing > 0
+      ? `截至 ${esc(s.latest_snapshot_date || "当前")}，<strong>${s.games_observing}/${s.games} 款仍在观察期</strong>，单款最多累计 ${int(s.tracked_days_max)} 天快照。`
+      : `<strong>${s.games}/${s.games} 款已满 14 天观察门槛</strong>；趋势与事件观察已启用，但仍需结合采集时刻和口径解释。`;
+  }
+  const dmSnapshots = $("#dmSnapshots");
+  const dmDays = $("#dmDays");
+  const dmFreshness = $("#dmFreshness");
+  if (dmSnapshots) dmSnapshots.textContent = int(s.official_snapshots);
+  if (dmDays) dmDays.textContent = `${int(s.tracked_days_max)} / 14 天`;
+  if (dmFreshness) dmFreshness.textContent = s.latest_snapshot_date ? `${s.latest_snapshot_date} · ${s.freshness_days === null ? "—" : s.freshness_days + " 天前"}` : "—";
   const cards = [
     [String(s.games), "", "跟踪游戏", "CS2 · Dota 2 · Apex · PUBG · Rust · Warframe"],
     [int(s.official_snapshots), "", "官方快照", `覆盖 ${s.games} 款游戏 · 最新 ${s.latest_snapshot_date || "—"}`],

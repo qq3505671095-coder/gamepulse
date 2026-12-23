@@ -104,6 +104,18 @@ class DashboardUpgradeTests(unittest.TestCase):
         checks = json.loads((ROOT / "reports" / "sql_checks.json").read_text(encoding="utf-8"))
         self.assertEqual(len(checks), 10)
 
+    def test_decision_first_dashboard_contract(self):
+        html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        css = (ROOT / "docs" / "assets" / "brief.css").read_text(encoding="utf-8")
+        app = (ROOT / "docs" / "assets" / "app.js").read_text(encoding="utf-8")
+        self.assertIn('class="decision-shell"', html)
+        self.assertIn('id="decisionState"', html)
+        self.assertIn("assets/brief.css", html)
+        self.assertIn(".hero,.stats,.highlights{display:none!important}", css)
+        self.assertIn("尚不足以下趋势或事件结论", (ROOT / "DECISION_BRIEF.md").read_text(encoding="utf-8"))
+        self.assertIn("decisionState", app)
+        self.assertTrue((ROOT / "GLOSSARY.md").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

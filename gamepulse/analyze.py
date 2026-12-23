@@ -318,7 +318,7 @@ def build_dashboard(conn: sqlite3.Connection, config: dict) -> dict[str, Any]:
     check("每款游戏快照天数", " / ".join(f"{g['short_name']} {g['observation']['days']}" for g in games), all(g["observation"]["days"] >= 1 for g in games), "≥ 1")
     check("观察期未满 14 天时不做趋势结论", "已启用保护" if any(g["observation"]["observing"] for g in games) else "全部已满 14 天", True, "观察中状态透明展示")
     return {
-        "title": "GamePulse · Steam 游戏热度与版本动态雷达",
+        "title": "GamePulse · Steam 公开信号监测",
         "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "games": games,
         "stats": {

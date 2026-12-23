@@ -14,8 +14,9 @@
 - **公告前后初筛**：`gamepulse/analyze.py` 的 `build_event_study()` 在快照满 14 天后，对版本/活动/赛事公告比较公告前后各 3 个自然日快照均值；当前只显示“观察中”，不编结果。
 - **看板重做**：`gamepulse/web/` 为原生 HTML/CSS/JS 模板，`report.py` 复制到 `docs/` 并写 `docs/data.json`；三页：总览 / 游戏 / 公告与方法；新增数据质量检查、数据字典、本周周报（`reports/weekly_<ISO周>.md` 与 `docs/weekly.md`）。
 - **SQL**：`sql/01_views.sql`、`sql/02_queries.sql` 与 `gamepulse/sql.py`；`python -m gamepulse sql` 运行 10 条查询并写 `reports/sql_checks.json`。
-- **测试**：新增 `tests/test_upgrade.py`（分类、观察期、事件初筛、看板契约），合计 11 个测试全过；`.github/workflows/update.yml` 在更新后先跑 SQL 再跑测试，并提交 `README.md`。
-- **README** 由 `report.py:build_readme()` 生成（含简历 3 条、60–90 秒演示稿、10 个面试问答、四项目导航）。
+- **测试**：`tests/test_upgrade.py` 覆盖分类、观察期、事件初筛与决策首屏契约，合计 12 个测试全过；`.github/workflows/update.yml` 在更新后先跑 SQL 再跑测试，并提交 `README.md`。
+- **README / 决策文档**：`report.py:build_readme()` 生成公开首页，聚焦“是什么/不是什么、当前证据、规则、复现与边界”；决策简报见 `DECISION_BRIEF.md`，术语见 `GLOSSARY.md`，14 天门槛取舍见 `docs/adr/0001-observation-window-gate.md`。简历、演示稿与 10 问移到本地 `CAREER_PREP.md`（已 gitignore），不再进入公开 README。
+- **视觉重做**：首屏改为“现在能说游戏热度在变吗？”决策简报，动态显示观察期、快照数与新鲜度；旧装饰主视觉只在模板中隐藏，不出现在首屏。`brief.css` 由 `report.py` 一并复制到 `docs/assets/`。
 - **注意**：早期 3 款游戏前两条快照的采集时刻不同（15:14 UTC vs 12:18 UTC），看板里“较上次快照”只展示差值，不当作日环比；观察期基线会随每日 00:15 UTC 快照逐步稳定。
 
 ## 1. 一句话状态
