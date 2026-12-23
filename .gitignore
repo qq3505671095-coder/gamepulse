@@ -1,0 +1,11 @@
+.venv/
+.tmp_*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+.streamlit/

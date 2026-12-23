@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GamePulse · Steam 游戏热度与版本动态雷达</title>
+<style>
+:root{--bg:#eef2f7;--card:#fff;--ink:#122033;--muted:#64748b;--line:#dbe3ef;--blue:#2563eb;--amber:#f59e0b;--navy:#0f1f3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 56px}
+.hero{background:linear-gradient(120deg,#0f1f3d,#17376d);color:#fff;border-radius:22px;padding:32px 34px;box-shadow:0 18px 44px rgba(15,31,61,.18)}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.72;font-weight:700}
+h1{margin:8px 0 8px;font-size:34px;line-height:1.2}
+.sub{color:#c7d5ef;max-width:760px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:22px;margin-bottom:2px}
+.stat span{font-size:12px;color:#c7d5ef}
+.meta{margin-top:12px;color:#aebcd6;font-size:12px}
+.game{background:var(--card);border:1px solid #e4eaf2;border-radius:20px;margin-top:20px;padding:24px 26px;box-shadow:0 8px 24px rgba(15,31,61,.06)}
+.game-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:14px}
+.game-title{margin:0;font-size:23px}
+.appid{font-size:12px;color:var(--muted);margin-top:2px}
+.pill{display:inline-block;background:#eef4ff;color:#1d4ed8;border:1px solid #c9dafd;border-radius:999px;padding:5px 10px;font-size:12px;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.kpi{background:#f8fafc;border:1px solid #e6edf6;border-radius:12px;padding:12px 14px}
+.kpi .label{font-size:12px;color:var(--muted)}
+.kpi .value{font-size:22px;font-weight:750;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .hint{font-size:11px;color:#7b8ca3;margin-top:1px}
+.chart-box{border:1px solid #e6edf6;border-radius:14px;padding:12px 14px 8px;background:#fbfdff}
+.trend-chart{width:100%;height:auto;display:block}
+.axis-label{font-size:11px;fill:#8190a5}
+.legend{display:flex;gap:18px;color:var(--muted);font-size:12px;padding:4px 4px 6px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.dot.blue{background:var(--blue)}.dot.amber{background:var(--amber)}
+.columns{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:18px}
+.panel{border:1px solid #e6edf6;border-radius:14px;padding:16px 18px;background:#fff}
+.panel h3{margin:0 0 10px;font-size:14px;color:#24344f}
+.news{list-style:none;padding:0;margin:0}
+.news li{padding:8px 0;border-bottom:1px dashed #e1e8f1;font-size:13px}
+.news li:last-child{border-bottom:none}
+.news .date{color:var(--muted);font-size:11px;margin-right:8px;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;background:#fff4dd;color:#9a5b00;border-radius:4px;padding:1px 5px;font-size:10px;margin-left:6px;vertical-align:1px}
+.obs{margin:0;padding-left:18px;font-size:13px}
+.obs li{margin:0 0 8px}
+.foot{color:var(--muted);font-size:12px;margin-top:22px;padding:0 4px}
+.foot ul{padding-left:18px}
+.empty-chart{border:1px dashed var(--line);border-radius:12px;padding:40px;text-align:center;color:var(--muted)}
+@media(max-width:860px){.stats,.kpis{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.hero{padding:24px 20px}.game{padding:20px 16px}}
+@media(max-width:520px){.stats,.kpis{grid-template-columns:1fr}.game-head{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">GamePulse · Portfolio Project</div>
+    <h1>Steam 游戏热度与版本动态雷达</h1>
+    <p class="sub">把官方在线人数、官方周榜与官方公告放到同一个时间线上，帮助游戏运营快速判断“这周该看什么、哪条更新值得追踪”。</p>
+    <div class="stats">
+      <div class="stat"><b>3</b><span>跟踪游戏</span></div>
+      <div class="stat"><b>3</b><span>官方快照</span></div>
+      <div class="stat"><b>44</b><span>官方公告</span></div>
+      <div class="stat"><b>2026-12-22</b><span>最新快照日期</span></div>
+    </div>
+    <div class="meta">生成时间：2026-12-22T15:39:51+00:00（UTC） · 本项目为个人作品集演示，不代表 Valve 官方数据口径。</div>
+  </header>
+  
+            <section class="game">
+              <div class="game-head">
+                <div>
+                  <h2 class="game-title">Counter-Strike 2</h2>
+                  <div class="appid">Steam App ID 730 · cs2</div>
+                </div>
+                <span class="pill">第 1 名（与上周持平）</span>
+              </div>
+              <div class="kpis">
+                <div class="kpi"><div class="label">官方当前在线</div><div class="value">1,099,316</div><div class="hint">2026-12-22</div></div>
+                <div class="kpi"><div class="label">近 30 日均值</div><div class="value">776,784</div><div class="hint">SteamCharts</div></div>
+                <div class="kpi"><div class="label">近 30 日峰值</div><div class="value">1,354,113</div><div class="hint">SteamCharts</div></div>
+                <div class="kpi"><div class="label">周榜内峰值</div><div class="value">1,182,415</div><div class="hint">2026-12-21</div></div>
+              </div>
+              <div class="chart-box">
+                
+    <svg viewBox="0 0 720 230" role="img" aria-label="月度平均与峰值在线趋势" class="trend-chart">
+      <line x1="56" y1="196.0" x2="704" y2="196.0" stroke="#dbe3ef" stroke-width="1"/><text x="48" y="200.0" text-anchor="end" class="axis-label">0</text><line x1="56" y1="106.0" x2="704" y2="106.0" stroke="#dbe3ef" stroke-width="1"/><text x="48" y="110.0" text-anchor="end" class="axis-label">927,517</text><line x1="56" y1="16.0" x2="704" y2="16.0" stroke="#dbe3ef" stroke-width="1"/><text x="48" y="20.0" text-anchor="end" class="axis-label">1,855,034</text>
+      <polyline points="56.0,38.8 114.9,35.5 173.8,38.1 232.7,29.3 291.6,44.2 350.5,51.5 409.5,43.3 468.4,58.1 527.3,66.8 586.2,55.2 645.1,59.9 704.0,69.8" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+      <polyline points="56.0,99.8 114.9,92.1 173.8,90.8 232.7,92.3 291.6,101.4 350.5,105.5 409.5,107.1 468.4,113.2 527.3,115.9 586.2,117.8 645.1,118.6 704.0,122.4" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <text x="56.0" y="220" text-anchor="middle" class="axis-label">2025-12-01</text><text x="409.5" y="220" text-anchor="middle" class="axis-label">2026-06-01</text><text x="704.0" y="220" text-anchor="middle" class="axis-label">2026-11-01</text>
+      <circle cx="704" cy="122.4" r="4" fill="#2563eb"/>
+    </svg>
+    <div class="legend"><span><i class="dot blue"></i>月均在线</span><span><i class="dot amber"></i>月峰值</span></div>
+    
+              </div>
+              <div class="columns">
+                <div class="panel">
+                  <h3>运营观察</h3>
+                  <ul class="obs"><li>官方周榜：第 1 名（与上周持平），周内峰值 1,182,415。</li><li>SteamCharts 近 30 日平均在线 776,784、峰值 1,354,113。</li><li>最近完整月 November 2026：平均 758,821，峰值 1,300,237，月度变化 -4.83%。</li><li>2026-12-22 官方当前在线 1,099,316，较近 30 日均值 +41.5%；由于采样时点不同，仅作方向性参考。</li><li>最近抓取的官方公告中有 5 条带版本、更新、活动或赛事信号，建议运营在对应时间窗口重点核查玩家反馈、活动参与和回流情况。</li></ul>
+                </div>
+                <div class="panel">
+                  <h3>最近官方公告</h3>
+                  <ul class="news"><li><span class="date">2026-12-16</span><a href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463726828" target="_blank" rel="noreferrer">Counter-Strike 2 Update</a><span class="tag">更新信号</span></li><li><span class="date">2026-12-16</span><a href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463726825" target="_blank" rel="noreferrer">FURIA, Champions of Singapore</a><span class="tag">更新信号</span></li><li><span class="date">2026-12-12</span><a href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137123967" target="_blank" rel="noreferrer">The PGL Singapore Major Grand Finals</a><span class="tag">更新信号</span></li><li><span class="date">2026-12-08</span><a href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567592272" target="_blank" rel="noreferrer">Playoffs at the PGL Singapore Major</a><span class="tag">更新信号</span></li><li><span class="date">2026-11-23</span><a href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110444052" target="_blank" rel="noreferrer">Counter-Strike 2 Update</a><span class="tag">更新信号</span></li><li><span class="date">2026-11-19</span><a href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110426557" target="_blank" rel="noreferrer">Counter-Strike 2 Update</a><span class="tag">更新信号</span></li></ul>
+                </div>
+              </div>
+            </section>
+            
+            <section class="game">
+              <div class="game-head">
+                <div>
+                  <h2 class="game-title">Dota 2</h2>
+                  <div class="appid">Steam App ID 570 · dota2</div>
+                </div>
+                <span class="pill">第 2 名（与上周持平）</span>
+              </div>
+              <div class="kpis">
+                <div class="kpi"><div class="label">官方当前在线</div><div class="value">760,519</div><div class="hint">2026-12-22</div></div>
+                <div class="kpi"><div class="label">近 30 日均值</div><div class="value">603,545</div><div class="hint">SteamCharts</div></div>
+                <div class="kpi"><div class="label">近 30 日峰值</div><div class="value">1,116,476</div><div class="hint">SteamCharts</div></div>
+                <div class="kpi"><div class="label">周榜内峰值</div><div class="value">774,961</div><div class="hint">2026-12-21</div></div>
+              </div>
+              <div class="chart-box">
+                
+    <svg viewBox="0 0 720 230" role="img" aria-label="月度平均与峰值在线趋势" class="trend-chart">
+      <line x1="56" y1="196.0" x2="704" y2="196.0" stroke="#dbe3ef" stroke-width="1"/><text x="48" y="200.0" text-anchor="end" class="axis-label">0</text><line x1="56" y1="106.0" x2="704" y2="106.0" stroke="#dbe3ef" stroke-width="1"/><text x="48" y="110.0" text-anchor="end" class="axis-label">592,037</text><line x1="56" y1="16.0" x2="704" y2="16.0" stroke="#dbe3ef" stroke-width="1"/><text x="48" y="20.0" text-anchor="end" class="axis-label">1,184,073</text>
+      <polyline points="56.0,58.6 114.9,65.9 173.8,63.8 232.7,65.4 291.6,90.3 350.5,95.0 409.5,64.9 468.4,65.3 527.3,46.9 586.2,56.3 645.1,29.3 704.0,61.1" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+      <polyline points="56.0,105.7 114.9,109.5 173.8,105.2 232.7,123.4 291.6,131.3 350.5,131.7 409.5,125.2 468.4,113.1 527.3,102.2 586.2,109.2 645.1,97.5 704.0,112.1" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <text x="56.0" y="220" text-anchor="middle" class="axis-label">2025-12-01</text><text x="409.5" y="220" text-anchor="middle" class="axis-label">2026-06-01</text><text x="704.0" y="220" text-anchor="middle" class="axis-label">2026-11-01</text>
+      <circle cx="704" cy="112.1" r="4" fill="#2563eb"/>
+    </svg>
+    <div class="legend"><span><i class="dot blue"></i>月均在线</span><span><i class="dot amber"></i>月峰值</span></div>
+    
+              </div>
+              <div class="columns">
+                <div class="panel">
+                  <h3>运营观察</h3>
+                  <ul class="obs"><li>官方周榜：第 2 名（与上周持平），周内峰值 774,961。</li><li>SteamCharts 近 30 日平均在线 603,545、峰值 1,116,476。</li><li>最近完整月 November 2026：平均 552,096，峰值 887,080，月度变化 -14.83%。</li><li>2026-12-22 官方当前在线 760,519，较近 30 日均值 +26.0%；由于采样时点不同，仅作方向性参考。</li><li>最近抓取的官方公告中有 2 条带版本、更新、活动或赛事信号，建议运营在对应时间窗口重点核查玩家反馈、活动参与和回流情况。</li></ul>
+                </div>
+                <div class="panel">
+                  <h3>最近官方公告</h3>
+                  <ul class="news"><li><span class="date">2026-12-09</span><a href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137112094" target="_blank" rel="noreferrer">NEW HERO: BEX &amp; BOGG</a></li><li><span class="date">2026-12-07</span><a href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567589435" target="_blank" rel="noreferrer">Dota 2 Update - 12/7/2026</a><span class="tag">更新信号</span></li><li><span class="date">2026-12-03</span><a href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567570780" target="_blank" rel="noreferrer">The Dark Carnival Returns: Cosmic Chaos is Here</a></li><li><span class="date">2026-11-24</span><a href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852979142" target="_blank" rel="noreferrer">7.42a Gameplay Patch</a><span class="tag">更新信号</span></li><li><span class="date">2026-11-18</span><a href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110425804" target="_blank" rel="noreferrer">7.42 Gameplay Update</a><span class="tag">更新信号</span></li><li><span class="date">2026-10-07</span><a href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846018067924633" target="_blank" rel="noreferrer">Inside the Trove of Terror</a></li></ul>
+                </div>
+              </div>
+            </section>
+            
+            <section class="game">
+              <div class="game-head">
+                <div>
+                  <h2 class="game-title">Apex Legends</h2>
+                  <div class="appid">Steam App ID 1172470 · apex</div>
+                </div>
+                <span class="pill">第 8 名（与上周持平）</span>
+              </div>
+              <div class="kpis">
+                <div class="kpi"><div class="label">官方当前在线</div><div class="value">137,166</div><div class="hint">2026-12-22</div></div>
+                <div class="kpi"><div class="label">近 30 日均值</div><div class="value">96,512</div><div class="hint">SteamCharts</div></div>
+                <div class="kpi"><div class="label">近 30 日峰值</div><div class="value">249,179</div><div class="hint">SteamCharts</div></div>
+                <div class="kpi"><div class="label">周榜内峰值</div><div class="value">194,982</div><div class="hint">2026-12-21</div></div>
+              </div>
+              <div class="chart-box">
+                
+    <svg viewBox="0 0 720 230" role="img" aria-label="月度平均与峰值在线趋势" class="trend-chart">
+      <line x1="56" y1="196.0" x2="704" y2="196.0" stroke="#dbe3ef" stroke-width="1"/><text x="48" y="200.0" text-anchor="end" class="axis-label">0</text><line x1="56" y1="106.0" x2="704" y2="106.0" stroke="#dbe3ef" stroke-width="1"/><text x="48" y="110.0" text-anchor="end" class="axis-label">175,481</text><line x1="56" y1="16.0" x2="704" y2="16.0" stroke="#dbe3ef" stroke-width="1"/><text x="48" y="20.0" text-anchor="end" class="axis-label">350,961</text>
+      <polyline points="56.0,98.0 114.9,90.1 173.8,91.7 232.7,48.7 291.6,41.4 350.5,29.3 409.5,65.7 468.4,86.2 527.3,46.6 586.2,57.0 645.1,73.7 704.0,60.7" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+      <polyline points="56.0,155.6 114.9,151.7 173.8,150.4 232.7,138.8 291.6,132.2 350.5,129.9 409.5,142.4 468.4,146.0 527.3,130.5 586.2,136.9 645.1,146.2 704.0,142.7" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <text x="56.0" y="220" text-anchor="middle" class="axis-label">2025-12-01</text><text x="409.5" y="220" text-anchor="middle" class="axis-label">2026-06-01</text><text x="704.0" y="220" text-anchor="middle" class="axis-label">2026-11-01</text>
+      <circle cx="704" cy="142.7" r="4" fill="#2563eb"/>
+    </svg>
+    <div class="legend"><span><i class="dot blue"></i>月均在线</span><span><i class="dot amber"></i>月峰值</span></div>
+    
+              </div>
+              <div class="columns">
+                <div class="panel">
+                  <h3>运营观察</h3>
+                  <ul class="obs"><li>官方周榜：第 8 名（与上周持平），周内峰值 194,982。</li><li>SteamCharts 近 30 日平均在线 96,512、峰值 249,179。</li><li>最近完整月 November 2026：平均 103,951，峰值 263,888，月度变化 +6.98%。</li><li>2026-12-22 官方当前在线 137,166，较近 30 日均值 +42.1%；由于采样时点不同，仅作方向性参考。</li><li>最近抓取的官方公告中有 7 条带版本、更新、活动或赛事信号，建议运营在对应时间窗口重点核查玩家反馈、活动参与和回流情况。</li></ul>
+                </div>
+                <div class="panel">
+                  <h3>最近官方公告</h3>
+                  <ul class="news"><li><span class="date">2026-12-16</span><a href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463725892" target="_blank" rel="noreferrer">Anti-Cheat Enforcement Update - 12/16/2026</a><span class="tag">更新信号</span></li><li><span class="date">2026-12-16</span><a href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463723110" target="_blank" rel="noreferrer">Apex Legends: Latest Update 12/15/2026</a><span class="tag">更新信号</span></li><li><span class="date">2026-12-14</span><a href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137130705" target="_blank" rel="noreferrer">Apex Legends: Latest Update 12/14/2026</a><span class="tag">更新信号</span></li><li><span class="date">2026-12-14</span><a href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137130380" target="_blank" rel="noreferrer">Apex Legends: Latest Update - 12/14/2026</a><span class="tag">更新信号</span></li><li><span class="date">2026-12-11</span><a href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137116747" target="_blank" rel="noreferrer">Apex Legends: Latest Update 12/10/2026</a><span class="tag">更新信号</span></li><li><span class="date">2026-12-09</span><a href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137111927" target="_blank" rel="noreferrer">Apex Legends: Latest Update - 12/09/2026</a><span class="tag">更新信号</span></li></ul>
+                </div>
+              </div>
+            </section>
+            
+  <footer class="foot">
+    <h3>数据口径与限制</h3>
+    <ul><li>Valve Steam Web API：GetNumberOfCurrentPlayers / GetNewsForApp / GetMostPlayedGames</li><li>SteamCharts：仅用于首次导入历史月度均值与峰值（第三方公开页面）</li><li>Steam 官方当前在线人数是一个时间点快照，不能直接当作日活或全部平台在线人数。</li><li>SteamCharts 月度数据为第三方统计，适合做趋势背景，不作为官方口径。</li><li>公告关键词只做“更新/活动信号”初筛，是否真正影响玩家需要结合版本内容和社区反馈继续验证。</li></ul>
+    <p>仓库里的报告由 <code>python -m gamepulse update</code> 生成；详细文字版见 <a href="./report.md">report.md</a>。</p>
+  </footer>
+</div>
+</body>
+</html>

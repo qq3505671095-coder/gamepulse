@@ -1,0 +1,30 @@
+name: Refresh GamePulse
+
+on:
+  schedule:
+    - cron: "15 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Collect official Steam data and rebuild dashboard
+        run: python -m gamepulse update
+      - name: Commit data and reports
+        run: |
+          git config user.name "gamepulse-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/gamepulse.db docs reports
+          git diff --cached --quiet || git commit -m "chore: refresh GamePulse data"
+          git push

@@ -1,0 +1,26 @@
+{
+  "games": [
+    {
+      "app_id": 730,
+      "slug": "cs2",
+      "name": "Counter-Strike 2",
+      "short_name": "CS2"
+    },
+    {
+      "app_id": 570,
+      "slug": "dota2",
+      "name": "Dota 2",
+      "short_name": "Dota 2"
+    },
+    {
+      "app_id": 1172470,
+      "slug": "apex",
+      "name": "Apex Legends",
+      "short_name": "Apex"
+    }
+  ],
+  "history_months": 12,
+  "news_count": 20,
+  "news_feed": "Community Announcements",
+  "request_delay_seconds": 1.2
+}

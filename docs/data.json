@@ -1,0 +1,669 @@
+{
+  "title": "GamePulse · Steam 游戏热度与版本动态雷达",
+  "generated_at": "2026-12-22T15:39:51+00:00",
+  "games": [
+    {
+      "app_id": 730,
+      "slug": "cs2",
+      "name": "Counter-Strike 2",
+      "short_name": "CS2",
+      "snapshot": {
+        "snapshot_date": "2026-12-22",
+        "captured_at": "2026-12-22T15:38:40+00:00",
+        "player_count": 1099316
+      },
+      "current_players": 1099316,
+      "current_vs_30d_pct": 41.52137967755274,
+      "last_30_days": {
+        "period": "Last 30 Days",
+        "avg_players": 776784.4,
+        "gain_players": 17963.1,
+        "pct_gain": "+2.37%",
+        "peak_players": 1354113
+      },
+      "latest_month": {
+        "period": "November 2026",
+        "period_date": "2026-11-01",
+        "avg_players": 758821.31,
+        "gain_players": -38502.83,
+        "pct_gain": "-4.83%",
+        "peak_players": 1300237
+      },
+      "monthly_history": [
+        {
+          "period": "December 2025",
+          "period_date": "2025-12-01",
+          "avg_players": 991176.89,
+          "gain_players": 9694.44,
+          "pct_gain": "+0.99%",
+          "peak_players": 1620137
+        },
+        {
+          "period": "January 2026",
+          "period_date": "2026-01-01",
+          "avg_players": 1070443.78,
+          "gain_players": 79266.89,
+          "pct_gain": "+8.00%",
+          "peak_players": 1654355
+        },
+        {
+          "period": "February 2026",
+          "period_date": "2026-02-01",
+          "avg_players": 1084094.59,
+          "gain_players": 13650.81,
+          "pct_gain": "+1.28%",
+          "peak_players": 1627561
+        },
+        {
+          "period": "March 2026",
+          "period_date": "2026-03-01",
+          "avg_players": 1069173.12,
+          "gain_players": -14921.47,
+          "pct_gain": "-1.38%",
+          "peak_players": 1717624
+        },
+        {
+          "period": "April 2026",
+          "period_date": "2026-04-01",
+          "avg_players": 974785.71,
+          "gain_players": -94387.41,
+          "pct_gain": "-8.83%",
+          "peak_players": 1564830
+        },
+        {
+          "period": "May 2026",
+          "period_date": "2026-05-01",
+          "avg_players": 932721.03,
+          "gain_players": -42064.68,
+          "pct_gain": "-4.32%",
+          "peak_players": 1489217
+        },
+        {
+          "period": "June 2026",
+          "period_date": "2026-06-01",
+          "avg_players": 916654.53,
+          "gain_players": -16066.51,
+          "pct_gain": "-1.72%",
+          "peak_players": 1573727
+        },
+        {
+          "period": "July 2026",
+          "period_date": "2026-07-01",
+          "avg_players": 853232.45,
+          "gain_players": -63422.08,
+          "pct_gain": "-6.92%",
+          "peak_players": 1420896
+        },
+        {
+          "period": "August 2026",
+          "period_date": "2026-08-01",
+          "avg_players": 825257.8,
+          "gain_players": -27974.65,
+          "pct_gain": "-3.28%",
+          "peak_players": 1331274
+        },
+        {
+          "period": "September 2026",
+          "period_date": "2026-09-01",
+          "avg_players": 805637.82,
+          "gain_players": -19619.98,
+          "pct_gain": "-2.38%",
+          "peak_players": 1450705
+        },
+        {
+          "period": "October 2026",
+          "period_date": "2026-10-01",
+          "avg_players": 797324.15,
+          "gain_players": -8313.68,
+          "pct_gain": "-1.03%",
+          "peak_players": 1402441
+        },
+        {
+          "period": "November 2026",
+          "period_date": "2026-11-01",
+          "avg_players": 758821.31,
+          "gain_players": -38502.83,
+          "pct_gain": "-4.83%",
+          "peak_players": 1300237
+        }
+      ],
+      "ranking": {
+        "snapshot_date": "2026-12-21",
+        "rank": 1,
+        "last_week_rank": 1,
+        "peak_in_game": 1182415
+      },
+      "ranking_text": "第 1 名（与上周持平）",
+      "news": [
+        {
+          "gid": "1852363463726828",
+          "title": "Counter-Strike 2 Update",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463726828",
+          "author": "Vitaliy",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-16T23:09:53+00:00",
+          "contents": "\\Champions Autograph Stickers are now available for purchase in the Major Shop, congratulations to FURIA!All stickers in the Major Shop are now on sale.\\CacheFixed a pixel gap on ammo crates in Bombsite AMirage:Fixed a pixel gap and bullet penetration in Bombsite AInfernoAdjusted map visibility to prevent disappearing geometryAdded grenade clips underneath manhole cover\\Added the next collection of service medals that will become available starting January 1, 2027.Stability improvements.",
+          "is_update": 1
+        },
+        {
+          "gid": "1852363463726825",
+          "title": "FURIA, Champions of Singapore",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463726825",
+          "author": "Gautam",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-16T23:09:34+00:00",
+          "contents": "{STEAM_CLAN_LOC_IMAGE}/3381077/12a435309a64d041ae1f50c80b5485f6553342fc.jpg For the second consecutive Major, FURIA reached the Major Grand Finals in strong form, finishing undefeated in Stage III. And this time, facing Natus Vincere, they would finish the job and capture the organization's first Major Championship. FURIA would take the first two maps in the best of five series, winning 13:5 and 13:7 on Dust II and Ancient. Natus Vincere battled back on Inferno, winning 13:8, but FURIA were too much on Cache, winning 13:4 to take the series 3-1. Celebrate FURIA’s Major victory with Champions stickers, now available in-game. And with the Major coming to a close, all PGL Singapore Major sticke...",
+          "is_update": 1
+        },
+        {
+          "gid": "1851729137123967",
+          "title": "The PGL Singapore Major Grand Finals",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137123967",
+          "author": "COMPLEX",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-12T19:02:20+00:00",
+          "contents": "{STEAM_CLAN_LOC_IMAGE}/3381077/fc872e428a2ea89432ed86e31b273e76dc645048.png Two teams remain and the Grand Finals of the PGL Singapore Major are set! FURIA have advanced to their second consecutive Major Grand Finals by defeating Team Spirit 2-1 in the Quarterfinals and The One 2-0 in the Semifinals. In the Semifinals, FURIA were dominant on Cache, winning 13:2, and booked their ticket to Championship Sunday by finishing off the series 13:9 on Dust II. On the other side of the bracket, Natus Vincere have been undefeated in the Playoffs, defeating FUT and G2 Esports 2-0 in the Quarters and Semis. In the Semifinals, Natus Vincere took Mirage 13:9 and punched their ticket to the Grand Finals on...",
+          "is_update": 1
+        },
+        {
+          "gid": "1851095567592272",
+          "title": "Playoffs at the PGL Singapore Major",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567592272",
+          "author": "COMPLEX",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-08T17:21:42+00:00",
+          "contents": "https://clan.fastly.steamstatic.com/images/3381077/337a1000a0f1527221309a0505207d3b464f07de.png The Playoffs of the PGL Major Singapore 2026 are upon us, and eight teams have advanced to Singapore Indoor Stadium to compete for a Major Championship. In Stage III, FURIA and FUT advanced with perfect records, finishing 3-0. G2 Esports, Vitality, and The One advanced at 3-1, and Ninjas in Pyjamas, Natus Vincere, and Team Spirit were the last three teams in with 3-2 records. Stage III standings set up the following Quarterfinals matchups, which take place on December 10th and 11th: G2 Esports vs. Ninjas in Pyjamas (December 10th, 17:00 SGT) FUT vs. Natus Vincere (December 10th, 20:00 SGT) Vitalit...",
+          "is_update": 1
+        },
+        {
+          "gid": "1849827110444052",
+          "title": "Counter-Strike 2 Update",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110444052",
+          "author": "Vitaliy",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-11-23T23:02:07+00:00",
+          "contents": "\\CobblestoneFixed a spot in princess tower where the bomb could be thrown out of reachFixed some bad wall bang locationsFixes for smoother player movement throughout the levelFixed some bad boosts and walkable ledgesFixed a location at B where grenades could fall through the worldFixed various gaps in the world\\Fixed third-person silent reload animations to play at correct speedVarious stability improvements",
+          "is_update": 1
+        },
+        {
+          "gid": "1849827110426557",
+          "title": "Counter-Strike 2 Update",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110426557",
+          "author": "Vitaliy",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-11-19T00:57:59+00:00",
+          "contents": "\\CobblestoneFixed some walkable ledges in long AFixed map issue that was loading an empty skyboxFixed an audio blocker issue by mid/AAdded a grenade clip to assault van bumperFixed various gaps in the worldInfernoFixed grenade and Molotov exploit spot from church to dark on bombsite B.\\Updated slow reload animation for the AWPOptimized ground burn decals under smoke on very high graphics settings\\Players in Switzerland will have an X-Ray Scanner tab in their Inventory. For those players, containers can only be opened via X-Ray Scanner. The X-Ray Scanner will come preloaded with a one-time exclusive non-tradable \"Genuine P250 | X-Ray\", which must be claimed before using the X-Ray Scanner to r...",
+          "is_update": 1
+        },
+        {
+          "gid": "1849827110421976",
+          "title": "Counter-Strike 2 Update",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110421976",
+          "author": "Mr. Mario Kart",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-11-17T23:40:07+00:00",
+          "contents": "The PGL Singapore 2026 Major Hub is now available. Visit the hub to purchase tournament items, play the Pick'Em Challenge, and more. Purchase a Singapore 2026 Viewer Pass to receive an upgradable Singapore 2026 Coin. With an active pass, you can upgrade your coin and earn rewards by playing the Pick'Em Challenge. Additionally, you will show up on the Active Pass Leaderboard where you can compare your Pick'Em Challenge performance to your friends. Added Cobblestone map to official Casual, Competitive, Wingman, Retakes, and Deathmatch matchmaking. Removed Boulder, Fachwerk, and Shelter from official matchmaking pool. Added 8 new music kits from Monstercat. Fixed head dipping too low at extreme...",
+          "is_update": 1
+        },
+        {
+          "gid": "1849827110421973",
+          "title": "The Cobbled Road to Singapore",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110421973",
+          "author": "Gautam",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-11-17T23:38:40+00:00",
+          "contents": "Today's update features the return of a legendary map. Welcome back, Cobblestone! Cobblestone veterans will feel at home in familiar locations like drop, chicken coop, and stables. But don't get cold feet, the map has undergone changes and features new pathways and locations for players to master. And it's cold now, so watch your crunchy footsteps as you trudge through the snow to the bombsites. Cobblestone can be found in Competitive, Wingman, and in its own map group in Casual, Deathmatch, and Retakes. PGL Major Singapore 2026 Tournament Items The Singapore 2026 Major is right around the corner, which means it's time for Tournament items! Major Viewer Passes and Team and Player Autograph s...",
+          "is_update": 1
+        }
+      ],
+      "update_news_30d": 5
+    },
+    {
+      "app_id": 570,
+      "slug": "dota2",
+      "name": "Dota 2",
+      "short_name": "Dota 2",
+      "snapshot": {
+        "snapshot_date": "2026-12-22",
+        "captured_at": "2026-12-22T15:38:40+00:00",
+        "player_count": 760519
+      },
+      "current_players": 760519,
+      "current_vs_30d_pct": 26.008636238873528,
+      "last_30_days": {
+        "period": "Last 30 Days",
+        "avg_players": 603545.14,
+        "gain_players": 51449.2,
+        "pct_gain": "+9.32%",
+        "peak_players": 1116476
+      },
+      "latest_month": {
+        "period": "November 2026",
+        "period_date": "2026-11-01",
+        "avg_players": 552095.98,
+        "gain_players": -96104.27,
+        "pct_gain": "-14.83%",
+        "peak_players": 887080
+      },
+      "monthly_history": [
+        {
+          "period": "December 2025",
+          "period_date": "2025-12-01",
+          "avg_players": 594289.94,
+          "gain_players": 10546.17,
+          "pct_gain": "+1.81%",
+          "peak_players": 903542
+        },
+        {
+          "period": "January 2026",
+          "period_date": "2026-01-01",
+          "avg_players": 569324.18,
+          "gain_players": -24965.76,
+          "pct_gain": "-4.20%",
+          "peak_players": 855690
+        },
+        {
+          "period": "February 2026",
+          "period_date": "2026-02-01",
+          "avg_players": 597009.82,
+          "gain_players": 27685.64,
+          "pct_gain": "+4.86%",
+          "peak_players": 869734
+        },
+        {
+          "period": "March 2026",
+          "period_date": "2026-03-01",
+          "avg_players": 477855.57,
+          "gain_players": -119154.25,
+          "pct_gain": "-19.96%",
+          "peak_players": 859016
+        },
+        {
+          "period": "April 2026",
+          "period_date": "2026-04-01",
+          "avg_players": 425918.58,
+          "gain_players": -51936.99,
+          "pct_gain": "-10.87%",
+          "peak_players": 695006
+        },
+        {
+          "period": "May 2026",
+          "period_date": "2026-05-01",
+          "avg_players": 422693.28,
+          "gain_players": -3225.29,
+          "pct_gain": "-0.76%",
+          "peak_players": 664213
+        },
+        {
+          "period": "June 2026",
+          "period_date": "2026-06-01",
+          "avg_players": 466001.97,
+          "gain_players": 43308.69,
+          "pct_gain": "+10.25%",
+          "peak_players": 862639
+        },
+        {
+          "period": "July 2026",
+          "period_date": "2026-07-01",
+          "avg_players": 545528.29,
+          "gain_players": 79526.32,
+          "pct_gain": "+17.07%",
+          "peak_players": 860019
+        },
+        {
+          "period": "August 2026",
+          "period_date": "2026-08-01",
+          "avg_players": 617077.9,
+          "gain_players": 71549.61,
+          "pct_gain": "+13.12%",
+          "peak_players": 981123
+        },
+        {
+          "period": "September 2026",
+          "period_date": "2026-09-01",
+          "avg_players": 571294.32,
+          "gain_players": -45783.58,
+          "pct_gain": "-7.42%",
+          "peak_players": 919002
+        },
+        {
+          "period": "October 2026",
+          "period_date": "2026-10-01",
+          "avg_players": 648200.26,
+          "gain_players": 76905.94,
+          "pct_gain": "+13.46%",
+          "peak_players": 1096364
+        },
+        {
+          "period": "November 2026",
+          "period_date": "2026-11-01",
+          "avg_players": 552095.98,
+          "gain_players": -96104.27,
+          "pct_gain": "-14.83%",
+          "peak_players": 887080
+        }
+      ],
+      "ranking": {
+        "snapshot_date": "2026-12-21",
+        "rank": 2,
+        "last_week_rank": 2,
+        "peak_in_game": 774961
+      },
+      "ranking_text": "第 2 名（与上周持平）",
+      "news": [
+        {
+          "gid": "1851729137112094",
+          "title": "NEW HERO: BEX & BOGG",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137112094",
+          "author": "krAnk0r",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-09T22:08:52+00:00",
+          "contents": "{STEAM_CLAN_LOC_IMAGE}/3703047/ab0dd63358e892d3d412a0f9864ad8ce5fb7276b.png Her whole life, everyone's told Bex (junior witch second class) not to summon Bogg Shuggoth (the World Devourer) into our world, even though he always seemed really nice when he whispered to her in the dark to summon him into our world. Well, it turns out Bex was right and everyone else was wrong. All Bogg Shuggoth wanted to devour was her friendship. Introducing BEX & BOGG, Dota's newest combined hero of two inseparable best friends — especially on the battlefield, where they enjoy typical best friend stuff like summoning unspeakable cosmic horrors, driving their enemies murderously insane, and merging into a rollin...",
+          "is_update": 0
+        },
+        {
+          "gid": "1851095567589435",
+          "title": "Dota 2 Update - 12/7/2026",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567589435",
+          "author": "Vatyx",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-07T23:52:43+00:00",
+          "contents": "Over the past few days we've made various bug fixes and improvements: Midway of Madness Games now award Seeing Stones for playing and half a candyworks reroll if Cogliacci is defeated Cogs earned now scale by 10% for each difficulty level above Difficulty 1 Cooldowns are now refreshed after boss rounds Fixed the achievement related to dealing 1,000,000 damage in a run and defeating Cogliacci not taking into account the damage dealt to Cogliacci when determining if the achievement had been reached Fixed the achievement related to not purchasing any lives and defeating Cogliacci on difficulty 3 incorrectly requiring all players to not purchase a life several achievements not correctly counting...",
+          "is_update": 1
+        },
+        {
+          "gid": "1851095567570780",
+          "title": "The Dark Carnival Returns: Cosmic Chaos is Here",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567570780",
+          "author": "kyled",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-03T00:25:01+00:00",
+          "contents": "{STEAM_CLAN_LOC_IMAGE}/3703047/22899be7a400f1b3da2bf9b0f267e93a4566c922.png You've all waited patiently -- most of you, anyway, not you, yes you, we see you, stop fidgeting -- and now you can finally stop all that patient waiting and begin the considerably less pleasant business of QUESTIONING YOUR OWN SANITY. Are you going mad? Or was it all a dream? But if it was, what are these Automaton cosmetics doing in your inventory? No! NO! And then you commence your long, screaming descent into the tenebrous abyss of madness, you know how this stuff works. That's right, it's time for COSMIC CHAOS, as the Ringmaster's necromancer brother Cogliacci unleashes the Dark Old Ones from their cosmic prison...",
+          "is_update": 0
+        },
+        {
+          "gid": "1850460852979142",
+          "title": "7.42a Gameplay Patch",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852979142",
+          "author": "flynnch",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-11-24T23:39:04+00:00",
+          "contents": "Patch 7.42a is out now and you can check out the patch notes here. In addition, we've recently addressed the following issues: Fixed a server crash related to the Tormentor dying Fixed a crash that sometimes occurred when building Ristul's Devotion Fixed a server crash that could happen when Kez's Grappling Claw is reflected Fixed a crash related to Techies' Sticky Bomb Fixed pseudo-queued orders not getting the correct priority (e.g. Naga Siren's Mirror Image interrupting Power Treads toggling) Fixed some subtle \"stop\" command behavior Fixed a bug with turning to face a point to cast Fixed lane creeps giving up on their path on the last segment before reaching their goal Fixed cast attacks ...",
+          "is_update": 1
+        },
+        {
+          "gid": "1849827110425804",
+          "title": "7.42 Gameplay Update",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110425804",
+          "author": "flynnch",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-11-18T20:00:46+00:00",
+          "contents": "{STEAM_CLAN_LOC_IMAGE}/3703047/adf1013ad1d68cac20ef37fe8bdb5282c3d9c245.png Patch 7.42 is out now and you can check out the patch notes here. In addition, we've made the following improvements and bug fixes: Added functionality to bind hotkeys for individual abilities on Invoker's Invoked Spells, Largo's songs, and Kez's Sai abilities Added unit ability hotkey settings for Lycan's Summon Wolves, Kobold Soldier, Giant Wolf, Radigull, Odobenus Frostmage, Eimermole Foreman, Ancient Croaker, Ancient Marshmage, and Ancient Ogre Seal Added option to show silhouettes for units when they are visually obstructed Added Hand of Midas as its own category in Dota+ Gold Received Breakdowns Improved client...",
+          "is_update": 1
+        },
+        {
+          "gid": "1846018067924633",
+          "title": "Inside the Trove of Terror",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846018067924633",
+          "author": "eugenep",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-10-07T00:22:41+00:00",
+          "contents": "Some time ago, a time now none of us can quite recall, we began to set our minds on matters of the monstrous. Our work has always concerned itself with the manufacture of frightening things, so there was no reason at that time for alarm.Until we began to fill a new treasure chest with item sets themed around eldritch and otherworldly designs.As each horrific creation took more defined shape, unsettling yet tantalizing inspirations took hold of us. Fantastical and Immortal glamours coalesced around each and every set; they grew more spellbinding, a vision that would remain, stuck fast in the mind's eye. Thoughts of monsters birthed thoughts of even more monstrous monsters. Our minds became ga...",
+          "is_update": 0
+        },
+        {
+          "gid": "1843481262705400",
+          "title": "7.41f Gameplay Patch",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1843481262705400",
+          "author": "flynnch",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-09-15T18:44:25+00:00",
+          "contents": "Patch 7.41f is out now and you can check out the patch notes here. In addition, we've recently addressed the following issues: Fixed spot on map near the top Roshan Pit where a hero could hide within the geometry of the cave Fixed being able to mark items for sale that are normally unsellable during their initial sellback period Fixed Tranquil Boots not going on cooldown when disassembled from stash Fixed Bane's Nightmare removing vision from debuff immune targets Fixed Bounty Hunter's Big Game Hunter not granting any bonus gold Fixed Elder Titan's Astral Spirit being able to Echo Stomp while being recalled Fixed Lone Druid's Spirit Bear remaining under the control of the original player whe...",
+          "is_update": 1
+        },
+        {
+          "gid": "1842212951298513",
+          "title": "The International 2026 Grand Champions",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1842212951298513",
+          "author": "krAnk0r",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-08-27T01:07:42+00:00",
+          "contents": "Congratulations to Team Spirit, Grand Champions at The International 2026. After enduring a challenging year, Team Spirit regained their ultimate form just in time to take a five-game Grand Finals slugfest and claim the Aegis of Champions in Shanghai.Spirit's Group Stage started strong, with 2-0 victories over both Xtreme Gaming and Aurora Gaming. They followed with 2-1 win over Team Liquid that put Spirit just one series win away from qualifying for the main stage. They wouldn't get it. Instead, they served as a stepping stone. First to Team Vision, who dropped Spirit in just two games to secure their own invite to the arena. Next, Nigma Galaxy followed suit, handing Spirit another 0-2 loss...",
+          "is_update": 0
+        }
+      ],
+      "update_news_30d": 2
+    },
+    {
+      "app_id": 1172470,
+      "slug": "apex",
+      "name": "Apex Legends",
+      "short_name": "Apex",
+      "snapshot": {
+        "snapshot_date": "2026-12-22",
+        "captured_at": "2026-12-22T15:38:40+00:00",
+        "player_count": 137166
+      },
+      "current_players": 137166,
+      "current_vs_30d_pct": 42.12343599565151,
+      "last_30_days": {
+        "period": "Last 30 Days",
+        "avg_players": 96511.88,
+        "gain_players": -7439.4,
+        "pct_gain": "-7.16%",
+        "peak_players": 249179
+      },
+      "latest_month": {
+        "period": "November 2026",
+        "period_date": "2026-11-01",
+        "avg_players": 103951.3,
+        "gain_players": 6780.16,
+        "pct_gain": "+6.98%",
+        "peak_players": 263888
+      },
+      "monthly_history": [
+        {
+          "period": "December 2025",
+          "period_date": "2025-12-01",
+          "avg_players": 78780.9,
+          "gain_players": -11202.26,
+          "pct_gain": "-12.45%",
+          "peak_players": 191112
+        },
+        {
+          "period": "January 2026",
+          "period_date": "2026-01-01",
+          "avg_players": 86432.72,
+          "gain_players": 7651.81,
+          "pct_gain": "+9.71%",
+          "peak_players": 206450
+        },
+        {
+          "period": "February 2026",
+          "period_date": "2026-02-01",
+          "avg_players": 88899.87,
+          "gain_players": 2467.15,
+          "pct_gain": "+2.85%",
+          "peak_players": 203439
+        },
+        {
+          "period": "March 2026",
+          "period_date": "2026-03-01",
+          "avg_players": 111603.39,
+          "gain_players": 22703.52,
+          "pct_gain": "+25.54%",
+          "peak_players": 287202
+        },
+        {
+          "period": "April 2026",
+          "period_date": "2026-04-01",
+          "avg_players": 124387.18,
+          "gain_players": 12783.79,
+          "pct_gain": "+11.45%",
+          "peak_players": 301520
+        },
+        {
+          "period": "May 2026",
+          "period_date": "2026-05-01",
+          "avg_players": 128963.96,
+          "gain_players": 4576.78,
+          "pct_gain": "+3.68%",
+          "peak_players": 324964
+        },
+        {
+          "period": "June 2026",
+          "period_date": "2026-06-01",
+          "avg_players": 104455.48,
+          "gain_players": -24508.48,
+          "pct_gain": "-19.00%",
+          "peak_players": 254117
+        },
+        {
+          "period": "July 2026",
+          "period_date": "2026-07-01",
+          "avg_players": 97484.57,
+          "gain_players": -6970.91,
+          "pct_gain": "-6.67%",
+          "peak_players": 214120
+        },
+        {
+          "period": "August 2026",
+          "period_date": "2026-08-01",
+          "avg_players": 127651.21,
+          "gain_players": 30166.64,
+          "pct_gain": "+30.95%",
+          "peak_players": 291356
+        },
+        {
+          "period": "September 2026",
+          "period_date": "2026-09-01",
+          "avg_players": 115146.51,
+          "gain_players": -12504.7,
+          "pct_gain": "-9.80%",
+          "peak_players": 270994
+        },
+        {
+          "period": "October 2026",
+          "period_date": "2026-10-01",
+          "avg_players": 97171.15,
+          "gain_players": -17975.36,
+          "pct_gain": "-15.61%",
+          "peak_players": 238375
+        },
+        {
+          "period": "November 2026",
+          "period_date": "2026-11-01",
+          "avg_players": 103951.3,
+          "gain_players": 6780.16,
+          "pct_gain": "+6.98%",
+          "peak_players": 263888
+        }
+      ],
+      "ranking": {
+        "snapshot_date": "2026-12-21",
+        "rank": 8,
+        "last_week_rank": 8,
+        "peak_in_game": 194982
+      },
+      "ranking_text": "第 8 名（与上周持平）",
+      "news": [
+        {
+          "gid": "1852363463725892",
+          "title": "Anti-Cheat Enforcement Update - 12/16/2026",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463725892",
+          "author": "rspn_jax",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-16T18:08:31+00:00",
+          "contents": "We are continuing to expand our anti-cheat efforts across all platforms, with a particular focus on addressing unauthorized controller hardware and software that provide unfair gameplay advantages.Controller Cheating EnforcementNew detection tools have strengthened enforcement actions against players using unauthorized controller hardware to gain an unfair advantage. Our recent enforcement wave targeted 366 504 high-ranking players across Xbox and PlayStation, including Masters and Predator players, identified using blatant hardware cheats this past week. These players have been hardware banned from the game. Enforcement will expand over the coming week to capture a significantly larger numb...",
+          "is_update": 1
+        },
+        {
+          "gid": "1852363463723110",
+          "title": "Apex Legends: Latest Update 12/15/2026",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463723110",
+          "author": "RSPN_Matty",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-16T04:42:46+00:00",
+          "contents": "✅FIXED: - Fixed an issue that caused Ranked matchmaking to be temporarily unavailable. - Fixed an issue that blocked players in the New User flow from entering matches. - Resolved an issue resulting in players receiving an abandonment penalty at the end of certain Winter Express matches. - Fixed an issue causing players’ shop tabs to appear empty. 🛠️ADJUSTED: - Made adjustments to Winter Express’ matchmaking to shorten queue times.💡REMINDER:- While a new Battle Pass and Split 2 started today, the official mid season update begins on January 5th. As with previous years, these events are decoupled to accommodate the holiday break. Cipher’s Mid Season Patch Notes will be available on January 4t...",
+          "is_update": 1
+        },
+        {
+          "gid": "1851729137130705",
+          "title": "Apex Legends: Latest Update 12/14/2026",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137130705",
+          "author": "RSPN_Bean",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-14T19:24:05+00:00",
+          "contents": "INVESTIGATING:We are investigating an active issue impacting network connectivity for some players. Currently, the reach and impact of these issues is believed to be minimal.",
+          "is_update": 1
+        },
+        {
+          "gid": "1851729137130380",
+          "title": "Apex Legends: Latest Update - 12/14/2026",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137130380",
+          "author": "rspn_jax",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-14T17:58:22+00:00",
+          "contents": "We saw a lot of discourse around the recent nerfs to the Nemesis and C.A.R. and wanted to provide more insight into why our teams decided these changes were necessary.As you can see, the popularity of the Nemesis and C.A.R. eclipsed the usage of the next most popular weapon. Prior to the changes, the Nemesis/CAR combo was used by ~14% of all players. This number, and reliance on two specific weapons, indicates unhealthy weapon balance and necessitated an urgent change. Since we made the change, you can see that the reliance on these two weapons has fallen off and we’ve seen an increase in usage by all other weapons across the board. Managing these peaks and keeping usage numbers for all weap...",
+          "is_update": 1
+        },
+        {
+          "gid": "1851729137116747",
+          "title": "Apex Legends: Latest Update 12/10/2026",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137116747",
+          "author": "RSPN_Bean",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-11T00:55:30+00:00",
+          "contents": "FIXED:An issue in Diamond Goliath Matches where the Summary > Experience tab displayed an incorrect entry costsAn issue where players could attack enemies while temporarily invulnerable after respawning on the train in Winter Express ADJUSTED:Crypto’s EMP reduced full shield damage to 50",
+          "is_update": 1
+        },
+        {
+          "gid": "1851729137111927",
+          "title": "Apex Legends: Latest Update - 12/09/2026",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137111927",
+          "author": "rspn_jax",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-09T21:08:35+00:00",
+          "contents": "🛠️ADJUSTED: C.A.R. SMG Dev Note: The C.A.R. has been dominating the Cipher close-quarters meta. These changes increase its TTK slightly, reduce its damage output in extended firefights & 1 v 2+ scenarios, and make it less reliable in hipfire (at >10m ranges) to offset its longer-range stability.Decreased damage to 13 (was 14)Slightly increased reload timesIncreased hipfire spread (min/max/bloom rate)First draw (time between pick-up and fire) time increasedNemesis Burst AR Dev Note: The Nemesis remains the most popular and reliable weapon despite recent nerfs. Reducing the bursts in each mag will require greater precision to secure kills. Recoil has been adjusted again to affect its reliabili...",
+          "is_update": 1
+        },
+        {
+          "gid": "1851095567593082",
+          "title": "Apex Legends™: Winter Express Event",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567593082",
+          "author": "Electronic Arts",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-08T21:29:27+00:00",
+          "contents": "Fight to take the train from the defending squad, or hold that festive train like your life depends on it.3 squads get on, only 1 gets offTake your pick from any Legend and one of 5 loadouts before you spawn. The 2 attacking squads spawn on the Dropship, while the defending squad (the Champions) spawn on the train. There’s no looting: health regenerates, and you have infinite Shield Cells and ammo, so the only thing you need to focus on is capturing that train.The first squad to hold the train for 3 rounds wins. Take and hold the trainThe clock starts when the train pulls into a station, then you’ve got 60 seconds to capture , fighting until there are no other squads left riding the train. I...",
+          "is_update": 1
+        },
+        {
+          "gid": "1851095567588736",
+          "title": "Drop into the cold zone in style",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567588736",
+          "author": "Electronic Arts",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-07T19:13:15+00:00",
+          "contents": "Winter has officially arrived in the Outlands! Shine up your loadout and squad up with your friends for the ultimate battle in Apex Legends™. Boot up and claim the Gold World's Edge Train Weapon charm to show off your holiday bling as you try to secure three match victories.Find out more about upcoming EA Play benefits at https://store.steampowered.com/subscriptions/ea or follow us on X (Twitter) and Instagram @eaplay.",
+          "is_update": 0
+        }
+      ],
+      "update_news_30d": 7
+    }
+  ],
+  "stats": {
+    "games": 3,
+    "official_snapshots": 3,
+    "news_items": 44,
+    "latest_snapshot_date": "2026-12-22"
+  },
+  "sources": [
+    "Valve Steam Web API：GetNumberOfCurrentPlayers / GetNewsForApp / GetMostPlayedGames",
+    "SteamCharts：仅用于首次导入历史月度均值与峰值（第三方公开页面）"
+  ],
+  "limitations": [
+    "Steam 官方当前在线人数是一个时间点快照，不能直接当作日活或全部平台在线人数。",
+    "SteamCharts 月度数据为第三方统计，适合做趋势背景，不作为官方口径。",
+    "公告关键词只做“更新/活动信号”初筛，是否真正影响玩家需要结合版本内容和社区反馈继续验证。"
+  ]
+}
