@@ -6,6 +6,18 @@
 
 > 求职相关的个人总交接放在本地桌面，不放入这个公开仓库。
 
+## 0. 2026-12-23 升级记录（本轮，接手先读）
+
+- **游戏扩到 6 款**：在 CS2（730）、Dota 2（570）、Apex（1172470）基础上新增 PUBG: BATTLEGROUNDS（578080）、Rust（252490）、Warframe（230410）；三款新游戏已验证 Valve 的在线/公告/周榜接口并完成 SteamCharts 月度历史首次导入。
+- **观察期规则**：累计不足 14 个每日快照时，看板只显示“观察中 X/14 天”，不计算趋势；满 14 天后自动计算最近 7 日均值 vs 此前最多 28 天基线、比值与 z-score（|z|≥2 标记异常波动）。当前快照：CS2/Dota/Apex 2 天，三款新游戏 1 天，全部仍在观察期。
+- **公告分类**：`gamepulse/collect.py` 的 `classify_news()` 用标题优先的关键词规则分为 版本更新/活动/赛事/补偿/维护/反作弊/其他，并在看板汇总最近 30 天信号。
+- **公告前后初筛**：`gamepulse/analyze.py` 的 `build_event_study()` 在快照满 14 天后，对版本/活动/赛事公告比较公告前后各 3 个自然日快照均值；当前只显示“观察中”，不编结果。
+- **看板重做**：`gamepulse/web/` 为原生 HTML/CSS/JS 模板，`report.py` 复制到 `docs/` 并写 `docs/data.json`；三页：总览 / 游戏 / 公告与方法；新增数据质量检查、数据字典、本周周报（`reports/weekly_<ISO周>.md` 与 `docs/weekly.md`）。
+- **SQL**：`sql/01_views.sql`、`sql/02_queries.sql` 与 `gamepulse/sql.py`；`python -m gamepulse sql` 运行 10 条查询并写 `reports/sql_checks.json`。
+- **测试**：新增 `tests/test_upgrade.py`（分类、观察期、事件初筛、看板契约），合计 11 个测试全过；`.github/workflows/update.yml` 在更新后先跑 SQL 再跑测试，并提交 `README.md`。
+- **README** 由 `report.py:build_readme()` 生成（含简历 3 条、60–90 秒演示稿、10 个面试问答、四项目导航）。
+- **注意**：早期 3 款游戏前两条快照的采集时刻不同（15:14 UTC vs 12:18 UTC），看板里“较上次快照”只展示差值，不当作日环比；观察期基线会随每日 00:15 UTC 快照逐步稳定。
+
 ## 1. 一句话状态
 
 **GamePulse · Steam 游戏热度与版本动态雷达** 是一个面向游戏运营 / 数据运营岗位的个人作品集项目：用 Python 采集 Valve Steam 官方在线人数、周榜和开发者公告，结合 SteamCharts 首次导入的历史月度数据，写入 SQLite，并自动生成静态 HTML 看板与中文报告。

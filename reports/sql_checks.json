@@ -1,0 +1,206 @@
+{
+  "latest_snapshot_with_change": {
+    "rows": 6,
+    "preview": [
+      {
+        "short_name": "CS2",
+        "snapshot_date": "2026-12-23",
+        "player_count": 1087932,
+        "prev_players": 1099316,
+        "pct_change": -1.04
+      },
+      {
+        "short_name": "PUBG",
+        "snapshot_date": "2026-12-23",
+        "player_count": 656936,
+        "prev_players": null,
+        "pct_change": null
+      },
+      {
+        "short_name": "Dota 2",
+        "snapshot_date": "2026-12-23",
+        "player_count": 619590,
+        "prev_players": 760519,
+        "pct_change": -18.53
+      }
+    ]
+  },
+  "snapshot_coverage_by_game": {
+    "rows": 6,
+    "preview": [
+      {
+        "short_name": "Apex",
+        "snapshot_days": 2,
+        "first_date": "2026-12-22",
+        "last_date": "2026-12-23"
+      },
+      {
+        "short_name": "CS2",
+        "snapshot_days": 2,
+        "first_date": "2026-12-22",
+        "last_date": "2026-12-23"
+      },
+      {
+        "short_name": "Dota 2",
+        "snapshot_days": 2,
+        "first_date": "2026-12-22",
+        "last_date": "2026-12-23"
+      }
+    ]
+  },
+  "snapshot_totals_by_day": {
+    "rows": 2,
+    "preview": [
+      {
+        "snapshot_date": "2026-12-22",
+        "games_with_snapshot": 3,
+        "total_current_players": 1997001
+      },
+      {
+        "snapshot_date": "2026-12-23",
+        "games_with_snapshot": 6,
+        "total_current_players": 2660968
+      }
+    ]
+  },
+  "latest_five_news_per_game": {
+    "rows": 30,
+    "preview": [
+      {
+        "short_name": "Apex",
+        "published_at": "2026-12-23T00:24:59+00:00",
+        "title": "Apex Legends™ End of Year Sale",
+        "is_update": 0
+      },
+      {
+        "short_name": "Apex",
+        "published_at": "2026-12-16T18:08:31+00:00",
+        "title": "Anti-Cheat Enforcement Update - 12/16/2026",
+        "is_update": 1
+      },
+      {
+        "short_name": "Apex",
+        "published_at": "2026-12-16T04:42:46+00:00",
+        "title": "Apex Legends: Latest Update 12/15/2026",
+        "is_update": 1
+      }
+    ]
+  },
+  "news_count_by_game": {
+    "rows": 6,
+    "preview": [
+      {
+        "short_name": "PUBG",
+        "news_items": 19,
+        "keyword_update_signals": 9
+      },
+      {
+        "short_name": "Apex",
+        "news_items": 18,
+        "keyword_update_signals": 13
+      },
+      {
+        "short_name": "CS2",
+        "news_items": 14,
+        "keyword_update_signals": 14
+      }
+    ]
+  },
+  "monthly_history_latest": {
+    "rows": 72,
+    "preview": [
+      {
+        "short_name": "Apex",
+        "period": "December 2025",
+        "period_date": "2025-12-01",
+        "avg_players": 78780.9,
+        "peak_players": 191112,
+        "pct_gain": "-12.45%"
+      },
+      {
+        "short_name": "Apex",
+        "period": "January 2026",
+        "period_date": "2026-01-01",
+        "avg_players": 86432.72,
+        "peak_players": 206450,
+        "pct_gain": "+9.71%"
+      },
+      {
+        "short_name": "Apex",
+        "period": "February 2026",
+        "period_date": "2026-02-01",
+        "avg_players": 88899.87,
+        "peak_players": 203439,
+        "pct_gain": "+2.85%"
+      }
+    ]
+  },
+  "last_three_month_avg_by_game": {
+    "rows": 6,
+    "preview": [
+      {
+        "short_name": "CS2",
+        "months_used": 3,
+        "avg_players_3m": 787261.0
+      },
+      {
+        "short_name": "Dota 2",
+        "months_used": 3,
+        "avg_players_3m": 590530.0
+      },
+      {
+        "short_name": "PUBG",
+        "months_used": 3,
+        "avg_players_3m": 311501.0
+      }
+    ]
+  },
+  "latest_ranking_by_game": {
+    "rows": 6,
+    "preview": [
+      {
+        "short_name": "CS2",
+        "snapshot_date": "2026-12-22",
+        "rank": 1,
+        "last_week_rank": 1,
+        "peak_in_game": 1211235
+      },
+      {
+        "short_name": "Dota 2",
+        "snapshot_date": "2026-12-22",
+        "rank": 2,
+        "last_week_rank": 2,
+        "peak_in_game": 766594
+      },
+      {
+        "short_name": "PUBG",
+        "snapshot_date": "2026-12-22",
+        "rank": 3,
+        "last_week_rank": 3,
+        "peak_in_game": 817795
+      }
+    ]
+  },
+  "ranking_coverage": {
+    "rows": 1,
+    "preview": [
+      {
+        "tracked_games": 6,
+        "games_with_ranking": 6
+      }
+    ]
+  },
+  "snapshot_history_cs2": {
+    "rows": 2,
+    "preview": [
+      {
+        "snapshot_date": "2026-12-22",
+        "player_count": 1099316
+      },
+      {
+        "snapshot_date": "2026-12-23",
+        "player_count": 1087932
+      }
+    ]
+  }
+}

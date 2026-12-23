@@ -30,6 +30,15 @@ UPDATE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
+CATEGORY_RULES = [
+    ("补偿", re.compile(r"compensat|make[- ]?good|apolog|补偿|道歉", re.IGNORECASE)),
+    ("反作弊", re.compile(r"anti[- ]?cheat|\bvac\b|\bban(ned|s)?\b|封禁|反外挂|作弊", re.IGNORECASE)),
+    ("维护", re.compile(r"maintenance|downtime|server maintenance|服务器?维护|停机", re.IGNORECASE)),
+    ("赛事", re.compile(r"esports?|tournament|championship|\bmajor\b|赛事|锦标赛|联赛", re.IGNORECASE)),
+    ("版本更新", re.compile(r"\b(update|patch|hotfix|release\s*notes?)\b|更新|补丁|热修|版本", re.IGNORECASE)),
+    ("活动", re.compile(r"\bevent\b|\bseason\b|battle\s*pass|\bpass\b|\bsale\b|festival|holiday|rustmas|new\s*year|活动|赛季|通行证|庆典|促销", re.IGNORECASE)),
+]
+
 CHINA_TZ = ZoneInfo("Asia/Shanghai")
 
 
@@ -67,6 +76,19 @@ def clean_html(text: str | None) -> str:
 
 def has_update_signal(title: str, contents: str | None = None) -> bool:
     return bool(UPDATE_PATTERN.search(f"{title or ''} {contents or ''}"))
+
+
+def classify_news(title: str, contents: str | None = None) -> dict[str, Any]:
+    """Keyword rules mapping official news to an operations category.
+
+    Title is checked first; only when no rule matches do we look at the first
+    300 characters of the body (to avoid incidental words deep in patch notes).
+    """
+    tags = [name for name, pattern in CATEGORY_RULES if pattern.search(title or "")]
+    if not tags and contents:
+        body = str(contents)[:300]
+        tags = [name for name, pattern in CATEGORY_RULES if pattern.search(body)]
+    return {"category": tags[0] if tags else "其他", "tags": tags}
 
 
 def _number(value: Any) -> float | None:

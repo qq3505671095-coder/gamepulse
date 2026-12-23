@@ -17,10 +17,33 @@
       "slug": "apex",
       "name": "Apex Legends",
       "short_name": "Apex"
+    },
+    {
+      "app_id": 578080,
+      "slug": "pubg",
+      "name": "PUBG: BATTLEGROUNDS",
+      "short_name": "PUBG"
+    },
+    {
+      "app_id": 252490,
+      "slug": "rust",
+      "name": "Rust",
+      "short_name": "Rust"
+    },
+    {
+      "app_id": 230410,
+      "slug": "warframe",
+      "name": "Warframe",
+      "short_name": "Warframe"
     }
   ],
   "history_months": 12,
   "news_count": 20,
   "news_feed": "Community Announcements",
-  "request_delay_seconds": 1.2
+  "request_delay_seconds": 1.2,
+  "observation": {
+    "min_days": 14,
+    "recent_days": 7,
+    "baseline_days": 28
+  }
 }

@@ -1,6 +1,6 @@
 {
   "title": "GamePulse · Steam 游戏热度与版本动态雷达",
-  "generated_at": "2026-12-23T07:07:51+00:00",
+  "generated_at": "2026-12-23T12:24:13+00:00",
   "games": [
     {
       "app_id": 730,
@@ -9,16 +9,16 @@
       "short_name": "CS2",
       "snapshot": {
         "snapshot_date": "2026-12-23",
-        "captured_at": "2026-12-23T07:07:46+00:00",
-        "player_count": 583893
+        "captured_at": "2026-12-23T12:20:25+00:00",
+        "player_count": 1087932
       },
-      "current_players": 583893,
-      "current_vs_30d_pct": -24.832038336506244,
+      "current_players": 1087932,
+      "current_vs_30d_pct": 40.33171253403434,
       "last_30_days": {
         "period": "Last 30 Days",
-        "avg_players": 776784.4,
-        "gain_players": 17963.1,
-        "pct_gain": "+2.37%",
+        "avg_players": 775257.41,
+        "gain_players": 16436.1,
+        "pct_gain": "+2.17%",
         "peak_players": 1354113
       },
       "latest_month": {
@@ -142,8 +142,12 @@
           "author": "Vitaliy",
           "feed_label": "Community Announcements",
           "published_at": "2026-12-16T23:09:53+00:00",
-          "contents": "\\Champions Autograph Stickers are now available for purchase in the Major Shop, congratulations to FURIA!All stickers in the Major Shop are now on sale.\\CacheFixed a pixel gap on ammo crates in Bombsite AMirage:Fixed a pixel gap and bullet penetration in Bombsite AInfernoAdjusted map visibility to prevent disappearing geometryAdded grenade clips underneath manhole cover\\Added the next collection of service medals that will become available starting January 1, 2027.Stability improvements.",
-          "is_update": 1
+          "summary": "\\Champions Autograph Stickers are now available for purchase in the Major Shop, congratulations to FURIA!All stickers in the Major Shop are now on sale.\\CacheFixed a pixel gap on ammo crates in Bombsite AMirage:Fixed a pixel gap and bullet penetration in Bombsite AInfernoAdjusted",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
         },
         {
           "gid": "1852363463726825",
@@ -152,8 +156,12 @@
           "author": "Gautam",
           "feed_label": "Community Announcements",
           "published_at": "2026-12-16T23:09:34+00:00",
-          "contents": "{STEAM_CLAN_LOC_IMAGE}/3381077/12a435309a64d041ae1f50c80b5485f6553342fc.jpg For the second consecutive Major, FURIA reached the Major Grand Finals in strong form, finishing undefeated in Stage III. And this time, facing Natus Vincere, they would finish the job and capture the organization's first Major Championship. FURIA would take the first two maps in the best of five series, winning 13:5 and 13:7 on Dust II and Ancient. Natus Vincere battled back on Inferno, winning 13:8, but FURIA were too much on Cache, winning 13:4 to take the series 3-1. Celebrate FURIA’s Major victory with Champions stickers, now available in-game. And with the Major coming to a close, all PGL Singapore Major sticke...",
-          "is_update": 1
+          "summary": "{STEAM_CLAN_LOC_IMAGE}/3381077/12a435309a64d041ae1f50c80b5485f6553342fc.jpg For the second consecutive Major, FURIA reached the Major Grand Finals in strong form, finishing undefeated in Stage III. And this time, facing Natus Vincere, they would finish the job and capture the org",
+          "is_update": 1,
+          "category": "赛事",
+          "tags": [
+            "赛事"
+          ]
         },
         {
           "gid": "1851729137123967",
@@ -162,8 +170,12 @@
           "author": "COMPLEX",
           "feed_label": "Community Announcements",
           "published_at": "2026-12-12T19:02:20+00:00",
-          "contents": "{STEAM_CLAN_LOC_IMAGE}/3381077/fc872e428a2ea89432ed86e31b273e76dc645048.png Two teams remain and the Grand Finals of the PGL Singapore Major are set! FURIA have advanced to their second consecutive Major Grand Finals by defeating Team Spirit 2-1 in the Quarterfinals and The One 2-0 in the Semifinals. In the Semifinals, FURIA were dominant on Cache, winning 13:2, and booked their ticket to Championship Sunday by finishing off the series 13:9 on Dust II. On the other side of the bracket, Natus Vincere have been undefeated in the Playoffs, defeating FUT and G2 Esports 2-0 in the Quarters and Semis. In the Semifinals, Natus Vincere took Mirage 13:9 and punched their ticket to the Grand Finals on...",
-          "is_update": 1
+          "summary": "{STEAM_CLAN_LOC_IMAGE}/3381077/fc872e428a2ea89432ed86e31b273e76dc645048.png Two teams remain and the Grand Finals of the PGL Singapore Major are set! FURIA have advanced to their second consecutive Major Grand Finals by defeating Team Spirit 2-1 in the Quarterfinals and The One 2",
+          "is_update": 1,
+          "category": "赛事",
+          "tags": [
+            "赛事"
+          ]
         },
         {
           "gid": "1851095567592272",
@@ -172,8 +184,12 @@
           "author": "COMPLEX",
           "feed_label": "Community Announcements",
           "published_at": "2026-12-08T17:21:42+00:00",
-          "contents": "https://clan.fastly.steamstatic.com/images/3381077/337a1000a0f1527221309a0505207d3b464f07de.png The Playoffs of the PGL Major Singapore 2026 are upon us, and eight teams have advanced to Singapore Indoor Stadium to compete for a Major Championship. In Stage III, FURIA and FUT advanced with perfect records, finishing 3-0. G2 Esports, Vitality, and The One advanced at 3-1, and Ninjas in Pyjamas, Natus Vincere, and Team Spirit were the last three teams in with 3-2 records. Stage III standings set up the following Quarterfinals matchups, which take place on December 10th and 11th: G2 Esports vs. Ninjas in Pyjamas (December 10th, 17:00 SGT) FUT vs. Natus Vincere (December 10th, 20:00 SGT) Vitalit...",
-          "is_update": 1
+          "summary": "https://clan.fastly.steamstatic.com/images/3381077/337a1000a0f1527221309a0505207d3b464f07de.png The Playoffs of the PGL Major Singapore 2026 are upon us, and eight teams have advanced to Singapore Indoor Stadium to compete for a Major Championship. In Stage III, FURIA and FUT adv",
+          "is_update": 1,
+          "category": "赛事",
+          "tags": [
+            "赛事"
+          ]
         },
         {
           "gid": "1849827110444052",
@@ -182,8 +198,12 @@
           "author": "Vitaliy",
           "feed_label": "Community Announcements",
           "published_at": "2026-11-23T23:02:07+00:00",
-          "contents": "\\CobblestoneFixed a spot in princess tower where the bomb could be thrown out of reachFixed some bad wall bang locationsFixes for smoother player movement throughout the levelFixed some bad boosts and walkable ledgesFixed a location at B where grenades could fall through the worldFixed various gaps in the world\\Fixed third-person silent reload animations to play at correct speedVarious stability improvements",
-          "is_update": 1
+          "summary": "\\CobblestoneFixed a spot in princess tower where the bomb could be thrown out of reachFixed some bad wall bang locationsFixes for smoother player movement throughout the levelFixed some bad boosts and walkable ledgesFixed a location at B where grenades could fall through the worl",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
         },
         {
           "gid": "1849827110426557",
@@ -192,8 +212,12 @@
           "author": "Vitaliy",
           "feed_label": "Community Announcements",
           "published_at": "2026-11-19T00:57:59+00:00",
-          "contents": "\\CobblestoneFixed some walkable ledges in long AFixed map issue that was loading an empty skyboxFixed an audio blocker issue by mid/AAdded a grenade clip to assault van bumperFixed various gaps in the worldInfernoFixed grenade and Molotov exploit spot from church to dark on bombsite B.\\Updated slow reload animation for the AWPOptimized ground burn decals under smoke on very high graphics settings\\Players in Switzerland will have an X-Ray Scanner tab in their Inventory. For those players, containers can only be opened via X-Ray Scanner. The X-Ray Scanner will come preloaded with a one-time exclusive non-tradable \"Genuine P250 | X-Ray\", which must be claimed before using the X-Ray Scanner to r...",
-          "is_update": 1
+          "summary": "\\CobblestoneFixed some walkable ledges in long AFixed map issue that was loading an empty skyboxFixed an audio blocker issue by mid/AAdded a grenade clip to assault van bumperFixed various gaps in the worldInfernoFixed grenade and Molotov exploit spot from church to dark on bombs",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
         },
         {
           "gid": "1849827110421976",
@@ -202,8 +226,12 @@
           "author": "Mr. Mario Kart",
           "feed_label": "Community Announcements",
           "published_at": "2026-11-17T23:40:07+00:00",
-          "contents": "The PGL Singapore 2026 Major Hub is now available. Visit the hub to purchase tournament items, play the Pick'Em Challenge, and more. Purchase a Singapore 2026 Viewer Pass to receive an upgradable Singapore 2026 Coin. With an active pass, you can upgrade your coin and earn rewards by playing the Pick'Em Challenge. Additionally, you will show up on the Active Pass Leaderboard where you can compare your Pick'Em Challenge performance to your friends. Added Cobblestone map to official Casual, Competitive, Wingman, Retakes, and Deathmatch matchmaking. Removed Boulder, Fachwerk, and Shelter from official matchmaking pool. Added 8 new music kits from Monstercat. Fixed head dipping too low at extreme...",
-          "is_update": 1
+          "summary": "The PGL Singapore 2026 Major Hub is now available. Visit the hub to purchase tournament items, play the Pick'Em Challenge, and more. Purchase a Singapore 2026 Viewer Pass to receive an upgradable Singapore 2026 Coin. With an active pass, you can upgrade your coin and earn rewards",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
         },
         {
           "gid": "1849827110421973",
@@ -212,11 +240,134 @@
           "author": "Gautam",
           "feed_label": "Community Announcements",
           "published_at": "2026-11-17T23:38:40+00:00",
-          "contents": "Today's update features the return of a legendary map. Welcome back, Cobblestone! Cobblestone veterans will feel at home in familiar locations like drop, chicken coop, and stables. But don't get cold feet, the map has undergone changes and features new pathways and locations for players to master. And it's cold now, so watch your crunchy footsteps as you trudge through the snow to the bombsites. Cobblestone can be found in Competitive, Wingman, and in its own map group in Casual, Deathmatch, and Retakes. PGL Major Singapore 2026 Tournament Items The Singapore 2026 Major is right around the corner, which means it's time for Tournament items! Major Viewer Passes and Team and Player Autograph s...",
-          "is_update": 1
+          "summary": "Today's update features the return of a legendary map. Welcome back, Cobblestone! Cobblestone veterans will feel at home in familiar locations like drop, chicken coop, and stables. But don't get cold feet, the map has undergone changes and features new pathways and locations for ",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
+        },
+        {
+          "gid": "1849192144180746",
+          "title": "Counter-Strike 2 Update",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849192144180746",
+          "author": "Vitaliy",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-11-11T23:03:20+00:00",
+          "summary": "\\Fixed some cases of popping and glitching when switching weapons and reloading at extreme angles\\Fixed bot pathing issue in Retakes game modeFixed a rendering hang on DX11Improved avx / avx512 instruction set detectionMiscellaneous stability and performance improvements",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
+        },
+        {
+          "gid": "1848557880481353",
+          "title": "Counter-Strike 2 Update",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848557880481353",
+          "author": "Vitaliy",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-11-05T00:54:07+00:00",
+          "summary": "\\Bomb defusal in Retakes mode will now instantly finish when there is sufficient time remaining in the round and no active utility remains to prevent the defuse.Reduced freeze time and round restart delay in Retakes mode.Pinging pet chickens during freeze time will request a tric",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
+        },
+        {
+          "gid": "1847920302232686",
+          "title": "Counter-Strike 2 Update",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302232686",
+          "author": "Vitaliy",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-10-28T21:48:09+00:00",
+          "summary": "\\Added an option to switch Silent Reload Mode between Hold and Toggle. With toggle enabled, once the silent reload starts you can let go of the reload button. To cancel a silent reload and go back to a fast reload, you can tap the reload button again.Fixed various cases where the",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
+        },
+        {
+          "gid": "1847286114034398",
+          "title": "Counter-Strike 2 Update",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847286114034398",
+          "author": "Vitaliy",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-10-22T22:56:10+00:00",
+          "summary": "\\Added Instance.PrecacheReturns a CSPrecache objectAdded CSPrecache.IsServerLoadingAdded CSPrecache.IsServerLoadedAdded CSPrecache.IsClientLoadingAdded CSPrecache.IsClientLoadedAdded CSPrecache.IsLoadedForAllAdded CSPrecache.ReleaseAdded CSHostageAdded CSHostage.IsBeingPickedUpAd",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
+        },
+        {
+          "gid": "1846651706675829",
+          "title": "Counter-Strike 2 Update",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846651706675829",
+          "author": "Vitaliy",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-10-14T23:02:48+00:00",
+          "summary": "\\Demo/Replay viewer improvements:Added a progress bar for demo/replay downloadsCamera controls now use click-and-drag schemeFree and chase camera are usable during a paused demoFixed some minor issues when seeking to a different position in the demo file\\Round backup files now re",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
+        },
+        {
+          "gid": "1846018067931597",
+          "title": "Counter-Strike 2 Update",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846018067931597",
+          "author": "Vitaliy",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-10-08T22:36:49+00:00",
+          "summary": "\\Added a ping icon for dropped defuse kitsReduced the time for AUG reload by half secondFixed the sound event during silent reload for Desert EagleFixed a case of buzzing soundscape sounds during demo playbackClipping fixes for Rush mapsLocalization updatesStability updates",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
         }
       ],
-      "update_news_30d": 5
+      "update_news_30d": 5,
+      "signal_counts_30d": {
+        "版本更新": 2,
+        "赛事": 3
+      },
+      "snapshot_history": [
+        {
+          "snapshot_date": "2026-12-22",
+          "captured_at": "2026-12-22T15:38:40+00:00",
+          "player_count": 1099316
+        },
+        {
+          "snapshot_date": "2026-12-23",
+          "captured_at": "2026-12-23T12:20:25+00:00",
+          "player_count": 1087932
+        }
+      ],
+      "observation": {
+        "days": 2,
+        "needed": 14,
+        "ready": false,
+        "latest_change_pct": -1.04,
+        "observing": true,
+        "avg_7d": null,
+        "baseline": null,
+        "baseline_n": 0,
+        "ratio": null,
+        "z": null,
+        "anomaly": false,
+        "status_text": "观察中 2/14 天"
+      },
+      "event_study": {
+        "ready": false,
+        "note": "累计快照不足 14 天：观察中，暂不计算公告前后变化。",
+        "events": []
+      }
     },
     {
       "app_id": 570,
@@ -225,16 +376,16 @@
       "short_name": "Dota 2",
       "snapshot": {
         "snapshot_date": "2026-12-23",
-        "captured_at": "2026-12-23T07:07:46+00:00",
-        "player_count": 369317
+        "captured_at": "2026-12-23T12:20:25+00:00",
+        "player_count": 619590
       },
-      "current_players": 369317,
-      "current_vs_30d_pct": -38.80871942734888,
+      "current_players": 619590,
+      "current_vs_30d_pct": 3.422900913970417,
       "last_30_days": {
         "period": "Last 30 Days",
-        "avg_players": 603545.14,
-        "gain_players": 51449.2,
-        "pct_gain": "+9.32%",
+        "avg_players": 599083.95,
+        "gain_players": 46988.0,
+        "pct_gain": "+8.51%",
         "peak_players": 1116476
       },
       "latest_month": {
@@ -358,8 +509,10 @@
           "author": "krAnk0r",
           "feed_label": "Community Announcements",
           "published_at": "2026-12-09T22:08:52+00:00",
-          "contents": "{STEAM_CLAN_LOC_IMAGE}/3703047/ab0dd63358e892d3d412a0f9864ad8ce5fb7276b.png Her whole life, everyone's told Bex (junior witch second class) not to summon Bogg Shuggoth (the World Devourer) into our world, even though he always seemed really nice when he whispered to her in the dark to summon him into our world. Well, it turns out Bex was right and everyone else was wrong. All Bogg Shuggoth wanted to devour was her friendship. Introducing BEX & BOGG, Dota's newest combined hero of two inseparable best friends — especially on the battlefield, where they enjoy typical best friend stuff like summoning unspeakable cosmic horrors, driving their enemies murderously insane, and merging into a rollin...",
-          "is_update": 0
+          "summary": "{STEAM_CLAN_LOC_IMAGE}/3703047/ab0dd63358e892d3d412a0f9864ad8ce5fb7276b.png Her whole life, everyone's told Bex (junior witch second class) not to summon Bogg Shuggoth (the World Devourer) into our world, even though he always seemed really nice when he whispered to her in the da",
+          "is_update": 0,
+          "category": "其他",
+          "tags": []
         },
         {
           "gid": "1851095567589435",
@@ -368,8 +521,12 @@
           "author": "Vatyx",
           "feed_label": "Community Announcements",
           "published_at": "2026-12-07T23:52:43+00:00",
-          "contents": "Over the past few days we've made various bug fixes and improvements: Midway of Madness Games now award Seeing Stones for playing and half a candyworks reroll if Cogliacci is defeated Cogs earned now scale by 10% for each difficulty level above Difficulty 1 Cooldowns are now refreshed after boss rounds Fixed the achievement related to dealing 1,000,000 damage in a run and defeating Cogliacci not taking into account the damage dealt to Cogliacci when determining if the achievement had been reached Fixed the achievement related to not purchasing any lives and defeating Cogliacci on difficulty 3 incorrectly requiring all players to not purchase a life several achievements not correctly counting...",
-          "is_update": 1
+          "summary": "Over the past few days we've made various bug fixes and improvements: Midway of Madness Games now award Seeing Stones for playing and half a candyworks reroll if Cogliacci is defeated Cogs earned now scale by 10% for each difficulty level above Difficulty 1 Cooldowns are now refr",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
         },
         {
           "gid": "1851095567570780",
@@ -378,8 +535,10 @@
           "author": "kyled",
           "feed_label": "Community Announcements",
           "published_at": "2026-12-03T00:25:01+00:00",
-          "contents": "{STEAM_CLAN_LOC_IMAGE}/3703047/22899be7a400f1b3da2bf9b0f267e93a4566c922.png You've all waited patiently -- most of you, anyway, not you, yes you, we see you, stop fidgeting -- and now you can finally stop all that patient waiting and begin the considerably less pleasant business of QUESTIONING YOUR OWN SANITY. Are you going mad? Or was it all a dream? But if it was, what are these Automaton cosmetics doing in your inventory? No! NO! And then you commence your long, screaming descent into the tenebrous abyss of madness, you know how this stuff works. That's right, it's time for COSMIC CHAOS, as the Ringmaster's necromancer brother Cogliacci unleashes the Dark Old Ones from their cosmic prison...",
-          "is_update": 0
+          "summary": "{STEAM_CLAN_LOC_IMAGE}/3703047/22899be7a400f1b3da2bf9b0f267e93a4566c922.png You've all waited patiently -- most of you, anyway, not you, yes you, we see you, stop fidgeting -- and now you can finally stop all that patient waiting and begin the considerably less pleasant business ",
+          "is_update": 0,
+          "category": "其他",
+          "tags": []
         },
         {
           "gid": "1850460852979142",
@@ -388,8 +547,12 @@
           "author": "flynnch",
           "feed_label": "Community Announcements",
           "published_at": "2026-11-24T23:39:04+00:00",
-          "contents": "Patch 7.42a is out now and you can check out the patch notes here. In addition, we've recently addressed the following issues: Fixed a server crash related to the Tormentor dying Fixed a crash that sometimes occurred when building Ristul's Devotion Fixed a server crash that could happen when Kez's Grappling Claw is reflected Fixed a crash related to Techies' Sticky Bomb Fixed pseudo-queued orders not getting the correct priority (e.g. Naga Siren's Mirror Image interrupting Power Treads toggling) Fixed some subtle \"stop\" command behavior Fixed a bug with turning to face a point to cast Fixed lane creeps giving up on their path on the last segment before reaching their goal Fixed cast attacks ...",
-          "is_update": 1
+          "summary": "Patch 7.42a is out now and you can check out the patch notes here. In addition, we've recently addressed the following issues: Fixed a server crash related to the Tormentor dying Fixed a crash that sometimes occurred when building Ristul's Devotion Fixed a server crash that could",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
         },
         {
           "gid": "1849827110425804",
@@ -398,8 +561,12 @@
           "author": "flynnch",
           "feed_label": "Community Announcements",
           "published_at": "2026-11-18T20:00:46+00:00",
-          "contents": "{STEAM_CLAN_LOC_IMAGE}/3703047/adf1013ad1d68cac20ef37fe8bdb5282c3d9c245.png Patch 7.42 is out now and you can check out the patch notes here. In addition, we've made the following improvements and bug fixes: Added functionality to bind hotkeys for individual abilities on Invoker's Invoked Spells, Largo's songs, and Kez's Sai abilities Added unit ability hotkey settings for Lycan's Summon Wolves, Kobold Soldier, Giant Wolf, Radigull, Odobenus Frostmage, Eimermole Foreman, Ancient Croaker, Ancient Marshmage, and Ancient Ogre Seal Added option to show silhouettes for units when they are visually obstructed Added Hand of Midas as its own category in Dota+ Gold Received Breakdowns Improved client...",
-          "is_update": 1
+          "summary": "{STEAM_CLAN_LOC_IMAGE}/3703047/adf1013ad1d68cac20ef37fe8bdb5282c3d9c245.png Patch 7.42 is out now and you can check out the patch notes here. In addition, we've made the following improvements and bug fixes: Added functionality to bind hotkeys for individual abilities on Invoker'",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
         },
         {
           "gid": "1846018067924633",
@@ -408,8 +575,10 @@
           "author": "eugenep",
           "feed_label": "Community Announcements",
           "published_at": "2026-10-07T00:22:41+00:00",
-          "contents": "Some time ago, a time now none of us can quite recall, we began to set our minds on matters of the monstrous. Our work has always concerned itself with the manufacture of frightening things, so there was no reason at that time for alarm.Until we began to fill a new treasure chest with item sets themed around eldritch and otherworldly designs.As each horrific creation took more defined shape, unsettling yet tantalizing inspirations took hold of us. Fantastical and Immortal glamours coalesced around each and every set; they grew more spellbinding, a vision that would remain, stuck fast in the mind's eye. Thoughts of monsters birthed thoughts of even more monstrous monsters. Our minds became ga...",
-          "is_update": 0
+          "summary": "Some time ago, a time now none of us can quite recall, we began to set our minds on matters of the monstrous. Our work has always concerned itself with the manufacture of frightening things, so there was no reason at that time for alarm.Until we began to fill a new treasure chest",
+          "is_update": 0,
+          "category": "其他",
+          "tags": []
         },
         {
           "gid": "1843481262705400",
@@ -418,8 +587,12 @@
           "author": "flynnch",
           "feed_label": "Community Announcements",
           "published_at": "2026-09-15T18:44:25+00:00",
-          "contents": "Patch 7.41f is out now and you can check out the patch notes here. In addition, we've recently addressed the following issues: Fixed spot on map near the top Roshan Pit where a hero could hide within the geometry of the cave Fixed being able to mark items for sale that are normally unsellable during their initial sellback period Fixed Tranquil Boots not going on cooldown when disassembled from stash Fixed Bane's Nightmare removing vision from debuff immune targets Fixed Bounty Hunter's Big Game Hunter not granting any bonus gold Fixed Elder Titan's Astral Spirit being able to Echo Stomp while being recalled Fixed Lone Druid's Spirit Bear remaining under the control of the original player whe...",
-          "is_update": 1
+          "summary": "Patch 7.41f is out now and you can check out the patch notes here. In addition, we've recently addressed the following issues: Fixed spot on map near the top Roshan Pit where a hero could hide within the geometry of the cave Fixed being able to mark items for sale that are normal",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
         },
         {
           "gid": "1842212951298513",
@@ -428,11 +601,114 @@
           "author": "krAnk0r",
           "feed_label": "Community Announcements",
           "published_at": "2026-08-27T01:07:42+00:00",
-          "contents": "Congratulations to Team Spirit, Grand Champions at The International 2026. After enduring a challenging year, Team Spirit regained their ultimate form just in time to take a five-game Grand Finals slugfest and claim the Aegis of Champions in Shanghai.Spirit's Group Stage started strong, with 2-0 victories over both Xtreme Gaming and Aurora Gaming. They followed with 2-1 win over Team Liquid that put Spirit just one series win away from qualifying for the main stage. They wouldn't get it. Instead, they served as a stepping stone. First to Team Vision, who dropped Spirit in just two games to secure their own invite to the arena. Next, Nigma Galaxy followed suit, handing Spirit another 0-2 loss...",
-          "is_update": 0
+          "summary": "Congratulations to Team Spirit, Grand Champions at The International 2026. After enduring a challenging year, Team Spirit regained their ultimate form just in time to take a five-game Grand Finals slugfest and claim the Aegis of Champions in Shanghai.Spirit's Group Stage started ",
+          "is_update": 0,
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "gid": "1841579228661427",
+          "title": "The International Main Event",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1841579228661427",
+          "author": "krAnk0r",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-08-19T02:46:04+00:00",
+          "summary": "The sixteen best Dota teams in the world spent the last week battling through an intense Group Stage, and now only eight contenders remain. In a matter of hours Team Vision, Team Liquid, Nigma Galaxy, Team Falcons, BoomBoys, Team Spirit, Iron Wing, and Team Yandex will begin the ",
+          "is_update": 1,
+          "category": "活动",
+          "tags": [
+            "活动"
+          ]
+        },
+        {
+          "gid": "1840944183772671",
+          "title": "The International: Streams, Secret Shop, and More",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1840944183772671",
+          "author": "krAnk0r",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-08-12T00:28:39+00:00",
+          "summary": "It's the final countdown: Players and talent have landed, and all of the pieces are falling into place to make Shanghai the center of the Dota universe for the next two weeks. It's time to finish crafting your fantasy rosters, lock in your first round of predictions, and get read",
+          "is_update": 0,
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "gid": "1839676055886687",
+          "title": "Gameplay Patch 7.41e and Summer Scrub",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1839676055886687",
+          "author": "kyled",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-07-30T23:58:15+00:00",
+          "summary": "{STEAM_CLAN_LOC_IMAGE}/3703047/5179a724ee3987b0b0dab399b9ef2eaba7b2abf4.png The International approaches and we've just released an update that includes predictions, fantasy, supporter bundles, and a chance to prove your skills and win new Immortals and unlock terrains. But that'",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
+        },
+        {
+          "gid": "1839676055886685",
+          "title": "The International: Predictions, Fantasy, and Supporter Bundles",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1839676055886685",
+          "author": "kyled",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-07-30T23:57:48+00:00",
+          "summary": "{STEAM_CLAN_LOC_IMAGE}/3703047/5c825b3d35627bfc4276c013745aa6fd4de935ea.png Nearly a year has passed since Team Falcons hoisted the Aegis of Champions as the final team standing in Hamburg. But that was last year's story, and the time has come to turn our thoughts to Shanghai and",
+          "is_update": 0,
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "gid": "1836506165566626",
+          "title": "Dota 2 Update - 7/1/2026",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1836506165566626",
+          "author": "flynnch",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-07-01T23:26:01+00:00",
+          "summary": "Over the past few days we've made various bug fixes and improvements: Dark Carnival Playing Regular and Turbo games now reward Scrap tickets. 6 Scrap can be traded for a Hero ticket of your choice. Regular games reward 2, Turbo games reward 1. Scrap is rewarded regardless of winn",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
         }
       ],
-      "update_news_30d": 2
+      "update_news_30d": 2,
+      "signal_counts_30d": {
+        "其他": 2,
+        "版本更新": 2
+      },
+      "snapshot_history": [
+        {
+          "snapshot_date": "2026-12-22",
+          "captured_at": "2026-12-22T15:38:40+00:00",
+          "player_count": 760519
+        },
+        {
+          "snapshot_date": "2026-12-23",
+          "captured_at": "2026-12-23T12:20:25+00:00",
+          "player_count": 619590
+        }
+      ],
+      "observation": {
+        "days": 2,
+        "needed": 14,
+        "ready": false,
+        "latest_change_pct": -18.53,
+        "observing": true,
+        "avg_7d": null,
+        "baseline": null,
+        "baseline_n": 0,
+        "ratio": null,
+        "z": null,
+        "anomaly": false,
+        "status_text": "观察中 2/14 天"
+      },
+      "event_study": {
+        "ready": false,
+        "note": "累计快照不足 14 天：观察中，暂不计算公告前后变化。",
+        "events": []
+      }
     },
     {
       "app_id": 1172470,
@@ -441,16 +717,16 @@
       "short_name": "Apex",
       "snapshot": {
         "snapshot_date": "2026-12-23",
-        "captured_at": "2026-12-23T07:07:46+00:00",
-        "player_count": 78981
+        "captured_at": "2026-12-23T12:20:25+00:00",
+        "player_count": 143306
       },
-      "current_players": 78981,
-      "current_vs_30d_pct": -18.164478818566177,
+      "current_players": 143306,
+      "current_vs_30d_pct": 50.578378543658076,
       "last_30_days": {
         "period": "Last 30 Days",
-        "avg_players": 96511.88,
-        "gain_players": -7439.4,
-        "pct_gain": "-7.16%",
+        "avg_players": 95170.37,
+        "gain_players": -8780.9,
+        "pct_gain": "-8.45%",
         "peak_players": 249179
       },
       "latest_month": {
@@ -574,8 +850,12 @@
           "author": "Electronic Arts",
           "feed_label": "Community Announcements",
           "published_at": "2026-12-23T00:24:59+00:00",
-          "contents": "From December 22 - January 5, enjoy limited-time discounts on bundles and more. Check out the End of Year Sale for Apex Packs (not available in all territories) and Bundles including Legendary skins for Loba “Foxy Fatale,” Conduit “Cottontail,” Ballistic “Silver Fox,” and more.Drop in to Apex Legends™ and visit the Store tab today.",
-          "is_update": 0
+          "summary": "From December 22 - January 5, enjoy limited-time discounts on bundles and more. Check out the End of Year Sale for Apex Packs (not available in all territories) and Bundles including Legendary skins for Loba “Foxy Fatale,” Conduit “Cottontail,” Ballistic “Silver Fox,” and more.Dr",
+          "is_update": 0,
+          "category": "活动",
+          "tags": [
+            "活动"
+          ]
         },
         {
           "gid": "1852363463725892",
@@ -584,8 +864,13 @@
           "author": "rspn_jax",
           "feed_label": "Community Announcements",
           "published_at": "2026-12-16T18:08:31+00:00",
-          "contents": "We are continuing to expand our anti-cheat efforts across all platforms, with a particular focus on addressing unauthorized controller hardware and software that provide unfair gameplay advantages.Controller Cheating EnforcementNew detection tools have strengthened enforcement actions against players using unauthorized controller hardware to gain an unfair advantage. Our recent enforcement wave targeted 366 504 high-ranking players across Xbox and PlayStation, including Masters and Predator players, identified using blatant hardware cheats this past week. These players have been hardware banned from the game. Enforcement will expand over the coming week to capture a significantly larger numb...",
-          "is_update": 1
+          "summary": "We are continuing to expand our anti-cheat efforts across all platforms, with a particular focus on addressing unauthorized controller hardware and software that provide unfair gameplay advantages.Controller Cheating EnforcementNew detection tools have strengthened enforcement ac",
+          "is_update": 1,
+          "category": "反作弊",
+          "tags": [
+            "反作弊",
+            "版本更新"
+          ]
         },
         {
           "gid": "1852363463723110",
@@ -594,8 +879,12 @@
           "author": "RSPN_Matty",
           "feed_label": "Community Announcements",
           "published_at": "2026-12-16T04:42:46+00:00",
-          "contents": "✅FIXED: - Fixed an issue that caused Ranked matchmaking to be temporarily unavailable. - Fixed an issue that blocked players in the New User flow from entering matches. - Resolved an issue resulting in players receiving an abandonment penalty at the end of certain Winter Express matches. - Fixed an issue causing players’ shop tabs to appear empty. 🛠️ADJUSTED: - Made adjustments to Winter Express’ matchmaking to shorten queue times.💡REMINDER:- While a new Battle Pass and Split 2 started today, the official mid season update begins on January 5th. As with previous years, these events are decoupled to accommodate the holiday break. Cipher’s Mid Season Patch Notes will be available on January 4t...",
-          "is_update": 1
+          "summary": "✅FIXED: - Fixed an issue that caused Ranked matchmaking to be temporarily unavailable. - Fixed an issue that blocked players in the New User flow from entering matches. - Resolved an issue resulting in players receiving an abandonment penalty at the end of certain Winter Express ",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
         },
         {
           "gid": "1851729137130705",
@@ -604,8 +893,12 @@
           "author": "RSPN_Bean",
           "feed_label": "Community Announcements",
           "published_at": "2026-12-14T19:24:05+00:00",
-          "contents": "INVESTIGATING:We are investigating an active issue impacting network connectivity for some players. Currently, the reach and impact of these issues is believed to be minimal.",
-          "is_update": 1
+          "summary": "INVESTIGATING:We are investigating an active issue impacting network connectivity for some players. Currently, the reach and impact of these issues is believed to be minimal.",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
         },
         {
           "gid": "1851729137130380",
@@ -614,8 +907,12 @@
           "author": "rspn_jax",
           "feed_label": "Community Announcements",
           "published_at": "2026-12-14T17:58:22+00:00",
-          "contents": "We saw a lot of discourse around the recent nerfs to the Nemesis and C.A.R. and wanted to provide more insight into why our teams decided these changes were necessary.As you can see, the popularity of the Nemesis and C.A.R. eclipsed the usage of the next most popular weapon. Prior to the changes, the Nemesis/CAR combo was used by ~14% of all players. This number, and reliance on two specific weapons, indicates unhealthy weapon balance and necessitated an urgent change. Since we made the change, you can see that the reliance on these two weapons has fallen off and we’ve seen an increase in usage by all other weapons across the board. Managing these peaks and keeping usage numbers for all weap...",
-          "is_update": 1
+          "summary": "We saw a lot of discourse around the recent nerfs to the Nemesis and C.A.R. and wanted to provide more insight into why our teams decided these changes were necessary.As you can see, the popularity of the Nemesis and C.A.R. eclipsed the usage of the next most popular weapon. Prio",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
         },
         {
           "gid": "1851729137116747",
@@ -624,8 +921,12 @@
           "author": "RSPN_Bean",
           "feed_label": "Community Announcements",
           "published_at": "2026-12-11T00:55:30+00:00",
-          "contents": "FIXED:An issue in Diamond Goliath Matches where the Summary > Experience tab displayed an incorrect entry costsAn issue where players could attack enemies while temporarily invulnerable after respawning on the train in Winter Express ADJUSTED:Crypto’s EMP reduced full shield damage to 50",
-          "is_update": 1
+          "summary": "FIXED:An issue in Diamond Goliath Matches where the Summary > Experience tab displayed an incorrect entry costsAn issue where players could attack enemies while temporarily invulnerable after respawning on the train in Winter Express ADJUSTED:Crypto’s EMP reduced full shield dama",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
         },
         {
           "gid": "1851729137111927",
@@ -634,8 +935,12 @@
           "author": "rspn_jax",
           "feed_label": "Community Announcements",
           "published_at": "2026-12-09T21:08:35+00:00",
-          "contents": "🛠️ADJUSTED: C.A.R. SMG Dev Note: The C.A.R. has been dominating the Cipher close-quarters meta. These changes increase its TTK slightly, reduce its damage output in extended firefights & 1 v 2+ scenarios, and make it less reliable in hipfire (at >10m ranges) to offset its longer-range stability.Decreased damage to 13 (was 14)Slightly increased reload timesIncreased hipfire spread (min/max/bloom rate)First draw (time between pick-up and fire) time increasedNemesis Burst AR Dev Note: The Nemesis remains the most popular and reliable weapon despite recent nerfs. Reducing the bursts in each mag will require greater precision to secure kills. Recoil has been adjusted again to affect its reliabili...",
-          "is_update": 1
+          "summary": "🛠️ADJUSTED: C.A.R. SMG Dev Note: The C.A.R. has been dominating the Cipher close-quarters meta. These changes increase its TTK slightly, reduce its damage output in extended firefights & 1 v 2+ scenarios, and make it less reliable in hipfire (at >10m ranges) to offset its longer-",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
         },
         {
           "gid": "1851095567593082",
@@ -644,19 +949,1298 @@
           "author": "Electronic Arts",
           "feed_label": "Community Announcements",
           "published_at": "2026-12-08T21:29:27+00:00",
-          "contents": "Fight to take the train from the defending squad, or hold that festive train like your life depends on it.3 squads get on, only 1 gets offTake your pick from any Legend and one of 5 loadouts before you spawn. The 2 attacking squads spawn on the Dropship, while the defending squad (the Champions) spawn on the train. There’s no looting: health regenerates, and you have infinite Shield Cells and ammo, so the only thing you need to focus on is capturing that train.The first squad to hold the train for 3 rounds wins. Take and hold the trainThe clock starts when the train pulls into a station, then you’ve got 60 seconds to capture , fighting until there are no other squads left riding the train. I...",
-          "is_update": 1
+          "summary": "Fight to take the train from the defending squad, or hold that festive train like your life depends on it.3 squads get on, only 1 gets offTake your pick from any Legend and one of 5 loadouts before you spawn. The 2 attacking squads spawn on the Dropship, while the defending squad",
+          "is_update": 1,
+          "category": "活动",
+          "tags": [
+            "活动"
+          ]
+        },
+        {
+          "gid": "1851095567588736",
+          "title": "Drop into the cold zone in style",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567588736",
+          "author": "Electronic Arts",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-07T19:13:15+00:00",
+          "summary": "Winter has officially arrived in the Outlands! Shine up your loadout and squad up with your friends for the ultimate battle in Apex Legends™. Boot up and claim the Gold World's Edge Train Weapon charm to show off your holiday bling as you try to secure three match victories.Find ",
+          "is_update": 0,
+          "category": "活动",
+          "tags": [
+            "活动"
+          ]
+        },
+        {
+          "gid": "1851095567573739",
+          "title": "Apex Legends™ Winter Express Event Trailer",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567573739",
+          "author": "Electronic Arts",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-03T16:12:03+00:00",
+          "summary": "Everyone’s favorite festive firefight returns as an LTM, filled with holiday cheer and close-quarters train heist combat. Fight to take the train from the defending squad, or hold that train like your life depends on it. Watch the trailer now. The Winter Express Event embarks on ",
+          "is_update": 1,
+          "category": "活动",
+          "tags": [
+            "活动"
+          ]
+        },
+        {
+          "gid": "1850460853004646",
+          "title": "Upcoming Matchmaking Test - 12/01/2026",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853004646",
+          "author": "rspn_jax",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-01T18:26:31+00:00",
+          "summary": "📋TESTING:Our upcoming matchmaking test will merge regions for Wildcard and Mixtape matches for players in Brazil (into US Central) and Australia (into Southeast Asia). The goal for these tests is to reduce matchmaking queue times and tighten skill bands while maintaining reasonab",
+          "is_update": 0,
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "gid": "1850460852987287",
+          "title": "Competitive Integrity Update: Modified PlayStation 4 Consoles",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852987287",
+          "author": "rspn_jax",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-11-26T21:37:42+00:00",
+          "summary": "We have confirmed the use of modified PlayStation 4 consoles to gain an unfair advantage in Apex Legends. Our Anti-Cheat team has implemented dedicated detection measures to identify players using these modifications and we have been in contact with Sony. Players identified using",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
+        },
+        {
+          "gid": "1850460852982409",
+          "title": "Apex Legends: Latest Update 11/25/2026",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852982409",
+          "author": "rspnthieamy",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-11-25T18:02:15+00:00",
+          "summary": "🗺️ MAP CHANGE E-District Night has returned to map rotations with the following improvements to address community feedback:Increased base exposureIncreased ambient brightnessRebalanced color correction for a more neutral renderDecreased fog density by about 20%Decreased fog brigh",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
+        },
+        {
+          "gid": "1849827110447315",
+          "title": "Apex Legends Anti-Cheat: Javelin Two-Month Post Mortem",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110447315",
+          "author": "rspn_jax",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-11-24T18:01:59+00:00",
+          "summary": "At the end of September, we transitioned Apex Legends' PC anti-cheat system to EA Javelin. Two months into that transition, we want to take some time to share what we've learned, what's working, where we've fallen short, and what we're doing to improve.THE JAVELIN EDGEOne of the ",
+          "is_update": 0,
+          "category": "反作弊",
+          "tags": [
+            "反作弊"
+          ]
+        },
+        {
+          "gid": "1849827110447151",
+          "title": "[AMA] Let’s talk about Weapons and Legends Balance",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110447151",
+          "author": "rspn_jax",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-11-24T17:28:00+00:00",
+          "summary": "Hey, r/ApexLegends!We’ll be answering as many questions as possible about Weapon and Legends Balance this Wednesday, November 25th, 2026, from 10 am PT to 12pm PT.Drop your questions below ahead of our AMA and tune back for replies when we go live. As always, feedback is also wel",
+          "is_update": 0,
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "gid": "1849827110430249",
+          "title": "An Update from the Anti-Cheat Team - 11/19/2026",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110430249",
+          "author": "rspnthieamy",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-11-19T23:45:07+00:00",
+          "summary": "Anti-Cheat UpdateWe want to acknowledge two issues that recently impacted some players.An update deployed yesterday inadvertently caused approximately 1,000 players to be incorrectly banned. We quickly identified the issue, disabled the affected detection, and have since reversed",
+          "is_update": 1,
+          "category": "反作弊",
+          "tags": [
+            "反作弊",
+            "版本更新"
+          ]
+        },
+        {
+          "gid": "1849827110426441",
+          "title": "Apex Legends: Latest Update 11/16/2026",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110426441",
+          "author": "RSPN_Bean",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-11-18T23:57:13+00:00",
+          "summary": "FIXED:Resolved an issue causing Alter, Seer and Wattson Upgrades being misplaced in their upgrade trees.",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
+        },
+        {
+          "gid": "1849458702695438",
+          "title": "Apex Legends: Latest Update 11/17/2026",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849458702695438",
+          "author": "RSPN_Bean",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-11-17T21:23:48+00:00",
+          "summary": "FIXED:An issue causing a visual blur while the “Drain Gain” Wild Card is equipped",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
         }
       ],
-      "update_news_30d": 7
+      "update_news_30d": 10,
+      "signal_counts_30d": {
+        "活动": 4,
+        "反作弊": 2,
+        "版本更新": 7,
+        "其他": 2
+      },
+      "snapshot_history": [
+        {
+          "snapshot_date": "2026-12-22",
+          "captured_at": "2026-12-22T15:38:40+00:00",
+          "player_count": 137166
+        },
+        {
+          "snapshot_date": "2026-12-23",
+          "captured_at": "2026-12-23T12:20:25+00:00",
+          "player_count": 143306
+        }
+      ],
+      "observation": {
+        "days": 2,
+        "needed": 14,
+        "ready": false,
+        "latest_change_pct": 4.48,
+        "observing": true,
+        "avg_7d": null,
+        "baseline": null,
+        "baseline_n": 0,
+        "ratio": null,
+        "z": null,
+        "anomaly": false,
+        "status_text": "观察中 2/14 天"
+      },
+      "event_study": {
+        "ready": false,
+        "note": "累计快照不足 14 天：观察中，暂不计算公告前后变化。",
+        "events": []
+      }
+    },
+    {
+      "app_id": 578080,
+      "slug": "pubg",
+      "name": "PUBG: BATTLEGROUNDS",
+      "short_name": "PUBG",
+      "snapshot": {
+        "snapshot_date": "2026-12-23",
+        "captured_at": "2026-12-23T12:20:25+00:00",
+        "player_count": 656936
+      },
+      "current_players": 656936,
+      "current_vs_30d_pct": 99.09875548124236,
+      "last_30_days": {
+        "period": "Last 30 Days",
+        "avg_players": 329954.85,
+        "gain_players": 20180.7,
+        "pct_gain": "+6.51%",
+        "peak_players": 901607
+      },
+      "latest_month": {
+        "period": "November 2026",
+        "period_date": "2026-11-01",
+        "avg_players": 309774.16,
+        "gain_players": -8026.06,
+        "pct_gain": "-2.53%",
+        "peak_players": 795322
+      },
+      "monthly_history": [
+        {
+          "period": "December 2025",
+          "period_date": "2025-12-01",
+          "avg_players": 279406.47,
+          "gain_players": 1421.25,
+          "pct_gain": "+0.51%",
+          "peak_players": 751295
+        },
+        {
+          "period": "January 2026",
+          "period_date": "2026-01-01",
+          "avg_players": 290396.69,
+          "gain_players": 10990.22,
+          "pct_gain": "+3.93%",
+          "peak_players": 712143
+        },
+        {
+          "period": "February 2026",
+          "period_date": "2026-02-01",
+          "avg_players": 267134.96,
+          "gain_players": -23261.73,
+          "pct_gain": "-8.01%",
+          "peak_players": 694462
+        },
+        {
+          "period": "March 2026",
+          "period_date": "2026-03-01",
+          "avg_players": 327212.78,
+          "gain_players": 60077.82,
+          "pct_gain": "+22.49%",
+          "peak_players": 1290870
+        },
+        {
+          "period": "April 2026",
+          "period_date": "2026-04-01",
+          "avg_players": 353167.38,
+          "gain_players": 25954.6,
+          "pct_gain": "+7.93%",
+          "peak_players": 979753
+        },
+        {
+          "period": "May 2026",
+          "period_date": "2026-05-01",
+          "avg_players": 321602.24,
+          "gain_players": -31565.14,
+          "pct_gain": "-8.94%",
+          "peak_players": 822338
+        },
+        {
+          "period": "June 2026",
+          "period_date": "2026-06-01",
+          "avg_players": 317119.69,
+          "gain_players": -4482.55,
+          "pct_gain": "-1.39%",
+          "peak_players": 820499
+        },
+        {
+          "period": "July 2026",
+          "period_date": "2026-07-01",
+          "avg_players": 327149.55,
+          "gain_players": 10029.86,
+          "pct_gain": "+3.16%",
+          "peak_players": 792142
+        },
+        {
+          "period": "August 2026",
+          "period_date": "2026-08-01",
+          "avg_players": 321321.16,
+          "gain_players": -5828.39,
+          "pct_gain": "-1.78%",
+          "peak_players": 771621
+        },
+        {
+          "period": "September 2026",
+          "period_date": "2026-09-01",
+          "avg_players": 306927.38,
+          "gain_players": -14393.78,
+          "pct_gain": "-4.48%",
+          "peak_players": 788224
+        },
+        {
+          "period": "October 2026",
+          "period_date": "2026-10-01",
+          "avg_players": 317800.22,
+          "gain_players": 10872.85,
+          "pct_gain": "+3.54%",
+          "peak_players": 806873
+        },
+        {
+          "period": "November 2026",
+          "period_date": "2026-11-01",
+          "avg_players": 309774.16,
+          "gain_players": -8026.06,
+          "pct_gain": "-2.53%",
+          "peak_players": 795322
+        }
+      ],
+      "ranking": {
+        "snapshot_date": "2026-12-22",
+        "rank": 3,
+        "last_week_rank": 3,
+        "peak_in_game": 817795
+      },
+      "ranking_text": "第 3 名（与上周持平）",
+      "news": [
+        {
+          "gid": "1852363463754117",
+          "title": "PUBG: BATTLEGROUNDS Weekly Bans Notice (12/14~12/20)",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463754117",
+          "author": "[****] UZI",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-23T07:00:14+00:00",
+          "summary": " Read the full announcement here!",
+          "is_update": 0,
+          "category": "反作弊",
+          "tags": [
+            "反作弊"
+          ]
+        },
+        {
+          "gid": "1852363463723369",
+          "title": "PUBG: BATTLEGROUNDS Weekly Bans Notice (12/07~12/13)",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463723369",
+          "author": "[****] UZI",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-16T07:00:10+00:00",
+          "summary": " Read the full announcement here!",
+          "is_update": 0,
+          "category": "反作弊",
+          "tags": [
+            "反作弊"
+          ]
+        },
+        {
+          "gid": "1851729137125385",
+          "title": "2027 PUBG Esports: New Competition, New Stories",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137125385",
+          "author": "JBowlerr",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-13T08:08:14+00:00",
+          "summary": "Hello, PUBG Esports fans!2026 was the first year of PUBG Esports' switch from FPP to TPP. In the new competitive environment, players showed off a wide range of strategies and plays, and PUBG Esports saw the potential for the game and esports to grow together.2027 is the year we ",
+          "is_update": 0,
+          "category": "赛事",
+          "tags": [
+            "赛事"
+          ]
+        },
+        {
+          "gid": "1851729137123532",
+          "title": "PGC 2026 Grand Finals Day 3 is LIVE!!",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137123532",
+          "author": "JBowlerr",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-12T16:00:23+00:00",
+          "summary": "Hello, PUBG Esports fans.After an intense Qualifying Stage and Survival Stage, the 16 teams competing in the PGC 2026 Grand Finals have been confirmed.PGC 2026 Grand Finals TeamsFour Angry Men (4AM)Divine (DN)Geekay Esports (GK)FULL SENSE (FS)Godlike (GodL)Twisted Minds (TWIS)Sha",
+          "is_update": 0,
+          "category": "赛事",
+          "tags": [
+            "赛事"
+          ]
+        },
+        {
+          "gid": "1851729137119819",
+          "title": "PGC 2026 Grand Finals Day 2 is LIVE!!",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137119819",
+          "author": "JBowlerr",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-11T15:09:24+00:00",
+          "summary": "Hello, PUBG Esports fans.After an intense Qualifying Stage and Survival Stage, the 16 teams competing in the PGC 2026 Grand Finals have been confirmed.PGC 2026 Grand Finals TeamsFour Angry Men (4AM)Divine (DN)Geekay Esports (GK)FULL SENSE (FS)Godlike (GodL)Twisted Minds (TWIS)Sha",
+          "is_update": 0,
+          "category": "赛事",
+          "tags": [
+            "赛事"
+          ]
+        },
+        {
+          "gid": "1851729137109291",
+          "title": "PUBG: BATTLEGROUNDS Weekly Bans Notice (11/30~12/6)",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137109291",
+          "author": "[****] UZI",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-09T07:00:42+00:00",
+          "summary": " Read the full announcement here!",
+          "is_update": 0,
+          "category": "反作弊",
+          "tags": [
+            "反作弊"
+          ]
+        },
+        {
+          "gid": "1851095567588005",
+          "title": "PGC 2026: Grand Finals Participants Revealed!",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567588005",
+          "author": "Eoin",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-07T16:02:42+00:00",
+          "summary": "Hello, PUBG Esports fans.After an intense Qualifying Stage and Survival Stage, the 16 teams competing in the PGC 2026 Grand Finals have been confirmed.PGC 2026 Grand Finals TeamsFour Angry Men (4AM)Divine (DN)Geekay Esports (GK)FULL SENSE (FS)Godlike (GodL)Twisted Minds (TWIS)Sha",
+          "is_update": 0,
+          "category": "赛事",
+          "tags": [
+            "赛事"
+          ]
+        },
+        {
+          "gid": "1851095567583956",
+          "title": "PGC 2026: Survival Stage Day 5 is LIVE!",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567583956",
+          "author": "JBowlerr",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-06T10:09:16+00:00",
+          "summary": "Make PGC 2026 even more special in PUBG: BATTLEGROUNDS!As the world's top teams prepare to compete for the title at PUBG Global Championship 2026 (PGC 2026), PUBG Fantasy, first introduced at PNC 2026, is back! Build your own dream roster and compete with players around the world",
+          "is_update": 1,
+          "category": "赛事",
+          "tags": [
+            "赛事"
+          ]
+        },
+        {
+          "gid": "1851095567580985",
+          "title": "PGC 2026: Survival Stage Day 4 is LIVE!",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567580985",
+          "author": "JBowlerr",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-05T08:00:17+00:00",
+          "summary": "Make PGC 2026 even more special in PUBG: BATTLEGROUNDS!As the world's top teams prepare to compete for the title at PUBG Global Championship 2026 (PGC 2026), PUBG Fantasy, first introduced at PNC 2026, is back! Build your own dream roster and compete with players around the world",
+          "is_update": 1,
+          "category": "赛事",
+          "tags": [
+            "赛事"
+          ]
+        },
+        {
+          "gid": "1851095567575024",
+          "title": "PGC 2026: Survival Stage Day 3 is LIVE!",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567575024",
+          "author": "JBowlerr",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-03T20:58:47+00:00",
+          "summary": "Make PGC 2026 even more special in PUBG: BATTLEGROUNDS!As the world's top teams prepare to compete for the title at PUBG Global Championship 2026 (PGC 2026), PUBG Fantasy, first introduced at PNC 2026, is back! Build your own dream roster and compete with players around the world",
+          "is_update": 1,
+          "category": "赛事",
+          "tags": [
+            "赛事"
+          ]
+        },
+        {
+          "gid": "1851095567570472",
+          "title": "PGC 2026: Survival Stage Day 2 is LIVE!",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567570472",
+          "author": "JBowlerr",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-02T21:59:08+00:00",
+          "summary": "Make PGC 2026 even more special in PUBG: BATTLEGROUNDS!As the world's top teams prepare to compete for the title at PUBG Global Championship 2026 (PGC 2026), PUBG Fantasy, first introduced at PNC 2026, is back! Build your own dream roster and compete with players around the world",
+          "is_update": 1,
+          "category": "赛事",
+          "tags": [
+            "赛事"
+          ]
+        },
+        {
+          "gid": "1851095567567499",
+          "title": "PGC 2026: Survival Stage Day 1 is LIVE!",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567567499",
+          "author": "JBowlerr",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-02T08:35:16+00:00",
+          "summary": "Make PGC 2026 even more special in PUBG: BATTLEGROUNDS!As the world's top teams prepare to compete for the title at PUBG Global Championship 2026 (PGC 2026), PUBG Fantasy, first introduced at PNC 2026, is back! Build your own dream roster and compete with players around the world",
+          "is_update": 1,
+          "category": "赛事",
+          "tags": [
+            "赛事"
+          ]
+        },
+        {
+          "gid": "1851095567567218",
+          "title": "PUBG: BATTLEGROUNDS Weekly Bans Notice (11/23~11/29)",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567567218",
+          "author": "[****] UZI",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-02T07:00:22+00:00",
+          "summary": " Read the full announcement here!",
+          "is_update": 0,
+          "category": "反作弊",
+          "tags": [
+            "反作弊"
+          ]
+        },
+        {
+          "gid": "1851095567566955",
+          "title": "Special Drops - December 2026",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567566955",
+          "author": "[****] UZI",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-02T05:00:16+00:00",
+          "summary": "Read the full announcement here!",
+          "is_update": 0,
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "gid": "1850460853004513",
+          "title": "Community Custom Games return on Saturday!",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853004513",
+          "author": "TecK",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-01T18:00:39+00:00",
+          "summary": "The next edition of PUBG Saturday Custom Games is happening this Saturday, December 5th at 20:00 CET, bringing the community together once again for custom matches, creator co-streams, and G-Coin giveaways.Tune in live on Twitch: Join the games, squad up with the community, and f",
+          "is_update": 1,
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "gid": "1850460853002006",
+          "title": "Map Service Report - Update 44.2",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853002006",
+          "author": "[****] UZI",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-01T06:00:03+00:00",
+          "summary": " Read the full announcement here!",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
+        },
+        {
+          "gid": "1850460853002005",
+          "title": "December Store Update 2026",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853002005",
+          "author": "[****] UZI",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-01T06:00:02+00:00",
+          "summary": "Read the full announcement here!",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
+        },
+        {
+          "gid": "1850460853002003",
+          "title": "Patch Notes - Update 44.2",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853002003",
+          "author": "[****] UZI",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-01T06:00:01+00:00",
+          "summary": "Read the full announcement here!",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
+        },
+        {
+          "gid": "1850460853001868",
+          "title": "THE SQUAD feat. IVE",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853001868",
+          "author": "[****] UZI",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-01T05:00:57+00:00",
+          "summary": "Read the full announcement here!",
+          "is_update": 0,
+          "category": "其他",
+          "tags": []
+        }
+      ],
+      "update_news_30d": 9,
+      "signal_counts_30d": {
+        "反作弊": 4,
+        "赛事": 9,
+        "其他": 3,
+        "版本更新": 3
+      },
+      "snapshot_history": [
+        {
+          "snapshot_date": "2026-12-23",
+          "captured_at": "2026-12-23T12:20:25+00:00",
+          "player_count": 656936
+        }
+      ],
+      "observation": {
+        "days": 1,
+        "needed": 14,
+        "ready": false,
+        "latest_change_pct": null,
+        "observing": true,
+        "avg_7d": null,
+        "baseline": null,
+        "baseline_n": 0,
+        "ratio": null,
+        "z": null,
+        "anomaly": false,
+        "status_text": "观察中 1/14 天"
+      },
+      "event_study": {
+        "ready": false,
+        "note": "累计快照不足 14 天：观察中，暂不计算公告前后变化。",
+        "events": []
+      }
+    },
+    {
+      "app_id": 252490,
+      "slug": "rust",
+      "name": "Rust",
+      "short_name": "Rust",
+      "snapshot": {
+        "snapshot_date": "2026-12-23",
+        "captured_at": "2026-12-23T12:20:25+00:00",
+        "player_count": 82984
+      },
+      "current_players": 82984,
+      "current_vs_30d_pct": 5.87854027860355,
+      "last_30_days": {
+        "period": "Last 30 Days",
+        "avg_players": 78376.6,
+        "gain_players": -444.7,
+        "pct_gain": "-0.56%",
+        "peak_players": 136865
+      },
+      "latest_month": {
+        "period": "November 2026",
+        "period_date": "2026-11-01",
+        "avg_players": 78821.31,
+        "gain_players": -5722.98,
+        "pct_gain": "-6.77%",
+        "peak_players": 156861
+      },
+      "monthly_history": [
+        {
+          "period": "December 2025",
+          "period_date": "2025-12-01",
+          "avg_players": 105484.4,
+          "gain_players": 7271.67,
+          "pct_gain": "+7.40%",
+          "peak_players": 174558
+        },
+        {
+          "period": "January 2026",
+          "period_date": "2026-01-01",
+          "avg_players": 121002.79,
+          "gain_players": 15518.39,
+          "pct_gain": "+14.71%",
+          "peak_players": 246562
+        },
+        {
+          "period": "February 2026",
+          "period_date": "2026-02-01",
+          "avg_players": 122376.91,
+          "gain_players": 1374.12,
+          "pct_gain": "+1.14%",
+          "peak_players": 228230
+        },
+        {
+          "period": "March 2026",
+          "period_date": "2026-03-01",
+          "avg_players": 106569.94,
+          "gain_players": -15806.97,
+          "pct_gain": "-12.92%",
+          "peak_players": 200309
+        },
+        {
+          "period": "April 2026",
+          "period_date": "2026-04-01",
+          "avg_players": 103351.8,
+          "gain_players": -3218.14,
+          "pct_gain": "-3.02%",
+          "peak_players": 203177
+        },
+        {
+          "period": "May 2026",
+          "period_date": "2026-05-01",
+          "avg_players": 102507.71,
+          "gain_players": -844.09,
+          "pct_gain": "-0.82%",
+          "peak_players": 188976
+        },
+        {
+          "period": "June 2026",
+          "period_date": "2026-06-01",
+          "avg_players": 104082.52,
+          "gain_players": 1574.81,
+          "pct_gain": "+1.54%",
+          "peak_players": 219164
+        },
+        {
+          "period": "July 2026",
+          "period_date": "2026-07-01",
+          "avg_players": 105148.74,
+          "gain_players": 1066.22,
+          "pct_gain": "+1.02%",
+          "peak_players": 194484
+        },
+        {
+          "period": "August 2026",
+          "period_date": "2026-08-01",
+          "avg_players": 99322.93,
+          "gain_players": -5825.8,
+          "pct_gain": "-5.54%",
+          "peak_players": 196181
+        },
+        {
+          "period": "September 2026",
+          "period_date": "2026-09-01",
+          "avg_players": 81167.66,
+          "gain_players": -18155.28,
+          "pct_gain": "-18.28%",
+          "peak_players": 148276
+        },
+        {
+          "period": "October 2026",
+          "period_date": "2026-10-01",
+          "avg_players": 84544.29,
+          "gain_players": 3376.63,
+          "pct_gain": "+4.16%",
+          "peak_players": 162249
+        },
+        {
+          "period": "November 2026",
+          "period_date": "2026-11-01",
+          "avg_players": 78821.31,
+          "gain_players": -5722.98,
+          "pct_gain": "-6.77%",
+          "peak_players": 156861
+        }
+      ],
+      "ranking": {
+        "snapshot_date": "2026-12-22",
+        "rank": 18,
+        "last_week_rank": 26,
+        "peak_in_game": 114430
+      },
+      "ranking_text": "第 18 名（较上周上升 8 位）",
+      "news": [
+        {
+          "gid": "1852363463732743",
+          "title": "ROAM ALONe - Rustmas 2026",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463732743",
+          "author": "Errn",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-17T18:26:24+00:00",
+          "summary": "CHRISTMAS IN-GAME EVENTSeason's Beatings! It's that time of year again when the sound of jingle bells is almost as exciting as a distant rocket raid. From all of us at Facepunch, Merry Christmas and a Happy New Year! Thank you for another year of farming, fighting, and making que",
+          "is_update": 1,
+          "category": "活动",
+          "tags": [
+            "活动"
+          ]
+        },
+        {
+          "gid": "1851095567574560",
+          "title": "SKIN DEEP",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567574560",
+          "author": "Errn",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-03T18:40:37+00:00",
+          "summary": "THIRTEEN YEARS OF RUSTThirteen years ago, Rust on PC was just a scrappy experiment - a bare-bones survival sandbox (with zombies!) where a rock, a torch, and sheer stubbornness were all you had between you and a potentially very bad time on the beach. Looking at the game today, i",
+          "is_update": 1,
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "gid": "1848664643342609",
+          "title": "PRINTED AND POLISHED",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643342609",
+          "author": "Errn",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-11-05T18:24:44+00:00",
+          "summary": "BLUEPRINT REWORKWorkbenches no longer require blueprint fragments to craft, and scrap isn’t used on the tech trees. Instead, we’re introducing three tiers of blueprints; blueprint fragments, blueprint pages and blueprint books. These are the new currencies spent to progress tech ",
+          "is_update": 0,
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "gid": "1847286114033781",
+          "title": "HALLOWEEN 2026",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847286114033781",
+          "author": "Errn",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-10-22T18:12:13+00:00",
+          "summary": "HALLOWEEN EVENT The yearly Halloween event is now enabled!Once roughly every two in-game days, the Candy Hunt event will begin.You'll have 3 minutes to collect as much candy as you can, then top 3 players are given special loot bags as a reward. These candies and loot bags can be",
+          "is_update": 1,
+          "category": "活动",
+          "tags": [
+            "活动"
+          ]
+        },
+        {
+          "gid": "1845383656383226",
+          "title": "LIVESTOCK",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1845383656383226",
+          "author": "Errn",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-10-01T17:31:41+00:00",
+          "summary": "LIVESTOCKThis patch we are introducing cows and sheep.What resources can THEY GIVE?Both produce dung, cows produce milk, and sheep produce wool.They can also be harvested for meat, bones and leather like any other animal.Additionally, you can sell a grown animal to an NPC in the ",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
+        },
+        {
+          "gid": "1842846814444168",
+          "title": "BREACH AND CLEAR",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1842846814444168",
+          "author": "Errn",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-09-03T17:26:33+00:00",
+          "summary": "MONUMENT BLOCKERSMonument blockers are a new obstacle we're adding to monuments with red keycard puzzle rooms. They’re intended to slow down early access to the loot at these monuments. They require a significant amount of damage to destroy but once destroyed they won't respawn. ",
+          "is_update": 1,
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "gid": "1840310314342737",
+          "title": "POWER TRIP",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1840310314342737",
+          "author": "Errn",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-08-06T17:44:49+00:00",
+          "summary": "PLAYER MAINTAINED MONUMENTSThis month we're releasing a set of features we call Player Maintained Monuments - tying together our existing monuments in new and interesting ways while pushing players to interact with each other in the process.POWERING UP THE POWER PLANTUsing new He",
+          "is_update": 0,
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "gid": "1836506165568689",
+          "title": "COMMON GROUND",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1836506165568689",
+          "author": "Errn",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-07-02T17:44:21+00:00",
+          "summary": "APARTMENT COMPLEXThe apartment complex is a new monument that allows players getting started with a wipe to find a place to call home. Simply talk to the receptionist in the lobby to get started and rent a room.There are options for every budget, from the basement to the penthous",
+          "is_update": 0,
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "gid": "1834602721188341",
+          "title": "BUILT DIFFERENT",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1834602721188341",
+          "author": "Frog Hag",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-06-04T17:44:04+00:00",
+          "summary": "PLAYER UPDATENew Player ModelWe’ve overhauled the player model from the ground up.This includes improved meshes and materials, more realistic proportions on a new rig, expanded head and hair seeds and a much needed pass over almost everything player-related. The old player model ",
+          "is_update": 1,
+          "category": "活动",
+          "tags": [
+            "活动"
+          ]
+        }
+      ],
+      "update_news_30d": 2,
+      "signal_counts_30d": {
+        "活动": 1,
+        "其他": 1
+      },
+      "snapshot_history": [
+        {
+          "snapshot_date": "2026-12-23",
+          "captured_at": "2026-12-23T12:20:25+00:00",
+          "player_count": 82984
+        }
+      ],
+      "observation": {
+        "days": 1,
+        "needed": 14,
+        "ready": false,
+        "latest_change_pct": null,
+        "observing": true,
+        "avg_7d": null,
+        "baseline": null,
+        "baseline_n": 0,
+        "ratio": null,
+        "z": null,
+        "anomaly": false,
+        "status_text": "观察中 1/14 天"
+      },
+      "event_study": {
+        "ready": false,
+        "note": "累计快照不足 14 天：观察中，暂不计算公告前后变化。",
+        "events": []
+      }
+    },
+    {
+      "app_id": 230410,
+      "slug": "warframe",
+      "name": "Warframe",
+      "short_name": "Warframe",
+      "snapshot": {
+        "snapshot_date": "2026-12-23",
+        "captured_at": "2026-12-23T12:20:25+00:00",
+        "player_count": 70220
+      },
+      "current_players": 70220,
+      "current_vs_30d_pct": 12.099211793437314,
+      "last_30_days": {
+        "period": "Last 30 Days",
+        "avg_players": 62640.94,
+        "gain_players": 7683.0,
+        "pct_gain": "+13.98%",
+        "peak_players": 163776
+      },
+      "latest_month": {
+        "period": "November 2026",
+        "period_date": "2026-11-01",
+        "avg_players": 54957.97,
+        "gain_players": -5772.24,
+        "pct_gain": "-9.50%",
+        "peak_players": 86156
+      },
+      "monthly_history": [
+        {
+          "period": "December 2025",
+          "period_date": "2025-12-01",
+          "avg_players": 86044.53,
+          "gain_players": 28400.51,
+          "pct_gain": "+49.27%",
+          "peak_players": 173377
+        },
+        {
+          "period": "January 2026",
+          "period_date": "2026-01-01",
+          "avg_players": 75258.49,
+          "gain_players": -10786.04,
+          "pct_gain": "-12.54%",
+          "peak_players": 108026
+        },
+        {
+          "period": "February 2026",
+          "period_date": "2026-02-01",
+          "avg_players": 57146.54,
+          "gain_players": -18111.95,
+          "pct_gain": "-24.07%",
+          "peak_players": 83459
+        },
+        {
+          "period": "March 2026",
+          "period_date": "2026-03-01",
+          "avg_players": 52427.32,
+          "gain_players": -4719.22,
+          "pct_gain": "-8.26%",
+          "peak_players": 98923
+        },
+        {
+          "period": "April 2026",
+          "period_date": "2026-04-01",
+          "avg_players": 64714.83,
+          "gain_players": 12287.51,
+          "pct_gain": "+23.44%",
+          "peak_players": 98672
+        },
+        {
+          "period": "May 2026",
+          "period_date": "2026-05-01",
+          "avg_players": 55721.96,
+          "gain_players": -8992.86,
+          "pct_gain": "-13.90%",
+          "peak_players": 79898
+        },
+        {
+          "period": "June 2026",
+          "period_date": "2026-06-01",
+          "avg_players": 59247.02,
+          "gain_players": 3525.06,
+          "pct_gain": "+6.33%",
+          "peak_players": 124688
+        },
+        {
+          "period": "July 2026",
+          "period_date": "2026-07-01",
+          "avg_players": 59095.71,
+          "gain_players": -151.31,
+          "pct_gain": "-0.26%",
+          "peak_players": 157162
+        },
+        {
+          "period": "August 2026",
+          "period_date": "2026-08-01",
+          "avg_players": 54456.23,
+          "gain_players": -4639.48,
+          "pct_gain": "-7.85%",
+          "peak_players": 76616
+        },
+        {
+          "period": "September 2026",
+          "period_date": "2026-09-01",
+          "avg_players": 54756.18,
+          "gain_players": 299.95,
+          "pct_gain": "+0.55%",
+          "peak_players": 108789
+        },
+        {
+          "period": "October 2026",
+          "period_date": "2026-10-01",
+          "avg_players": 60730.21,
+          "gain_players": 5974.03,
+          "pct_gain": "+10.91%",
+          "peak_players": 103173
+        },
+        {
+          "period": "November 2026",
+          "period_date": "2026-11-01",
+          "avg_players": 54957.97,
+          "gain_players": -5772.24,
+          "pct_gain": "-9.50%",
+          "peak_players": 86156
+        }
+      ],
+      "ranking": {
+        "snapshot_date": "2026-12-22",
+        "rank": 17,
+        "last_week_rank": 12,
+        "peak_in_game": 82432
+      },
+      "ranking_text": "第 17 名（较上周下降 5 位）",
+      "news": [
+        {
+          "gid": "1852363463752582",
+          "title": "Prime Resurgence New Year’s Event 2027",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463752582",
+          "author": "bloates",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-22T19:04:48+00:00",
+          "summary": "Kick off the new year by expanding your Arsenal, Tenno! The Prime Resurgence New Year’s Event begins on January 7 at 2 p.m. ET!  Welcome back eight exceptional Prime Warframes alongside their associated Prime Weapons and Accessories. Whether you’re looking to add a familiar favor",
+          "is_update": 1,
+          "category": "活动",
+          "tags": [
+            "活动"
+          ]
+        },
+        {
+          "gid": "1852363463739317",
+          "title": "Tau Weekend Alerts Are Live!",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463739317",
+          "author": "bloates",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-18T21:57:35+00:00",
+          "summary": "Your journey to Tau awaits, Tenno! Whether you’re already exploring everything our latest update has to offer or are still working your way towards Tau, jump into Warframe this weekend and take advantage of a special set of limited-time Alerts. From now until December 26 at 11 a.",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
+        },
+        {
+          "gid": "1852363463725444",
+          "title": "TennoGen Tau Available Now",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463725444",
+          "author": "elizabeth.yuen",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-16T16:52:41+00:00",
+          "summary": " Journey to Tau in style with an all-new collection of Community-made Customizations! TennoGen Tau is now available on all platforms, showcasing the extraordinary talent of our Community through striking new designs for your Warframes, Weapons and more.  This all-new release incl",
+          "is_update": 0,
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "gid": "1851729137134552",
+          "title": "Warframe: Tau Official Soundtrack",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137134552",
+          "author": "bloates",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-15T17:37:18+00:00",
+          "summary": "Our most expansive update ever is now yours to explore, opening up a new Star Chart set among the twin suns of the distant Tau System — beginning with the ring city of Fornax. This gritty, noir-themed Sentient world inspired musical numbers that have already become a treasured pa",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
+        },
+        {
+          "gid": "1851729137130681",
+          "title": "Tau Bundles Available Now",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137130681",
+          "author": "elizabeth.yuen",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-14T19:17:51+00:00",
+          "summary": "Between the rain-slick streets of Fornax and the battle-scarred wastelands of Perita, there's no shortage of threats waiting for you in Tau, Tenno. Make sure you have all the equipment you need to take on this new system with a suite of fresh bundles to reinforce your Arsenal! Le",
+          "is_update": 0,
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "gid": "1851729137111825",
+          "title": "Kullervo Prime Access",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137111825",
+          "author": "elizabeth.yuen",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-09T20:30:57+00:00",
+          "summary": "Take advantage of instant access and acquire the Prime items you want by selecting from the Weapons, Prime, Complete and Accessories Packs, depending on your platform and preferences. You can also earn Kullervo Prime and his signature Prime Weapons in-game by collecting and crack",
+          "is_update": 0,
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "gid": "1851729137111087",
+          "title": "Warframe: Tau - Free Update Available Now",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137111087",
+          "author": "Markus",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-09T16:36:48+00:00",
+          "summary": "Join us for the start of a brand-new, evolving star system with our most ambitious update yet. Warframe: Tau is your introduction to the next era of Warframe. AWAKEN TO A NEW SYSTEM  Uncharted planets, moons and other celestial bodies orbit Tau's twin suns and comprise Warframe's",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
+        },
+        {
+          "gid": "1851095567579290",
+          "title": "Warframe: Tau Arrives Next Week",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567579290",
+          "author": "bloates",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-04T18:00:40+00:00",
+          "summary": "After 13 years, Warframe is about to enter a bold new era — now experience the entire journey before the new update! A NEW SYSTEM AWAITS  In the sprawling Sentient underworld on Fornax, you'll risk it all with our 67th Warframe, the detective-inspired Brysko and help him take dow",
+          "is_update": 1,
+          "category": "版本更新",
+          "tags": [
+            "版本更新"
+          ]
+        },
+        {
+          "gid": "1850460853004828",
+          "title": "Tennobaum 2026",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853004828",
+          "author": "elizabeth.yuen",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-01T19:18:26+00:00",
+          "summary": " Share some holiday cheer with your fellow Tenno and their Companions! Join the Companion Calendar Contest and support the Humane Society of London and Middlesex by helping us reach our goal of 100,000 in-game gifts sent to unlock joyous Rewards.",
+          "is_update": 0,
+          "category": "活动",
+          "tags": [
+            "活动"
+          ]
+        },
+        {
+          "gid": "1850460853004082",
+          "title": "TennoCon 2027 Tickets Go on Sale February 10",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853004082",
+          "author": "elizabeth.yuen",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-12-01T16:14:26+00:00",
+          "summary": "Save the date, Tenno! Warframe’s biggest celebration returns to London, Ontario on July 16-17, 2027. Tickets go live on Eventbrite starting February 10 at 2 p.m. ET Our twelfth TennoCon brings back the fan favorite night of live Warframe music: TennoConcert! Every ticket — GA, VI",
+          "is_update": 1,
+          "category": "活动",
+          "tags": [
+            "活动"
+          ]
+        },
+        {
+          "gid": "1850460853000739",
+          "title": "Devstream 199 Overview",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853000739",
+          "author": "bloates",
+          "feed_label": "Community Announcements",
+          "published_at": "2026-11-30T21:43:34+00:00",
+          "summary": "Warframe: Tau is coming December 9, and we had plenty to show during our final Devstream of 2026. The team went further into Fornax and Perita than ever before, offering a closer look at its hubs and Missions, including Bounties and completely new experiences exclusive to the Tau",
+          "is_update": 0,
+          "category": "其他",
+          "tags": []
+        }
+      ],
+      "update_news_30d": 6,
+      "signal_counts_30d": {
+        "活动": 3,
+        "版本更新": 4,
+        "其他": 4
+      },
+      "snapshot_history": [
+        {
+          "snapshot_date": "2026-12-23",
+          "captured_at": "2026-12-23T12:20:25+00:00",
+          "player_count": 70220
+        }
+      ],
+      "observation": {
+        "days": 1,
+        "needed": 14,
+        "ready": false,
+        "latest_change_pct": null,
+        "observing": true,
+        "avg_7d": null,
+        "baseline": null,
+        "baseline_n": 0,
+        "ratio": null,
+        "z": null,
+        "anomaly": false,
+        "status_text": "观察中 1/14 天"
+      },
+      "event_study": {
+        "ready": false,
+        "note": "累计快照不足 14 天：观察中，暂不计算公告前后变化。",
+        "events": []
+      }
     }
   ],
   "stats": {
-    "games": 3,
-    "official_snapshots": 6,
-    "news_items": 45,
-    "latest_snapshot_date": "2026-12-23"
+    "games": 6,
+    "official_snapshots": 9,
+    "news_items": 84,
+    "latest_snapshot_date": "2026-12-23",
+    "tracked_days_max": 2,
+    "games_observing": 6,
+    "freshness_days": 0
   },
+  "observation_config": {
+    "min_days": 14,
+    "recent_days": 7,
+    "baseline_days": 28
+  },
+  "data_quality": [
+    {
+      "item": "跟踪游戏数",
+      "value": "6 款",
+      "expect": "6 款",
+      "ok": true
+    },
+    {
+      "item": "每款游戏均有官方快照",
+      "value": "6/6",
+      "expect": "全部",
+      "ok": true
+    },
+    {
+      "item": "最新快照日期",
+      "value": "2026-12-23",
+      "expect": "不晚于今天",
+      "ok": true
+    },
+    {
+      "item": "快照新鲜度",
+      "value": "0 天前",
+      "expect": "≤ 2 天",
+      "ok": true
+    },
+    {
+      "item": "公告缓存",
+      "value": "84 条",
+      "expect": "> 0",
+      "ok": true
+    },
+    {
+      "item": "每款游戏快照天数",
+      "value": "CS2 2 / Dota 2 2 / Apex 2 / PUBG 1 / Rust 1 / Warframe 1",
+      "expect": "≥ 1",
+      "ok": true
+    },
+    {
+      "item": "观察期未满 14 天时不做趋势结论",
+      "value": "已启用保护",
+      "expect": "观察中状态透明展示",
+      "ok": true
+    }
+  ],
+  "data_dictionary": [
+    {
+      "field": "current_players",
+      "meaning": "官方 GetNumberOfCurrentPlayers 的最新时间点在线人数；不是 DAU，也不是全平台在线。"
+    },
+    {
+      "field": "current_vs_30d_pct",
+      "meaning": "最新时间点在线相对 SteamCharts 近 30 日均值的偏离；采样时点不同，仅作方向性参考。"
+    },
+    {
+      "field": "observation",
+      "meaning": "累计 ≥14 个每日快照后，比较最近 7 日均值与此前最多 28 天基线；|z|≥2 标为异常波动。未满 14 天只显示“观察中”。"
+    },
+    {
+      "field": "event_study",
+      "meaning": "快照满 14 天后，对版本/活动/赛事公告比较公告前后各 3 个自然日的快照均值；是初筛，未控制周末与叠加活动。"
+    },
+    {
+      "field": "signal_counts_30d",
+      "meaning": "最近 30 天官方公告按关键词规则归类：版本更新/活动/赛事/补偿/维护/反作弊/其他。"
+    },
+    {
+      "field": "ranking",
+      "meaning": "Valve Steam 官方周榜（GetMostPlayedGames）中的名次与周内峰值；未入榜不代表热度低。"
+    }
+  ],
   "sources": [
     "Valve Steam Web API：GetNumberOfCurrentPlayers / GetNewsForApp / GetMostPlayedGames",
     "SteamCharts：仅用于首次导入历史月度均值与峰值（第三方公开页面）"
@@ -664,6 +2248,8 @@
   "limitations": [
     "Steam 官方当前在线人数是一个时间点快照，不能直接当作日活或全部平台在线人数。",
     "SteamCharts 月度数据为第三方统计，适合做趋势背景，不作为官方口径。",
-    "公告关键词只做“更新/活动信号”初筛，是否真正影响玩家需要结合版本内容和社区反馈继续验证。"
+    "观察期规则：累计快照 ≥14 天后才计算 7 日均值 vs 基线；|z|≥2 仅表示相对自身基线波动较大，不等于版本更新带来的因果效果。",
+    "公告分类为关键词规则（标题优先、正文前 300 字），会有漏判/误判；是否真正影响玩家需结合版本内容和社区反馈继续验证。",
+    "事件研究为公告前后各 3 天均值对比的初筛，未控制周末、节假日与叠加活动，不构成因果结论。"
   ]
 }

@@ -74,6 +74,13 @@ def command_status(_: argparse.Namespace) -> None:
     )
 
 
+def command_sql(_: argparse.Namespace) -> None:
+    from .sql import run_sql
+
+    checks = run_sql()
+    _print({"queries": len(checks), "names": list(checks.keys())})
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="gamepulse", description="Steam player-heat and update radar")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -81,6 +88,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("update", help="collect official data + rebuild report").set_defaults(func=command_update)
     sub.add_parser("report", help="rebuild report from existing SQLite data").set_defaults(func=command_report)
     sub.add_parser("status", help="print current data summary").set_defaults(func=command_status)
+    sub.add_parser("sql", help="run SQLite metric views and validation queries").set_defaults(func=command_sql)
     return parser
 
 

@@ -9,3 +9,6 @@ data/*.db-journal
 data/*.db-wal
 data/*.db-shm
 .streamlit/
+.tmp/
+.tmp_*.json
+.tmp_*.err

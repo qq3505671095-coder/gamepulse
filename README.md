@@ -1,160 +1,108 @@
 # GamePulse · Steam 游戏热度与版本动态雷达
 
-![GamePulse 看板截图](docs/screenshot.png)
+> 6 款游戏，每天 08:15 的一次热度体检。把官方在线、官方周榜、官方公告放进同一条时间线，并明确区分“已经能下结论”和“还在观察期”。
 
-**在线看板：** https://qq3505671095-coder.github.io/gamepulse/  
-**GitHub 仓库：** https://github.com/qq3505671095-coder/gamepulse
+- 在线看板：https://qq3505671095-coder.github.io/gamepulse/
+- 代码仓库：https://github.com/qq3505671095-coder/gamepulse
+- 本周周报：`reports/weekly_<ISO周>.md`（页面顶部“本周运营周报”也可打开）
 
-接手维护、已知坑和验收清单见 [HANDOFF.md](HANDOFF.md)。
+## 这是什么
 
-一个面向游戏运营 / 数据运营求职的个人作品集项目：每天抓取 Steam 官方在线人数、官方周榜和开发者公告，结合历史月度数据，自动生成一个静态看板和中文运营报告。
-
-它不是课程作业，也不是把论文换个皮：这个仓库有**外部真实数据、可重复运行的采集流程、数据库、定时任务、公开网页和可核对的中间结果**。面试时可以直接打开页面、数据库和提交记录，从“项目怎么跑起来”讲到“运营看见异常后该做什么”。
-
-## 它解决什么问题
-
-游戏运营每天会同时看几类信息：Steam 当前在线、官方公告、版本更新、周末峰值。分散在多个页面里时，很难快速回答：
-
-- 这周哪款游戏的热度排名发生了变化？
-- Steam 官方公告里有没有版本更新 / 活动 / 赛事信号？
-- 当前在线和近 30 日均值相比处于什么位置？
-- 哪些变化值得在周会里继续追，哪些只是采样时点差异？
-
-GamePulse 把这些问题变成一张每日刷新、可截图、可链接给别人看的中文看板。
+每天通过 GitHub Actions 自动抓取 Valve 官方 API：`GetNumberOfCurrentPlayers`（当前在线时间点）、`GetNewsForApp`（只保留 Community Announcements）、`GetMostPlayedGames`（官方周榜），并结合 SteamCharts 的月度历史背景。当前跟踪 **6 款游戏**（CS2、Dota 2、Apex、PUBG、Rust、Warframe），累计 **9 条官方快照**、**84 条官方公告**；最新快照 2026-12-23。
 
 ## 当前已实现
 
-- 跟踪 3 款游戏：Counter-Strike 2、Dota 2、Apex Legends
-- SQLite 数据表：`games` / `monthly_stats` / `player_snapshots` / `news` / `rankings`
-- 官方数据：Valve Steam Web API
-  - `ISteamUserStats/GetNumberOfCurrentPlayers`
-  - `ISteamNews/GetNewsForApp`（只保留 `Community Announcements`）
-  - `ISteamChartsService/GetMostPlayedGames`
-- 历史月度统计：SteamCharts 首次导入，仅作趋势背景
-- 幂等 upsert、超时重试、请求间隔控制
-- 中文 Markdown 报告 + 静态 HTML 看板（无前端构建依赖）
-- GitHub Actions 定时刷新数据并提交
+- 每日 08:15（北京时间）自动刷新：SQLite 幂等 upsert、请求限速/重试、GitHub Actions 自动提交数据与看板。
+- **观察期规则**：累计不足 14 天只显示“观察中 X/14 天”，不写趋势结论；满 14 天后自动计算 7 日均值 vs 此前最多 28 天基线、比值与 z-score（|z|≥2 标记异常波动）。
+- **公告分类**：标题优先的关键词规则，分为版本更新 / 活动 / 赛事 / 补偿 / 维护 / 反作弊 / 其他，并汇总最近 30 天信号数量。
+- **公告前后初筛**：快照满 14 天后，对版本/活动/赛事公告比较公告前后各 3 个自然日的快照均值；未满 14 天显示“观察中”。
+- **运营动作映射**：信号 → 动作 → 负责人 → 观察指标，四类场景直接可讲。
+- 看板四页：总览 / 游戏 / 公告与方法；数据质量检查、指标口径、周报与 Markdown 报告；移动端适配。
+- SQL 指标视图与查询示例（`sql/`），`python -m gamepulse sql` 一键跑通并输出校验结果。
 
-截至 2026-12-22 的首次运行结果：3 款游戏、422 条月度统计、44 条官方公告、3 条官方在线快照。
+## 看板与报告
 
-## 架构
+![GamePulse 看板截图](docs/screenshot.png)
 
-```text
-Valve Steam Web API ─┐
-                     ├─> collect.py ─> SQLite ─> analyze.py ─> report.py
-SteamCharts(首次) ───┘                              │
-                                                      ├─> reports/latest.md
-                                                      ├─> docs/index.html
-                                                      └─> docs/data.json
-                                      GitHub Actions ─> 每日重新运行并提交
-```
+- **总览**：今日观察名单（当前在线、较上次快照、观察期状态、30 天信号、官方周榜）、数据新鲜度与本周周报入口。
+- **游戏**：6 款游戏的逐日官方快照曲线、SteamCharts 月度背景、观察期状态、公告前后初筛、公告分类与信号汇总。
+- **公告与方法**：可按游戏/分类筛选的公告浏览器、数据质量检查、数据字典、数据来源与局限。
+- 文字报告：`reports/latest.md`、`reports/weekly_<ISO周>.md`、`docs/report.md`。
 
 ## 快速开始
 
-环境：Python 3.11+，Windows / macOS / Linux 均可。
-
 ```powershell
 cd D:\codex\gamepulse
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-
-# 首次：导入历史月度数据 + 抓官方数据 + 生成看板
-python -m gamepulse init
-
-# 日常：只抓官方数据 + 重生成看板
-python -m gamepulse update
-
-# 只重生成报告
-python -m gamepulse report
+py -3 -m pip install -r requirements.txt
+py -3 -m gamepulse init      # 首次：导入 SteamCharts 月度历史 + 官方数据 + 看板
+py -3 -m gamepulse update    # 日常：抓官方数据 + 重建看板、周报
+py -3 -m gamepulse report    # 只重建看板与报告
+py -3 -m gamepulse sql       # 运行 SQL 指标视图与校验查询
+py -3 -m unittest discover -s tests -v
 ```
 
-打开 `docs\index.html` 即可查看看板；文字版在 `reports\latest.md`。
-
-## 已经上线
-
-- 公开仓库和 GitHub Pages 已开启；Pages 来源为 `main` 分支的 `/docs`。
-- `Refresh GamePulse` workflow 已手动跑通一次，并成功自动提交了一次刷新；之后每天 UTC 00:15（北京时间 08:15）运行。
-- 看板链接已写入三份 BOSS 通用简历（66/67/68）的 GamePulse 项目经历，并已重新上传到 BOSS。
-
-接下来不要再改一堆模板，重点是连续观察和亲自做一个增量：
-
-1. 连续看 7 天数据，每天记一条“今天有什么变化”。
-2. 至少亲手扩展一个功能或查询，并能在面试里讲清为什么。
-3. 面试前把仓库、在线看板、报告和数据库都自己打开一遍。
-
-## 接下来 3 天你该亲自做的扩展
-
-建议不要只“拥有”这个仓库，还要能解释每个决定：
-
-### Day 1：跑通并读代码
-
-- 运行 `python -m gamepulse init`，确认 `docs/index.html` 能打开
-- 用 SQLite 客户端执行 3 条查询：各游戏最新快照、近 12 个月趋势、最近公告
-- 能解释为什么 `player_snapshots` 主键是 `(app_id, snapshot_date)`
-
-### Day 2：做一个自己的增量
-
-任选一个，不要贪多：
-
-- 加第 4 款游戏（改 `config.json` 后重跑 `init`）
-- 加一个“周环比 / 7 日均值 vs 28 日基线”的异常检测
-- 给 `news` 增加更细的分类：版本、活动、赛事、补偿、反作弊
-
-### Day 3：写一篇项目复盘（不是论文）
-
-用真实数字写 500–800 字：
-
-- 这 3 款游戏当前在线和近 30 日均值的关系
-- 哪些官方公告带有更新/赛事信号
-- 如果只能给团队一个建议，你会建议追哪条，为什么
-- 明确写出数据限制：时间点快照不等于 DAU，SteamCharts 是第三方
-
-## 面试时必须会答的 8 个问题
-
-1. 为什么当前在线不能直接等于 DAU？采样时点会带来什么偏差？
-2. 为什么 `player_snapshots` 要按日期做 upsert，而不是每次 append？
-3. 你如何避免对 Steam API 做高频请求？失败重试和幂等怎么处理？
-4. 新闻的“更新信号”是怎么识别的？关键词方法有什么误报？
-5. 如果公告发布后在线人数上升，怎么判断不是周末效应？
-6. 这份数据适合做哪些运营决策，不适合做哪些结论？
-7. 如果扩展到 50 款游戏，数据库和调度要怎么改？
-8. 你会怎样把 Steam 评论、客服工单、活动报名数据接进来？
-
-## 简历写法（用真实结果替换方括号）
-
-- 独立开发并维护 **GamePulse**（Python / SQLite / GitHub Actions）：采集 Valve 官方在线、周榜和公告 API 与 3 款游戏 422 条历史月度统计，生成游戏热度与版本动态雷达。
-- 设计幂等 SQLite 模型、请求重试与限速采集，自动输出中文周报和静态看板；跟踪 [X] 天，发现 [X] 个值得运营复核的版本 / 赛事信号。
-- 明确区分时间点在线、30 日均值与第三方月度数据，避免把相关性误写成因果；项目源码、数据口径和页面均可公开验证。
-
-## 数据口径与限制
-
-- Valve 的“当前在线人数”是 Single Point-in-time 快照，不等于 DAU，也不包含全部平台。
-- SteamCharts 是第三方公开统计，只用于初次导入历史月度背景，不作为官方口径。
-- `Community Announcements` 只是官方公告频道；关键词只做信号初筛，不能替代对版本内容、玩家反馈和活动转化的分析。
-- 本项目是个人作品集演示，不代表 Valve 或 Steam；抓取频率保持低量，使用前请自行确认数据源条款。
-
-## 项目结构
+## 目录
 
 ```text
 gamepulse/
-  config.json              # 游戏列表、请求间隔、报告参数
-  requirements.txt
-  gamepulse/
-    collect.py             # Steam / SteamCharts 采集
-    analyze.py             # 维度汇总与运营观察
-    report.py              # Markdown / HTML 报告
-    db.py                  # SQLite schema 与连接
-    __main__.py            # CLI
-  data/gamepulse.db        # 可提交的轻量样例数据库
-  reports/latest.md        # 最新中文报告
-  docs/index.html          # GitHub Pages 看板
-  docs/data.json           # 看板原始 JSON
-  docs/screenshot.png      # README 展示截图
-  .github/workflows/update.yml
-  tests/test_analyze.py
+├─ config.json             # 6 款游戏、观察期参数、请求间隔
+├─ gamepulse/
+│  ├─ collect.py           # 官方 API 采集 + 公告分类规则
+│  ├─ analyze.py           # 观察期 7d vs 基线、事件初筛、数据质量
+│  ├─ report.py            # 看板 JSON、Markdown 周报/README
+│  ├─ web/                 # 静态看板模板（原生 HTML/CSS/JS）
+│  └─ sql.py               # SQLite 指标视图与校验查询
+├─ sql/                    # 01_views.sql / 02_queries.sql
+├─ data/gamepulse.db       # SQLite（games/monthly_stats/player_snapshots/news/rankings）
+├─ docs/                   # GitHub Pages（index.html / data.json / assets / 报告）
+├─ reports/                # latest.md + weekly_<ISO周>.md + sql_checks.json
+└─ tests/
 ```
 
-## 诚信边界
+## 观察期与口径
 
-这个项目不需要“吹水”：所有数字都能从仓库、SQLite 和外部接口复核。面试官问“这个数是怎么来的”，答案应该在代码里，而不是在口头包装里。
+- 当前最新快照：2026-12-23；最多累计 2 天；6/6 款游戏仍在观察期（需要 14 天）。
+- 当前在线是每天 08:15 的时间点快照，**不是 DAU**；不能直接和 SteamCharts 的近 30 日均值做严格同比，只作方向性参考。
+- 7 日均值 = 最近 7 个每日快照均值；基线 = 剔除最近 7 天后、此前最多 28 天快照均值；z = (7 日均值 − 基线) / 基线标准差；|z|≥2 标记异常波动。
+- 观察期未满时，看板只展示“观察中 X/14 天”，不输出趋势或事件效应结论。
+- 周榜仅代表是否进入 Valve 官方周榜（GetMostPlayedGames），未入榜不等于热度低。
+- 公告分类是关键词规则（标题优先、正文前 300 字），可能有漏判/误判；公告前后初筛未控制周末与叠加活动，不是因果结论。
+- SteamCharts 是第三方统计，仅作历史背景。
+
+## 简历写法（3 条）
+
+- 独立搭建 Steam 游戏热度监测系统：6 款游戏、每日 08:15 自动采集 Valve 官方在线/周榜/公告，SQLite 幂等入库、GitHub Actions 定时刷新并发布 GitHub Pages 看板；累计 9 条快照、84 条公告。
+- 设计“观察期”数据纪律：不足 14 天只显示观察中，满 14 天后计算 7 日均值 vs 28 天基线、z-score 异常（|z|≥2）与公告前后 3 日初筛，避免用两天数据编趋势。
+- 将公告按版本/活动/赛事/补偿/维护/反作弊分类，映射到“信号 → 动作 → 负责人 → 观察指标”的运营动作卡，并用原生 HTML/CSS/JS 做成响应式看板与自动周报。
+
+## 60–90 秒演示稿
+
+“GamePulse 是一个游戏运营向的数据监测项目。它每天北京时间 8:15 自动抓 6 款 Steam 游戏的官方当前在线、官方周榜和官方公告，写进 SQLite，再自动生成看板和每周运营周报。我特别做了两条纪律：第一，当前在线只是时间点快照，不是 DAU；第二，累计快照不足 14 天时只显示‘观察中’，不编趋势和因果结论，满 14 天后才计算 7 日均值对 28 天基线的 z-score 和公告前后 3 天的初筛。公告会按版本更新、活动、赛事、反作弊等分类，并映射成运营动作卡。整个项目有自动采集、SQL 指标视图、测试、数据质量检查和在线看板，数据每天自然增长。”
+
+## 面试高频 10 问
+
+1. **为什么当前在线不能等于 DAU？** 它是每天 08:15 的单点采样，不是全天去重活跃用户；Steam 只给当前在线，且不包含其他平台。
+2. **为什么要 14 天观察期？** 7 日均值和基线标准差需要足够样本；不足 14 天时任何“趋势/异常”都只是噪声，所以先展示观察中。
+3. **7 日均值 vs 基线怎么算？** 取最近 7 个每日快照均值，基线取剔除最近 7 天后、此前最多 28 天均值；z = (7 日均值 − 基线) / 基线标准差；|z|≥2 标异常。
+4. **为什么不做“公告发布→在线上升”的因果结论？** 发公告与周末、版本更新、活动叠加高度相关；我们只做前后 3 日初筛并明确标注不是因果。
+5. **公告分类怎么做的？** 标题优先的关键词规则：补偿/反作弊/维护/赛事/版本更新/活动/其他；标题没命中时再看正文前 300 字；会有误判。
+6. **数据库怎么保证幂等？** 主键 `(app_id, snapshot_date)` / `(app_id, period)` / `gid`，用 `ON CONFLICT DO UPDATE` upsert；重复运行不会产生重复行。
+7. **为什么加 PUBG、Rust、Warframe？** 覆盖大逃杀、生存沙盒、刷宝射击三种品类，避免只看 CS2/Dota 2/Apex 三款；先验证 API 可用再入库。
+8. **看板为什么零前端框架？** 数据量小、发布在 GitHub Pages；原生 HTML/CSS/JS 无构建依赖，Actions 直接生成并提交即可。
+9. **你怎么知道数据管道没坏？** 每次 report 自动跑数据质量检查（游戏数、快照新鲜度 ≤2 天、每款有快照、公告缓存等），测试与 Actions 也会检查。
+10. **这个项目哪里还能改进？** 需要更多天快照才能验证观察期规则；公告分类可升级为人工标注/模型；可加社区热度（如直播观看）但要注意反爬与口径。
+
+## 作品集导航
+
+- [GoalScope · 足球 xG 与球探分析](https://github.com/qq3505671095-coder/goalscope)
+- [ShopOps · 电商经营与履约运营驾驶舱](https://github.com/qq3505671095-coder/shopops)
+- [IncrementLab · 增量营销与预算分配实验室](https://github.com/qq3505671095-coder/incrementlab)
+- [作品集入口页](https://qq3505671095-coder.github.io/portfolio/)
+
+## 数据来源与限制
+
+- Valve Steam Web API（官方）；SteamCharts（第三方历史背景）；仅作个人作品集演示，不代表 Valve 官方口径。
+- 完整注意事项见 `HANDOFF.md` 与看板“公告与方法”。
+
+---
+作者：林存哲 · 上海对外经贸大学 · 2026
