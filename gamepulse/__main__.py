@@ -6,8 +6,8 @@ from typing import Any
 
 from .analyze import build_dashboard
 from .collect import collect_official, collect_steamcharts_history, ensure_games
-from .db import connect
-from .paths import DOCS_DIR, load_config
+from .db import connect, init_schema
+from .paths import load_config
 from .report import write_outputs
 
 
@@ -44,7 +44,7 @@ def command_update(_: argparse.Namespace) -> None:
 def command_report(_: argparse.Namespace) -> None:
     config = load_config()
     conn = connect()
-    ensure_games(conn, config)
+    init_schema(conn)
     report = _report(conn, config)
     conn.close()
     _print(report)
@@ -53,7 +53,7 @@ def command_report(_: argparse.Namespace) -> None:
 def command_status(_: argparse.Namespace) -> None:
     config = load_config()
     conn = connect()
-    ensure_games(conn, config)
+    init_schema(conn)
     data = build_dashboard(conn, config)
     conn.close()
     _print(
