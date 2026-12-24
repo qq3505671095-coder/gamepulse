@@ -12,7 +12,7 @@
 
 ## 当前证据状态
 
-每天通过 GitHub Actions 自动抓取 Valve 官方 API：`GetNumberOfCurrentPlayers`（当前在线时间点）、`GetNewsForApp`（只保留 Community Announcements）、`GetMostPlayedGames`（官方周榜），并结合 SteamCharts 的月度历史背景。当前跟踪 **6 款游戏**（CS2、Dota 2、Apex、PUBG、Rust、Warframe），累计 **9 条官方快照**、**84 条官方公告**；最新快照 2026-12-23，6/6 款仍在观察期，单款最多累计 2 天。当前只记录，不输出涨跌、异常或公告效应结论。
+每天通过 GitHub Actions 自动抓取 Valve 官方 API：`GetNumberOfCurrentPlayers`（当前在线时间点）、`GetNewsForApp`（只保留 Community Announcements）、`GetMostPlayedGames`（官方周榜），并结合 SteamCharts 的月度历史背景。当前跟踪 **6 款游戏**（CS2、Dota 2、Apex、PUBG、Rust、Warframe），累计 **15 条官方快照**、**84 条官方公告**；最新快照 2026-12-24，6/6 款仍在观察期，单款最多累计 3 天。当前只记录，不输出涨跌、异常或公告效应结论。
 
 ## 运行与判断规则
 
@@ -65,7 +65,7 @@ gamepulse/
 
 ## 观察期与口径
 
-- 当前最新快照：2026-12-23；最多累计 2 天；6/6 款游戏仍在观察期（需要 14 天）。
+- 当前最新快照：2026-12-24；最多累计 3 天；6/6 款游戏仍在观察期（需要 14 天）。
 - 当前在线是每天 08:15 的时间点快照，**不是 DAU**；不能直接和 SteamCharts 的近 30 日均值做严格同比，只作方向性参考。
 - 7 日均值 = 最近 7 个每日快照均值；基线 = 剔除最近 7 天后、此前最多 28 天快照均值；z = (7 日均值 − 基线) / 基线标准差；|z|≥2 标记异常波动。
 - 观察期未满时，看板只展示“观察中 X/14 天”，不输出趋势或事件效应结论。

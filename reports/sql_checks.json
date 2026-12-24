@@ -4,24 +4,24 @@
     "preview": [
       {
         "short_name": "CS2",
-        "snapshot_date": "2026-12-23",
-        "player_count": 1309932,
-        "prev_players": 1099316,
-        "pct_change": 19.16
-      },
-      {
-        "short_name": "PUBG",
-        "snapshot_date": "2026-12-23",
-        "player_count": 840233,
-        "prev_players": null,
-        "pct_change": null
+        "snapshot_date": "2026-12-24",
+        "player_count": 540942,
+        "prev_players": 1309932,
+        "pct_change": -58.7
       },
       {
         "short_name": "Dota 2",
-        "snapshot_date": "2026-12-23",
-        "player_count": 741384,
-        "prev_players": 760519,
-        "pct_change": -2.52
+        "snapshot_date": "2026-12-24",
+        "player_count": 394013,
+        "prev_players": 741384,
+        "pct_change": -46.85
+      },
+      {
+        "short_name": "PUBG",
+        "snapshot_date": "2026-12-24",
+        "player_count": 298981,
+        "prev_players": 840233,
+        "pct_change": -64.42
       }
     ]
   },
@@ -30,26 +30,26 @@
     "preview": [
       {
         "short_name": "Apex",
-        "snapshot_days": 2,
+        "snapshot_days": 3,
         "first_date": "2026-12-22",
-        "last_date": "2026-12-23"
+        "last_date": "2026-12-24"
       },
       {
         "short_name": "CS2",
-        "snapshot_days": 2,
+        "snapshot_days": 3,
         "first_date": "2026-12-22",
-        "last_date": "2026-12-23"
+        "last_date": "2026-12-24"
       },
       {
         "short_name": "Dota 2",
-        "snapshot_days": 2,
+        "snapshot_days": 3,
         "first_date": "2026-12-22",
-        "last_date": "2026-12-23"
+        "last_date": "2026-12-24"
       }
     ]
   },
   "snapshot_totals_by_day": {
-    "rows": 2,
+    "rows": 3,
     "preview": [
       {
         "snapshot_date": "2026-12-22",
@@ -60,6 +60,11 @@
         "snapshot_date": "2026-12-23",
         "games_with_snapshot": 6,
         "total_current_players": 3270361
+      },
+      {
+        "snapshot_date": "2026-12-24",
+        "games_with_snapshot": 6,
+        "total_current_players": 1423304
       }
     ]
   },
@@ -160,24 +165,24 @@
     "preview": [
       {
         "short_name": "CS2",
-        "snapshot_date": "2026-12-22",
+        "snapshot_date": "2026-12-23",
         "rank": 1,
         "last_week_rank": 1,
-        "peak_in_game": 1211235
+        "peak_in_game": 1311476
       },
       {
         "short_name": "Dota 2",
-        "snapshot_date": "2026-12-22",
+        "snapshot_date": "2026-12-23",
         "rank": 2,
         "last_week_rank": 2,
-        "peak_in_game": 766594
+        "peak_in_game": 769977
       },
       {
         "short_name": "PUBG",
-        "snapshot_date": "2026-12-22",
+        "snapshot_date": "2026-12-23",
         "rank": 3,
         "last_week_rank": 3,
-        "peak_in_game": 817795
+        "peak_in_game": 841541
       }
     ]
   },
@@ -191,7 +196,7 @@
     ]
   },
   "snapshot_history_cs2": {
-    "rows": 2,
+    "rows": 3,
     "preview": [
       {
         "snapshot_date": "2026-12-22",
@@ -200,6 +205,10 @@
       {
         "snapshot_date": "2026-12-23",
         "player_count": 1309932
+      },
+      {
+        "snapshot_date": "2026-12-24",
+        "player_count": 540942
       }
     ]
   }
