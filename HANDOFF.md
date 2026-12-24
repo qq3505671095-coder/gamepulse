@@ -18,11 +18,12 @@
 - **README / 决策文档**：`report.py:build_readme()` 生成公开首页，聚焦“是什么/不是什么、当前证据、规则、复现与边界”；决策简报见 `DECISION_BRIEF.md`，术语见 `GLOSSARY.md`，14 天门槛取舍见 `docs/adr/0001-observation-window-gate.md`。简历、演示稿与 10 问移到本地 `CAREER_PREP.md`（已 gitignore），不再进入公开 README。
 - **视觉重做**：首屏改为“现在能说游戏热度在变吗？”决策简报，动态显示观察期、快照数与新鲜度；2026-12-23 二次升级为应用顶栏 + 侧边 Explorer + 分析上下文，移动端横向视图导航，加入 `Ctrl/Cmd+K` 快速跳转。`docs/index.html`、`docs/assets/workbench.css` 与 `workbench.js` 为当前静态工作区；`report.py` 只复制模板 `index.html` 与 `style.css` / `app.js`，不再用旧 `brief.css` 覆盖工作区。
 - **数据搜索与自动刷新**：`gamepulse/search_index.py` 在每次 `report` 时根据 `docs/data.json` 重建 `docs/data/search-index.json`（6 款游戏、公告、指标口径与专题，共 97 条）；主界面常驻数据探索区，顶栏与 `Ctrl/Cmd+K` 聚焦该区域，可搜游戏、公告与观察期规则并带入游戏/公告筛选。项目独立维护索引，公开界面不链接其他项目、作品集入口或 `DECISION_BRIEF.md`。
+- 2026-12-24 独立化收尾：顶栏移除 `Project / GamePulse` 外壳；项目作为独立数据产品维护，不设作品集总入口或跨项目链接。
 - **注意**：早期 3 款游戏前两条快照的采集时刻不同（15:14 UTC vs 12:18 UTC），看板里“较上次快照”只展示差值，不当作日环比；观察期基线会随每日 00:15 UTC 快照逐步稳定。
 
 ## 1. 一句话状态
 
-**GamePulse · Steam 游戏热度与版本动态雷达** 是一个面向游戏运营 / 数据运营岗位的个人作品集项目：用 Python 采集 Valve Steam 官方在线人数、周榜和开发者公告，结合 SteamCharts 首次导入的历史月度数据，写入 SQLite，并自动生成静态 HTML 看板与中文报告。
+**GamePulse · Steam 游戏热度与版本动态雷达** 是一个独立的公开数据监测项目：用 Python 采集 Valve Steam 官方在线人数、周榜和开发者公告，结合 SteamCharts 首次导入的历史月度数据，写入 SQLite，并自动生成静态 HTML 看板与中文报告。
 
 - GitHub 仓库：https://github.com/qq3505671095-coder/gamepulse
 - 在线看板：https://qq3505671095-coder.github.io/gamepulse/
