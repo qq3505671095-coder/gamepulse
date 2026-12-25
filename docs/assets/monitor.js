@@ -175,7 +175,7 @@
 
   function renderFeedList(list = filteredFeed()) {
     ensureSelection(list);
-    $("#feedCount").textContent = `${fmtInt(list.length)} 条 · 显示前 ${fmtInt(Math.min(state.limit, list.length))} 条`;
+    $("#feedCount").textContent = `${fmtInt(list.length)} 条，显示前 ${fmtInt(Math.min(state.limit, list.length))} 条`;
     const shown = list.slice(0, state.limit);
     $("#feedList").innerHTML = shown.length
       ? shown
@@ -249,7 +249,7 @@
     const bodyText = detailBodyText(item, detail);
     host.innerHTML = `
       <div class="detail-eyebrow">
-        <span>${esc(item.track)}</span><span>·</span><span>${esc(game?.name || item.name)}</span><span>·</span>${categoryTag(item.category)}
+        <span>${esc(item.track)}</span><span>${esc(game?.name || item.name)}</span>${categoryTag(item.category)}
       </div>
       <h1 class="detail-title">${esc(item.title)}</h1>
       <div class="detail-meta">
@@ -260,7 +260,7 @@
       </div>
       <div class="detail-body ${detail ? "" : "loading"}" id="detailBody">${esc(bodyText)}</div>
       <div class="detail-actions">
-        <a class="primary-btn" href="${esc(item.url || "#")}" target="_blank" rel="noopener">打开 Steam 原文 ↗</a>
+        <a class="primary-btn" href="${esc(item.url || "#")}" target="_blank" rel="noopener">打开 Steam 原文</a>
         <button type="button" class="mini-btn" data-open-dossier="${esc(item.slug)}">查看游戏档案</button>
         <button type="button" class="mini-btn" data-export-one="${esc(item.slug)}">导出该游戏简报 .md</button>
       </div>
@@ -300,12 +300,12 @@
     host.innerHTML = `
       <section class="context-panel">
         <div class="context-title">
-          <h2>${esc(game.short_name)} · 节奏上下文</h2>
-          <button type="button" class="text-btn" data-open-dossier="${esc(game.slug)}">打开完整档案 →</button>
+          <h2>${esc(game.short_name)} 节奏上下文</h2>
+          <button type="button" class="text-btn" data-open-dossier="${esc(game.slug)}">打开完整档案</button>
         </div>
         <div class="context-grid">
           <div class="context-box">
-            <h3>近 90 天公告 ${cadence.last_90d} 条 · 近 12 个月 ${cadence.last_12m} 条</h3>
+            <h3>近 90 天公告 ${cadence.last_90d} 条，近 12 个月 ${cadence.last_12m} 条</h3>
             <div class="mini-stats">
               <div class="mini-stat"><b>${fmtInt(cadence.last_30d)}</b><span>近 30 天公告</span></div>
               <div class="mini-stat"><b>${fmtInt(cadence.last_90d)}</b><span>近 90 天公告</span></div>
@@ -358,7 +358,7 @@
     let html = "";
     for (const track of state.data.tracks || []) {
       const games = gamesByTrack(track);
-      html += `<div class="track-label">${esc(track)} · ${games.length} 款</div>`;
+      html += `<div class="track-label">${esc(track)}，${games.length} 款</div>`;
       for (const game of games) {
         html += `
           <div class="dossier-row ${game.slug === selected ? "selected" : ""}" data-dossier-row="${esc(game.slug)}">
@@ -367,7 +367,7 @@
             }>
             <button type="button" class="dossier-select" data-dossier-slug="${esc(game.slug)}">
               <b>${esc(game.short_name)}</b>
-              <small>${esc(game.name)} · #${game.app_id} · ${game.observation.days}/${game.observation.needed} 天</small>
+              <small>${esc(game.name)}，App ${game.app_id}，观察 ${game.observation.days}/${game.observation.needed} 天</small>
             </button>
           </div>`;
       }
@@ -401,12 +401,12 @@
     const points = history
       .map((row, index) => `${index ? "L" : "M"} ${x(index).toFixed(1)} ${y(Number(row.avg_players) || 0).toFixed(1)}`)
       .join(" ");
-    svg += `<path d="${points}" fill="none" stroke="#8b6a27" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    svg += `<path d="${points}" fill="none" stroke="#2fa9a0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
     history.forEach((row, index) => {
       const cx = x(index);
       const cy = y(Number(row.avg_players) || 0);
       const tip = `${row.period} · 均值 ${fmtInt(row.avg_players)} · 峰值 ${fmtInt(row.peak_players)} · 变化 ${row.pct_gain || "—"}`;
-      svg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.4" fill="#b47e21" stroke="#fbf9f3" stroke-width="1.2"><title>${esc(tip)}</title></circle>`;
+      svg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.4" fill="#e0a63c" stroke="#0d1620" stroke-width="1.2"><title>${esc(tip)}</title></circle>`;
       if (index === 0 || index === history.length - 1 || index === Math.floor((history.length - 1) / 2)) {
         svg += `<text x="${cx.toFixed(1)}" y="${H - B + 17}" text-anchor="middle" class="axis-text">${esc(String(row.period_date || row.period).slice(0, 7))}</text>`;
       }
@@ -470,7 +470,7 @@
 
     const observationBlock = observation.ready
       ? `<div class="observation-line"><span class="observation-pill ready">已满 ${observation.needed} 天</span><span>${esc(observation.status_text)}</span></div>
-         <p class="note-line">7 日均值 ${fmtInt(observation.avg_7d)} · 基线 ${fmtInt(observation.baseline)}（${observation.baseline_n} 个快照）· z = ${observation.z ?? "—"} · ${observation.anomaly ? "标记为异常波动，待复查" : "未达异常阈值"}。事件初筛：${game.event_study.ready ? "已启用（仍不是因果）" : "观察中，尚未启用"}。</p>`
+         <p class="note-line">7 日均值 ${fmtInt(observation.avg_7d)}，基线 ${fmtInt(observation.baseline)}（${observation.baseline_n} 个快照），z = ${observation.z ?? "—"}，${observation.anomaly ? "标记为异常波动，待复查" : "未达异常阈值"}。事件初筛：${game.event_study.ready ? "已启用（仍不是因果）" : "观察中，尚未启用"}。</p>`
       : `<div class="observation-line"><span class="observation-pill">观察中</span><span>${esc(observation.status_text)}</span></div>
          <div class="progress"><i style="width:${Math.min(100, (observation.days / Math.max(1, observation.needed)) * 100).toFixed(1)}%"></i></div>
          <p class="note-line">未满 14 天：只保留采样日志，不计算 7 日均值、基线、z-score、异常波动或公告前后变化。</p>`;
@@ -499,12 +499,12 @@
       <div class="dossier-head">
         <div>
           <h2>${esc(game.name)}</h2>
-          <div class="dossier-sub">${esc(game.track)} · App ID ${game.app_id} · 最新官方公告 <b>${esc(cadence.last_news_at || "—")}</b></div>
+          <div class="dossier-sub">${esc(game.track)}，App ID ${game.app_id}，最新官方公告 <b>${esc(cadence.last_news_at || "—")}</b></div>
         </div>
         <div class="dossier-head-right">
           <b>${fmtInt(game.current_players)}</b>
-          <span>时间点在线 · 非 DAU · ${esc(game.snapshot?.snapshot_date || "—")}</span>
-          <button type="button" class="link-btn" data-open-feed-game="${esc(game.slug)}" style="margin-top:5px">在动态流查看该游戏公告 →</button>
+          <span>时间点在线，非 DAU，${esc(game.snapshot?.snapshot_date || "—")}</span>
+          <button type="button" class="link-btn" data-open-feed-game="${esc(game.slug)}" style="margin-top:5px">在动态流查看该游戏公告</button>
         </div>
       </div>
       <div class="stat-strip">
@@ -512,12 +512,12 @@
         <div class="stat-cell"><b>${fmtInt(cadence.last_90d)}</b><span>近 90 天公告</span></div>
         <div class="stat-cell"><b>${fmtInt(cadence.last_12m)}</b><span>近 12 个月公告</span></div>
         <div class="stat-cell"><b>${fmtInt(cadence.updates_90d)}</b><span>近 90 天版本更新</span></div>
-        <div class="stat-cell"><b>${esc(interval)}</b><span>更新间隔中位数 · ${esc(intervalSub)}</span></div>
+        <div class="stat-cell"><b>${esc(interval)}</b><span>更新间隔中位数，${esc(intervalSub)}</span></div>
       </div>
-      <p class="callout">${esc(backgroundBits.join(" · "))}。最近更新：${esc(cadence.last_update_at || "—")}。公告分类为关键词规则，仅作复核线索。</p>
+      <p class="callout">${esc(backgroundBits.join("；"))}。最近更新：${esc(cadence.last_update_at || "—")}。公告分类为关键词规则，仅作复核线索。</p>
       <div class="dossier-grid">
         <section class="panel">
-          <div class="panel-head"><h3>近 90 天公告类型</h3><span>关键词规则 · 复核线索</span></div>
+          <div class="panel-head"><h3>近 90 天公告类型</h3><span>关键词规则，复核线索</span></div>
           ${categoryHtml}
         </section>
         <section class="panel">
@@ -526,7 +526,7 @@
           <p class="month-note">仅统计官方 Community Announcements；公告多不等于玩家活跃。</p>
         </section>
         <section class="panel">
-          <div class="panel-head"><h3>SteamCharts 月度背景</h3><span>第三方历史 · 12 个月</span></div>
+          <div class="panel-head"><h3>SteamCharts 月度背景</h3><span>第三方历史，12 个月</span></div>
           ${monthlyChart(game)}
         </section>
         <section class="panel">
@@ -555,7 +555,7 @@
       </div>
       <div class="rules-grid">
         <section class="rule-card wide">
-          <h2>数据质量 · ${passed}/${quality.length} 项通过</h2>
+          <h2>数据质量：${passed}/${quality.length} 项通过</h2>
           <div class="table-scroll">
             <table class="data-table">
               <thead><tr><th>检查项</th><th>当前值</th><th>期望</th><th>结果</th></tr></thead>
@@ -604,7 +604,7 @@
           <div class="rule-links">
             <a href="report.md">文字报告</a>
             <a href="weekly.md">本周动态周报</a>
-            <a href="https://github.com/qq3505671095-coder/gamepulse/blob/main/README.md" target="_blank" rel="noopener">复现说明 ↗</a>
+            <a href="https://github.com/qq3505671095-coder/gamepulse/blob/main/README.md" target="_blank" rel="noopener">复现说明</a>
           </div>
         </section>
       </div>`;
@@ -938,9 +938,9 @@
       state.game = "all";
       state.category = "all";
       syncFeedControls();
-      $("#headerStatus").textContent = `数据基准 ${state.data.cadence_reference_date} · ${state.data.stats.games} 款游戏 · ${fmtInt(state.data.stats.news_items)} 条公告`;
-      $("#navStatus").textContent = `${state.data.stats.games} 款 · ${state.data.stats.tracks} 条赛道 · ${fmtInt(state.data.stats.news_items)} 条公告`;
-      $("#feedSub").textContent = `${state.data.stats.tracks} 条赛道 · ${state.data.stats.games} 款游戏 · 官方公告 ${state.data.stats.first_news_date || "—"} 至 ${state.data.stats.latest_news_date || "—"}`;
+      $("#headerStatus").textContent = `数据基准 ${state.data.cadence_reference_date}，${state.data.stats.games} 款游戏，${fmtInt(state.data.stats.news_items)} 条公告`;
+      $("#navStatus").textContent = `${state.data.stats.games} 款游戏，${state.data.stats.tracks} 条赛道，${fmtInt(state.data.stats.news_items)} 条公告`;
+      $("#feedSub").textContent = `${state.data.stats.tracks} 条赛道，${state.data.stats.games} 款游戏，官方公告 ${state.data.stats.first_news_date || "—"} 至 ${state.data.stats.latest_news_date || "—"}`;
       if (Number(state.data.stats.freshness_days) > 2) $("#freshnessDot").classList.add("stale");
       attachEvents();
       state.ready = true;
