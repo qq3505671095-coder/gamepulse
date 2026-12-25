@@ -11,7 +11,8 @@ CREATE TABLE IF NOT EXISTS games (
     app_id INTEGER PRIMARY KEY,
     slug TEXT NOT NULL UNIQUE,
     name TEXT NOT NULL,
-    short_name TEXT NOT NULL
+    short_name TEXT NOT NULL,
+    track TEXT NOT NULL DEFAULT ''
 );
 
 CREATE TABLE IF NOT EXISTS monthly_stats (
@@ -80,18 +81,22 @@ def connect(db_path: Path | None = None) -> sqlite3.Connection:
 
 def init_schema(conn: sqlite3.Connection) -> None:
     conn.executescript(SCHEMA)
+    columns = {row[1] for row in conn.execute("PRAGMA table_info(games)").fetchall()}
+    if "track" not in columns:
+        conn.execute("ALTER TABLE games ADD COLUMN track TEXT NOT NULL DEFAULT ''")
     conn.commit()
 
 
 def upsert_games(conn: sqlite3.Connection, games: list[dict]) -> None:
     conn.executemany(
         """
-        INSERT INTO games (app_id, slug, name, short_name)
-        VALUES (:app_id, :slug, :name, :short_name)
+        INSERT INTO games (app_id, slug, name, short_name, track)
+        VALUES (:app_id, :slug, :name, :short_name, :track)
         ON CONFLICT(app_id) DO UPDATE SET
             slug = excluded.slug,
             name = excluded.name,
-            short_name = excluded.short_name
+            short_name = excluded.short_name,
+            track = excluded.track
         """,
         games,
     )

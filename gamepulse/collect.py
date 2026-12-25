@@ -30,6 +30,12 @@ UPDATE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
+BBCODE_IMAGE = re.compile(r"\[img\].*?\[/img\]", re.IGNORECASE | re.DOTALL)
+BBCODE_LINK = re.compile(r"\[url=[^\]]*\](.*?)\[/url\]", re.IGNORECASE | re.DOTALL)
+BBCODE_URL = re.compile(r"\[url\](.*?)\[/url\]", re.IGNORECASE | re.DOTALL)
+BBCODE_TAG = re.compile(r"\[/?[a-z][^\]]*\]", re.IGNORECASE)
+STEAM_CLAN_TOKEN = re.compile(r"\{STEAM_CLAN_(?:IMAGE|LOC_IMAGE)\}[^\s]*", re.IGNORECASE)
+
 CATEGORY_RULES = [
     ("补偿", re.compile(r"compensat|make[- ]?good|apolog|补偿|道歉", re.IGNORECASE)),
     ("反作弊", re.compile(r"anti[- ]?cheat|\bvac\b|\bban(ned|s)?\b|封禁|反外挂|作弊", re.IGNORECASE)),
@@ -67,11 +73,23 @@ def _get_json(session: requests.Session, url: str, params: dict[str, Any] | None
 def clean_html(text: str | None) -> str:
     if not text:
         return ""
-    cleaned = re.sub(r"<br\s*/?>", "\n", text, flags=re.IGNORECASE)
-    cleaned = re.sub(r"</p\s*>", "\n", cleaned, flags=re.IGNORECASE)
+    cleaned = str(text)
+    cleaned = re.sub(r"<br\s*/?>", "\n", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"</(?:p|div|li)\s*>", "\n", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"<li[^>]*>", "• ", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"<[^>]+>", "", cleaned)
     cleaned = html.unescape(cleaned)
-    return re.sub(r"\s+", " ", cleaned).strip()
+    cleaned = BBCODE_IMAGE.sub("", cleaned)
+    cleaned = BBCODE_LINK.sub(r"\1", cleaned)
+    cleaned = BBCODE_URL.sub(r"\1", cleaned)
+    cleaned = re.sub(r"\[\*\]", "• ", cleaned)
+    cleaned = BBCODE_TAG.sub("", cleaned)
+    cleaned = STEAM_CLAN_TOKEN.sub("", cleaned)
+    cleaned = cleaned.replace("\r\n", "\n").replace("\r", "\n")
+    cleaned = re.sub(r"[ \t\f\v]+", " ", cleaned)
+    cleaned = re.sub(r" *\n *", "\n", cleaned)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
+    return cleaned.strip()
 
 
 def has_update_signal(title: str, contents: str | None = None) -> bool:
@@ -101,10 +119,17 @@ def _number(value: Any) -> float | None:
         return None
 
 
-def collect_official(conn: sqlite3.Connection, config: dict, session: requests.Session | None = None) -> dict:
+def collect_official(
+    conn: sqlite3.Connection,
+    config: dict,
+    session: requests.Session | None = None,
+    news_count: int | None = None,
+) -> dict:
     session = session or requests.Session()
     session.headers.update(HEADERS)
     games = config["games"]
+    news_limit = int(news_count if news_count is not None else config.get("news_count", 20))
+    news_maxlength = int(config.get("news_maxlength", 700))
     collected_at = utc_now()
     snapshot_date = today_china()
     result: dict[str, Any] = {
@@ -193,7 +218,12 @@ def collect_official(conn: sqlite3.Connection, config: dict, session: requests.S
             payload = _get_json(
                 session,
                 STEAM_NEWS_URL,
-                {"appid": app_id, "count": int(config.get("news_count", 20)), "maxlength": 700},
+                {
+                    "appid": app_id,
+                    "count": news_limit,
+                    "maxlength": news_maxlength,
+                    "feeds": "steam_community_announcements",
+                },
             ).get("appnews", {})
             news_rows = []
             official_feed = config.get("news_feed", "Community Announcements")

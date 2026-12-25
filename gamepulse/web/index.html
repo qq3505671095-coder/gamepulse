@@ -3,25 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GamePulse · Steam 信号监测台</title>
-  <meta name="description" content="GamePulse 监测 6 款 Steam 游戏的官方时间点在线、周榜与公告；观察期未满 14 天只记录，不判断趋势。">
-  <meta property="og:title" content="GamePulse · Steam 信号监测台">
-  <meta property="og:description" content="6 款游戏、21 条官方快照、85 条公告；观察期透明，样本不足时拒绝下趋势结论。">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23132a3e'/%3E%3Cpath d='M8 34h12l5-12 7 24 6-18 5 8h13' stroke='%23e6b04c' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <title>GamePulse · Steam 竞品运营动态台</title>
+  <meta name="description" content="GamePulse 跟踪 5 条赛道 24 款 Steam 游戏的官方公告、版本节奏与采样日志；可按时间、赛道、类型与关键词检索并导出简报。">
+  <meta property="og:title" content="GamePulse · Steam 竞品运营动态台">
+  <meta property="og:description" content="24 款游戏 / 5 条赛道的官方公告归档、版本节奏、SteamCharts 背景与采样日志；公告可搜索、可导出 CSV 与 Markdown 简报。">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#10283a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2310283a'/%3E%3Cpath d='M8 34h12l5-12 7 24 6-18 5 8h13' stroke='%23d8a33f' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/monitor.css">
 </head>
-<body data-view="monitor">
+<body data-view="feed">
   <header class="gp-header">
     <div class="header-inner">
-      <a class="brand" href="#monitor" data-view-link="monitor" aria-label="GamePulse Steam 信号监测台">
+      <a class="brand" href="#feed" data-view-link="feed" aria-label="GamePulse Steam 竞品运营动态台">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 36 36"><rect width="36" height="36" rx="7"/><path d="M5 21h8l3-7 4 14 4-10 3 5h7"/></svg>
         </span>
-        <span class="brand-text"><strong>GamePulse</strong><small>Steam 信号监测台</small></span>
+        <span class="brand-text"><strong>GamePulse</strong><small>Steam 竞品运营动态台</small></span>
       </a>
-      <span class="freshness-chip" id="freshnessChip">最新快照</span>
-      <div class="header-right">
-        <a class="header-link" href="weekly.md">本周监测简报</a>
+      <div class="header-status" title="最新官方快照日期与公告归档规模">
+        <span class="status-dot" id="freshnessDot"></span>
+        <span id="headerStatus">正在载入数据…</span>
+      </div>
+      <div class="header-links">
+        <button type="button" class="header-link" data-view-link="rules">口径与数据</button>
         <a class="header-link" href="https://github.com/qq3505671095-coder/gamepulse" target="_blank" rel="noopener">源代码 ↗</a>
       </div>
     </div>
@@ -29,84 +34,81 @@
 
   <nav class="gp-nav" aria-label="主导航">
     <div class="nav-inner">
-      <button type="button" class="nav-tab active" data-view="monitor">今日监测</button>
-      <button type="button" class="nav-tab" data-view="archive">游戏档案</button>
-      <button type="button" class="nav-tab" data-view="news">公告</button>
-      <button type="button" class="nav-tab" data-view="rules">规则与数据</button>
-      <span class="nav-status" id="navStatus">6 款游戏 · 观察期中</span>
+      <button type="button" class="nav-tab active" data-view="feed">动态流</button>
+      <button type="button" class="nav-tab" data-view="dossiers">游戏档案</button>
+      <button type="button" class="nav-tab" data-view="rules">数据与规则</button>
+      <span class="nav-status" id="navStatus"></span>
     </div>
   </nav>
 
   <main>
-    <section class="view active" id="view-monitor" data-view-panel="monitor">
-      <div class="gp-wrap">
-        <div class="page-heading">
-          <div><h1>Steam 信号监测</h1><p>记录官方时间点在线、周榜与公告。满 14 天前只展示观察进度，不把不同采集时刻的差值包装成趋势或公告效应。</p></div>
-          <span class="heading-note" id="generatedAt"></span>
-        </div>
-        <div class="monitor-strip" id="monitorStrip"></div>
-        <div class="game-strip" id="gameStrip" aria-label="游戏观察带"></div>
-        <div class="monitor-grid">
-          <section class="monitor-main">
-            <div class="panel game-current" id="gameCurrent"></div>
-            <section class="panel">
-              <div class="panel-head"><h2>采集记录</h2><span id="snapshotNote"></span></div>
-              <div class="chart-scroll" id="snapshotChart"></div>
-              <p class="panel-note" id="snapshotNoteBody"></p>
-            </section>
-            <section class="panel">
-              <div class="panel-head"><h2>最近公告</h2><button type="button" class="text-btn" id="allNewsBtn">查看全部公告 →</button></div>
-              <div id="gameNews" class="news-compact"></div>
-            </section>
-          </section>
-          <aside class="monitor-side">
-            <section class="panel observation-card" id="observationCard"></section>
-            <section class="panel" id="signalPanel"></section>
-            <section class="panel weekly-card">
-              <div class="panel-head"><h2>本周监测简报</h2><span>只记录与待观察</span></div>
-              <div class="panel-body" id="weeklySummary"></div>
-            </section>
-          </aside>
-        </div>
+    <section class="view active" id="view-feed" data-view-panel="feed">
+      <div class="workbench">
+        <aside class="feed-side" aria-label="公告筛选与列表">
+          <div class="side-head">
+            <h1>竞品动态</h1>
+            <p id="feedSub">官方 Community Announcements，按发布时间检索。</p>
+          </div>
+          <label class="search-box">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
+            <input id="feedSearch" type="search" placeholder="搜索公告标题、摘要、游戏…" autocomplete="off" aria-label="搜索公告">
+            <kbd>/</kbd>
+          </label>
+          <div class="chip-row" id="dateChips" role="group" aria-label="时间范围"></div>
+          <div class="filter-grid">
+            <label>赛道<select id="feedTrack"></select></label>
+            <label>游戏<select id="feedGame"></select></label>
+            <label>公告类型<select id="feedCategory"></select></label>
+          </div>
+          <div class="list-bar">
+            <span id="feedCount">载入中…</span>
+            <div class="list-actions">
+              <button type="button" class="mini-btn" id="exportCsv">导出 CSV</button>
+              <button type="button" class="text-btn" id="feedReset">重置</button>
+            </div>
+          </div>
+          <div class="feed-list" id="feedList" role="list" aria-label="公告列表"></div>
+          <button type="button" class="load-more" id="feedMore" hidden>加载更多</button>
+        </aside>
+        <section class="feed-main" id="feedMain" aria-live="polite">
+          <article class="detail-panel" id="feedDetail"></article>
+          <section class="context-panel" id="feedContext"></section>
+        </section>
       </div>
     </section>
 
-    <section class="view" id="view-archive" data-view-panel="archive" hidden>
-      <div class="gp-wrap">
-        <div class="page-heading"><div><h1>游戏档案</h1><p>6 款游戏的当前采集状态、SteamCharts 月度背景与公告信号计数。点击行切换档案。</p></div></div>
-        <section class="panel"><div class="table-scroll" id="archiveTable"></div></section>
-        <div class="archive-grid">
-          <section class="panel"><div class="panel-head"><h2>12 个月背景</h2><span id="monthlyNote"></span></div><div class="chart-scroll" id="monthlyChart"></div></section>
-          <section class="panel"><div class="panel-head"><h2>当前游戏档案</h2><span id="archiveSelected"></span></div><div class="panel-body" id="archiveDetail"></div></section>
+    <section class="view" id="view-dossiers" data-view-panel="dossiers" hidden>
+      <div class="page-wrap">
+        <div class="dossier-heading">
+          <div>
+            <h1>游戏档案</h1>
+            <p>按赛道浏览 24 款游戏；节奏指标按官方公告关键词分类计算。勾选多款可导出竞品动态简报。</p>
+          </div>
+          <div class="dossier-actions">
+            <span id="briefCount">已勾选 0 款</span>
+            <button type="button" class="primary-btn" id="exportBrief">导出竞品简报 Markdown</button>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <section class="view" id="view-news" data-view-panel="news" hidden>
-      <div class="gp-wrap">
-        <div class="page-heading"><div><h1>公告</h1><p>按游戏、主题分类和关键词检索官方公告。公告分类是标题优先的关键词规则，不是事件效应。</p></div></div>
-        <div class="news-toolbar">
-          <label class="search-field">搜索<input id="newsSearch" type="search" placeholder="标题、作者、摘要" autocomplete="off"></label>
-          <label>游戏<select id="newsGame"></select></label>
-          <label>分类<select id="newsCategory"></select></label>
-          <output id="newsCount"></output>
+        <div class="dossier-layout">
+          <aside class="dossier-side" id="dossierList" aria-label="游戏列表"></aside>
+          <section class="dossier-main" id="dossierDetail"></section>
         </div>
-        <div class="news-list" id="newsList"></div>
-        <button type="button" class="load-more" id="newsMore" hidden>加载更多</button>
       </div>
     </section>
 
     <section class="view" id="view-rules" data-view-panel="rules" hidden>
-      <div class="gp-wrap" id="rulesContent"></div>
+      <div class="page-wrap rules-wrap" id="rulesContent"></div>
     </section>
   </main>
 
   <footer class="gp-footer">
-    <div>GamePulse · 数据：Valve Steam Web API（官方）· SteamCharts（第三方历史背景）· 公开信号监测，非 Valve 官方口径</div>
-    <a href="https://github.com/qq3505671095-coder/gamepulse/blob/main/README.md" target="_blank" rel="noopener">复现说明 ↗</a>
+    <div>GamePulse · 数据：Valve Steam Web API（官方）· SteamCharts（第三方月度背景）· 独立研究项目，非 Valve 官方产品</div>
+    <div class="footer-links">
+      <a href="weekly.md">本周动态周报</a>
+      <a href="report.md">文字报告</a>
+      <a href="https://github.com/qq3505671095-coder/gamepulse/blob/main/README.md" target="_blank" rel="noopener">复现说明 ↗</a>
+    </div>
   </footer>
-
-  <div id="tooltip" class="tooltip" role="tooltip" aria-hidden="true"></div>
   <script src="assets/monitor.js"></script>
 </body>
 </html>

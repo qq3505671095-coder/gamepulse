@@ -1,159 +1,80 @@
-# GamePulse · Steam 信号监测台
+# GamePulse · Steam 竞品运营动态台
 
-> 生成时间：2026-12-25T11:36:41+00:00（UTC） · 最新官方快照：2026-12-25
+> 生成时间：2026-12-25T13:22:44+00:00（UTC） · 数据基准：2026-12-25 · 24 款游戏 / 5 条赛道 / 13,657 条官方公告
 
-## 今日总览
+## 运营上能做什么
 
-- 跟踪游戏：6 款
-- 已留存的官方在线快照：21 条
-- 官方公告缓存：85 条
+- 在动态流中按赛道、游戏、公告类型、时间范围与关键词检索 24 款竞品的官方公告，右侧查看正文与该游戏的节奏上下文；当前筛选可导出 CSV。
+- 在游戏档案中查看每款游戏近 30 / 90 / 365 天公告与版本更新节奏、最近更新时间、更新间隔中位数、SteamCharts 月度背景与官方周榜；可勾选多款游戏导出 Markdown 竞品简报。
+- 在线采样作为独立的“采样日志”展示：未满 14 天只记录，不画跨时刻趋势线，也不输出异常结论。
 
-## 分游戏观察
+## 当前数据状态
 
-### Counter-Strike 2（App ID 730）
+- 游戏池：24 款，覆盖 5 条赛道（竞技射击、MOBA/竞技动作、MMO/刷宝、生存建造、合作/长线独立）。
+- 官方公告：13,657 条，最早 2012-06-01，最新 2026-12-24；近 30 天 159 条，近 90 天 409 条，近 12 个月 1,633 条。
+- 采样：39 条官方时间点快照；最新快照 2026-12-25；24/24 款仍在观察期，单款最多 4 天。
 
-- 官方当前在线：528,931（2026-12-25 快照）
-- SteamCharts 近 30 日：平均 775,257，峰值 1,354,113
-- 官方周榜：第 1 名（与上周持平）
-- 观察期：观察中 4/14 天
+## 24 款游戏节奏摘要
 
-**运营观察**
+| 游戏 | 赛道 | 近 30 天公告 | 近 90 天公告 | 近 12 个月 | 近 90 天版本更新 | 最近更新 | 更新间隔中位数 |
+|---|---|---:|---:|---:|---:|---|---:|
+| CS2 | 竞技射击 | 4 | 18 | 80 | 15 | 2026-12-16 | 5.0 天（n=58） |
+| Apex | 竞技射击 | 13 | 46 | 198 | 23 | 2026-12-16 | 2.0 天（n=93） |
+| PUBG | 竞技射击 | 23 | 76 | 289 | 9 | 2026-12-01 | 28.0 天（n=15） |
+| R6S | 竞技射击 | 5 | 13 | 59 | 3 | 2026-11-15 | 21.0 天（n=15） |
+| Helldivers 2 | 竞技射击 | 7 | 16 | 55 | 3 | 2026-11-11 | 13.5 天（n=18） |
+| Dota 2 | MOBA/竞技动作 | 3 | 6 | 26 | 3 | 2026-12-07 | 26.0 天（n=13） |
+| Marvel Rivals | MOBA/竞技动作 | 7 | 23 | 84 | 14 | 2026-12-24 | 7.0 天（n=51） |
+| Naraka | MOBA/竞技动作 | 7 | 20 | 77 | 6 | 2026-12-21 | 14.0 天（n=21） |
+| Rocket League | MOBA/竞技动作 | 2 | 2 | 15 | 1 | 2026-12-15 | 49.0 天（n=5） |
+| Brawlhalla | MOBA/竞技动作 | 1 | 13 | 61 | 3 | 2026-12-08 | 23.0 天（n=15） |
+| Warframe | MMO/刷宝 | 15 | 37 | 125 | 6 | 2026-12-18 | 10.0 天（n=21） |
+| Destiny 2 | MMO/刷宝 | 0 | 1 | 35 | 1 | 2026-10-29 | 6.0 天（n=5） |
+| PoE 2 | MMO/刷宝 | 24 | 38 | 137 | 0 | 2026-09-02 | 7.0 天（n=13） |
+| Lost Ark | MMO/刷宝 | 4 | 6 | 31 | 3 | 2026-12-15 | 17.0 天（n=20） |
+| MH Wilds | MMO/刷宝 | 3 | 4 | 33 | 2 | 2026-12-03 | 7.5 天（n=10） |
+| Rust | 生存建造 | 2 | 5 | 15 | 1 | 2026-10-01 | 间隔不足 3 个 |
+| Valheim | 生存建造 | 5 | 9 | 26 | 6 | 2026-11-30 | 10.0 天（n=12） |
+| Palworld | 生存建造 | 7 | 10 | 34 | 3 | 2026-12-04 | 37.0 天（n=5） |
+| 7DTD | 生存建造 | 4 | 8 | 30 | 4 | 2026-12-18 | 19.0 天（n=14） |
+| Project Zomboid | 生存建造 | 8 | 14 | 47 | 10 | 2026-12-11 | 6.0 天（n=29） |
+| DRG | 合作/长线独立 | 6 | 13 | 35 | 3 | 2026-12-17 | 12.5 天（n=8） |
+| Sea of Thieves | 合作/长线独立 | 4 | 11 | 51 | 4 | 2026-12-17 | 14.0 天（n=19） |
+| Dead by Daylight | 合作/长线独立 | 5 | 19 | 88 | 13 | 2026-12-17 | 7.0 天（n=39） |
+| Stardew Valley | 合作/长线独立 | 0 | 1 | 2 | 1 | 2026-11-20 | 间隔不足 3 个 |
 
-- 官方周榜：第 1 名（与上周持平），周内峰值 1,255,940。
-- SteamCharts 近 30 日平均在线 775,257、峰值 1,354,113。
-- 最近完整月 November 2026：平均 758,821，峰值 1,300,237，月度变化 -4.83%。
-- 2026-12-25 官方当前在线 528,931，较近 30 日均值 -31.8%；由于采样时点不同，仅作方向性参考。
-- 最近抓取的官方公告中有 4 条带版本、更新、活动或赛事信号，建议运营在对应时间窗口重点核查玩家反馈、活动参与和回流情况。
+## 口径与判断规则
 
-**最近官方公告**
+- **公告类型**：标题优先、正文前 300 字回退的关键词规则，分为版本更新 / 活动 / 赛事 / 补偿 / 维护 / 反作弊 / 其他；是复核线索，不是 Valve 官方分类。
+- **节奏指标**：以最新快照日（cadence_reference_date）为基准；近 30 / 90 天、近 365 天按发布日期统计；更新间隔取近 12 个月“版本更新”公告的相邻间隔中位数，至少 3 个间隔才计算。
+- **在线采样**：当前在线是每天 08:15（北京时间）的时间点快照，不是 DAU。观察期未满 14 天只显示采样日志与进度；满 14 天后才启用 7 日均值 vs 基线、z-score 与公告前后初筛。
+- **官方周榜 / SteamCharts**：周榜只代表是否进入 Valve 官方最热榜；SteamCharts 是第三方月度背景，二者都不是热度评分。
 
-- 2026-12-16 [Counter-Strike 2 Update](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463726828) 【更新/活动信号】
-- 2026-12-16 [FURIA, Champions of Singapore](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463726825) 【更新/活动信号】
-- 2026-12-12 [The PGL Singapore Major Grand Finals](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137123967) 【更新/活动信号】
-- 2026-12-08 [Playoffs at the PGL Singapore Major](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567592272) 【更新/活动信号】
-- 2026-11-23 [Counter-Strike 2 Update](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110444052) 【更新/活动信号】
+## 数据质量检查
 
-### Dota 2（App ID 570）
+- [PASS] 跟踪游戏数：24 款（期望：24 款）
+- [PASS] 覆盖赛道数：5 条（期望：5 条）
+- [PASS] 每款游戏均有官方快照：24/24（期望：全部）
+- [PASS] 最新快照日期：2026-12-25（期望：不晚于今天）
+- [PASS] 快照新鲜度：0 天前（期望：≤ 2 天）
+- [PASS] 公告归档总量：13,657 条（期望：每款游戏均有公告）
+- [PASS] 每款游戏公告数：最少 75 条（期望：≥ 50 条）
+- [PASS] 公告历史跨度：2012-06-01 — 2026-12-24（期望：覆盖多年历史）
+- [PASS] 公告分类完整：24/24（期望：每款可分类）
+- [PASS] 每款游戏快照天数：最少 1 / 最多 4 天（期望：≥ 1 天）
+- [PASS] 观察期保护：24/24 款观察中（期望：未满 14 天不输出趋势结论）
 
-- 官方当前在线：384,160（2026-12-25 快照）
-- SteamCharts 近 30 日：平均 599,084，峰值 1,116,476
-- 官方周榜：第 2 名（与上周持平）
-- 观察期：观察中 4/14 天
+## 数据来源
 
-**运营观察**
+- Valve Steam Web API：GetNumberOfCurrentPlayers / GetNewsForApp（Community Announcements 全量回填）/ GetMostPlayedGames
+- SteamCharts：首次导入历史月度均值与峰值（第三方公开页面，仅作历史背景）
 
-- 官方周榜：第 2 名（与上周持平），周内峰值 774,351。
-- SteamCharts 近 30 日平均在线 599,084、峰值 1,116,476。
-- 最近完整月 November 2026：平均 552,096，峰值 887,080，月度变化 -14.83%。
-- 2026-12-25 官方当前在线 384,160，较近 30 日均值 -35.9%；由于采样时点不同，仅作方向性参考。
-- 最近抓取的官方公告中有 1 条带版本、更新、活动或赛事信号，建议运营在对应时间窗口重点核查玩家反馈、活动参与和回流情况。
+## 局限
 
-**最近官方公告**
-
-- 2026-12-09 [NEW HERO: BEX & BOGG](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137112094) 
-- 2026-12-07 [Dota 2 Update - 12/7/2026](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567589435) 【更新/活动信号】
-- 2026-12-03 [The Dark Carnival Returns: Cosmic Chaos is Here](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567570780) 
-- 2026-11-24 [7.42a Gameplay Patch](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852979142) 【更新/活动信号】
-- 2026-11-18 [7.42 Gameplay Update](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110425804) 【更新/活动信号】
-
-### Apex Legends（App ID 1172470）
-
-- 官方当前在线：74,764（2026-12-25 快照）
-- SteamCharts 近 30 日：平均 95,170，峰值 249,179
-- 官方周榜：第 8 名（与上周持平）
-- 观察期：观察中 4/14 天
-
-**运营观察**
-
-- 官方周榜：第 8 名（与上周持平），周内峰值 200,389。
-- SteamCharts 近 30 日平均在线 95,170、峰值 249,179。
-- 最近完整月 November 2026：平均 103,951，峰值 263,888，月度变化 +6.98%。
-- 2026-12-25 官方当前在线 74,764，较近 30 日均值 -21.4%；由于采样时点不同，仅作方向性参考。
-- 最近抓取的官方公告中有 10 条带版本、更新、活动或赛事信号，建议运营在对应时间窗口重点核查玩家反馈、活动参与和回流情况。
-
-**最近官方公告**
-
-- 2026-12-23 [Apex Legends™ End of Year Sale](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463753330) 
-- 2026-12-16 [Anti-Cheat Enforcement Update - 12/16/2026](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463725892) 【更新/活动信号】
-- 2026-12-16 [Apex Legends: Latest Update 12/15/2026](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463723110) 【更新/活动信号】
-- 2026-12-14 [Apex Legends: Latest Update 12/14/2026](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137130705) 【更新/活动信号】
-- 2026-12-14 [Apex Legends: Latest Update - 12/14/2026](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137130380) 【更新/活动信号】
-
-### PUBG: BATTLEGROUNDS（App ID 578080）
-
-- 官方当前在线：298,310（2026-12-25 快照）
-- SteamCharts 近 30 日：平均 329,955，峰值 901,607
-- 官方周榜：第 3 名（与上周持平）
-- 观察期：观察中 3/14 天
-
-**运营观察**
-
-- 官方周榜：第 3 名（与上周持平），周内峰值 891,468。
-- SteamCharts 近 30 日平均在线 329,955、峰值 901,607。
-- 最近完整月 November 2026：平均 309,774，峰值 795,322，月度变化 -2.53%。
-- 2026-12-25 官方当前在线 298,310，较近 30 日均值 -9.6%；由于采样时点不同，仅作方向性参考。
-- 最近抓取的官方公告中有 9 条带版本、更新、活动或赛事信号，建议运营在对应时间窗口重点核查玩家反馈、活动参与和回流情况。
-
-**最近官方公告**
-
-- 2026-12-23 [PUBG: BATTLEGROUNDS Weekly Bans Notice (12/14~12/20)](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463754117) 
-- 2026-12-16 [PUBG: BATTLEGROUNDS Weekly Bans Notice (12/07~12/13)](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463723369) 
-- 2026-12-13 [2027 PUBG Esports: New Competition, New Stories](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137125385) 
-- 2026-12-12 [PGC 2026 Grand Finals Day 3 is LIVE!!](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137123532) 
-- 2026-12-11 [PGC 2026 Grand Finals Day 2 is LIVE!!](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137119819) 
-
-### Rust（App ID 252490）
-
-- 官方当前在线：59,607（2026-12-25 快照）
-- SteamCharts 近 30 日：平均 78,377，峰值 136,865
-- 官方周榜：第 19 名（较上周上升 4 位）
-- 观察期：观察中 3/14 天
-
-**运营观察**
-
-- 官方周榜：第 19 名（较上周上升 4 位），周内峰值 116,043。
-- SteamCharts 近 30 日平均在线 78,377、峰值 136,865。
-- 最近完整月 November 2026：平均 78,821，峰值 156,861，月度变化 -6.77%。
-- 2026-12-25 官方当前在线 59,607，较近 30 日均值 -23.9%；由于采样时点不同，仅作方向性参考。
-- 最近抓取的官方公告中有 2 条带版本、更新、活动或赛事信号，建议运营在对应时间窗口重点核查玩家反馈、活动参与和回流情况。
-
-**最近官方公告**
-
-- 2026-12-17 [ROAM ALONe - Rustmas 2026](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463732743) 【更新/活动信号】
-- 2026-12-03 [SKIN DEEP](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567574560) 【更新/活动信号】
-- 2026-11-05 [PRINTED AND POLISHED](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643342609) 
-- 2026-10-22 [HALLOWEEN 2026](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847286114033781) 【更新/活动信号】
-- 2026-10-01 [LIVESTOCK](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1845383656383226) 【更新/活动信号】
-
-### Warframe（App ID 230410）
-
-- 官方当前在线：56,698（2026-12-25 快照）
-- SteamCharts 近 30 日：平均 62,641，峰值 163,776
-- 官方周榜：第 18 名（较上周下降 6 位）
-- 观察期：观察中 3/14 天
-
-**运营观察**
-
-- 官方周榜：第 18 名（较上周下降 6 位），周内峰值 79,300。
-- SteamCharts 近 30 日平均在线 62,641、峰值 163,776。
-- 最近完整月 November 2026：平均 54,958，峰值 86,156，月度变化 -9.50%。
-- 2026-12-25 官方当前在线 56,698，较近 30 日均值 -9.5%；由于采样时点不同，仅作方向性参考。
-- 最近抓取的官方公告中有 7 条带版本、更新、活动或赛事信号，建议运营在对应时间窗口重点核查玩家反馈、活动参与和回流情况。
-
-**最近官方公告**
-
-- 2026-12-24 [Warframe Over the Holidays](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463760547) 【更新/活动信号】
-- 2026-12-22 [Prime Resurgence New Year’s Event 2027](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463752582) 【更新/活动信号】
-- 2026-12-18 [Tau Weekend Alerts Are Live!](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463739317) 【更新/活动信号】
-- 2026-12-16 [TennoGen Tau Available Now](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463725444) 
-- 2026-12-15 [Warframe: Tau Official Soundtrack](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137134552) 【更新/活动信号】
-
-## 数据口径与限制
-
-- Valve Steam Web API：GetNumberOfCurrentPlayers / GetNewsForApp / GetMostPlayedGames
-- SteamCharts：仅用于首次导入历史月度均值与峰值（第三方公开页面）
-- Steam 官方当前在线人数是一个时间点快照，不能直接当作日活或全部平台在线人数。
-- SteamCharts 月度数据为第三方统计，适合做趋势背景，不作为官方口径。
+- 24 款游戏是按赛道挑选的编辑样本，不是 Steam 全市场；未入样游戏不代表热度低。
+- 公告类型是关键词规则，存在漏判/误判；公告可能包含重复、跨区或社区活动内容，需要点开原文复核。
+- 公告数量与版本节奏是官方公告行为，不等于玩家活跃、收入或版本质量；不能据此断言公告带来玩家涨跌。
+- Steam 当前在线人数是每日 08:15（北京时间）的时间点快照，不是 DAU；不同日期的采集时刻差异让它不能充当严格日环比。
 - 观察期规则：累计快照 ≥14 天后才计算 7 日均值 vs 基线；|z|≥2 仅表示相对自身基线波动较大，不等于版本更新带来的因果效果。
-- 公告分类为关键词规则（标题优先、正文前 300 字），会有漏判/误判；是否真正影响玩家需结合版本内容和社区反馈继续验证。
-- 事件研究为公告前后各 3 天均值对比的初筛，未控制周末、节假日与叠加活动，不构成因果结论。
+- 事件研究仅为公告前后各 3 天均值对比的初筛，未控制周末、节假日与叠加活动，不构成因果结论；快照不足 14 天时只显示观察中。
+- SteamCharts 月度数据为第三方统计，适合做趋势背景，不作为官方口径。

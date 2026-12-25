@@ -1,32 +1,32 @@
 {
   "latest_snapshot_with_change": {
-    "rows": 6,
+    "rows": 24,
     "preview": [
       {
         "short_name": "CS2",
         "snapshot_date": "2026-12-25",
-        "player_count": 528931,
+        "player_count": 1153036,
         "prev_players": 540942,
-        "pct_change": -2.22
-      },
-      {
-        "short_name": "Dota 2",
-        "snapshot_date": "2026-12-25",
-        "player_count": 384160,
-        "prev_players": 394013,
-        "pct_change": -2.5
+        "pct_change": 113.15
       },
       {
         "short_name": "PUBG",
         "snapshot_date": "2026-12-25",
-        "player_count": 298310,
+        "player_count": 1043176,
         "prev_players": 298981,
-        "pct_change": -0.22
+        "pct_change": 248.91
+      },
+      {
+        "short_name": "Dota 2",
+        "snapshot_date": "2026-12-25",
+        "player_count": 709786,
+        "prev_players": 394013,
+        "pct_change": 80.14
       }
     ]
   },
   "snapshot_coverage_by_game": {
-    "rows": 6,
+    "rows": 24,
     "preview": [
       {
         "short_name": "Apex",
@@ -69,79 +69,79 @@
     ]
   },
   "latest_five_news_per_game": {
-    "rows": 30,
+    "rows": 120,
     "preview": [
       {
-        "short_name": "Apex",
-        "published_at": "2026-12-23T00:24:59+00:00",
-        "title": "Apex Legends™ End of Year Sale",
+        "short_name": "7DTD",
+        "published_at": "2026-12-18T18:02:39+00:00",
+        "title": "Developer Update: Creator Playtest Feedback & Next Steps",
+        "is_update": 1
+      },
+      {
+        "short_name": "7DTD",
+        "published_at": "2026-12-09T18:04:04+00:00",
+        "title": "V3.5.0 Stable",
+        "is_update": 1
+      },
+      {
+        "short_name": "7DTD",
+        "published_at": "2026-12-08T19:43:57+00:00",
+        "title": "Older Builds (Pre-V3.0): Epic Online Services Support Ends December 14",
         "is_update": 0
-      },
-      {
-        "short_name": "Apex",
-        "published_at": "2026-12-16T18:08:31+00:00",
-        "title": "Anti-Cheat Enforcement Update - 12/16/2026",
-        "is_update": 1
-      },
-      {
-        "short_name": "Apex",
-        "published_at": "2026-12-16T04:42:46+00:00",
-        "title": "Apex Legends: Latest Update 12/15/2026",
-        "is_update": 1
       }
     ]
   },
   "news_count_by_game": {
-    "rows": 6,
+    "rows": 24,
     "preview": [
       {
+        "short_name": "Warframe",
+        "news_items": 1450,
+        "keyword_update_signals": 530
+      },
+      {
         "short_name": "PUBG",
-        "news_items": 19,
-        "keyword_update_signals": 9
+        "news_items": 1435,
+        "keyword_update_signals": 711
       },
       {
-        "short_name": "Apex",
-        "news_items": 18,
-        "keyword_update_signals": 13
-      },
-      {
-        "short_name": "CS2",
-        "news_items": 14,
-        "keyword_update_signals": 14
+        "short_name": "Brawlhalla",
+        "news_items": 1002,
+        "keyword_update_signals": 824
       }
     ]
   },
   "monthly_history_latest": {
-    "rows": 72,
+    "rows": 288,
     "preview": [
       {
-        "short_name": "Apex",
+        "short_name": "7DTD",
         "period": "December 2025",
         "period_date": "2025-12-01",
-        "avg_players": 78780.9,
-        "peak_players": 191112,
-        "pct_gain": "-12.45%"
+        "avg_players": 24353.12,
+        "peak_players": 49054,
+        "pct_gain": "+13.86%"
       },
       {
-        "short_name": "Apex",
+        "short_name": "7DTD",
         "period": "January 2026",
         "period_date": "2026-01-01",
-        "avg_players": 86432.72,
-        "peak_players": 206450,
-        "pct_gain": "+9.71%"
+        "avg_players": 30053.53,
+        "peak_players": 51087,
+        "pct_gain": "+23.41%"
       },
       {
-        "short_name": "Apex",
+        "short_name": "7DTD",
         "period": "February 2026",
         "period_date": "2026-02-01",
-        "avg_players": 88899.87,
-        "peak_players": 203439,
-        "pct_gain": "+2.85%"
+        "avg_players": 25322.9,
+        "peak_players": 45881,
+        "pct_gain": "-15.74%"
       }
     ]
   },
   "last_three_month_avg_by_game": {
-    "rows": 6,
+    "rows": 24,
     "preview": [
       {
         "short_name": "CS2",
@@ -161,7 +161,7 @@
     ]
   },
   "latest_ranking_by_game": {
-    "rows": 6,
+    "rows": 20,
     "preview": [
       {
         "short_name": "CS2",
@@ -190,8 +190,8 @@
     "rows": 1,
     "preview": [
       {
-        "tracked_games": 6,
-        "games_with_ranking": 6
+        "tracked_games": 24,
+        "games_with_ranking": 20
       }
     ]
   },
@@ -209,6 +209,52 @@
       {
         "snapshot_date": "2026-12-24",
         "player_count": 540942
+      }
+    ]
+  },
+  "track_news_coverage": {
+    "rows": 5,
+    "preview": [
+      {
+        "track": "MMO/刷宝",
+        "games": 5,
+        "news_items": 2651,
+        "first_news": "2013-04-08T13:49:24+00:00",
+        "latest_news": "2026-12-24T21:10:55+00:00"
+      },
+      {
+        "track": "MOBA/竞技动作",
+        "games": 5,
+        "news_items": 3232,
+        "first_news": "2012-06-01T15:21:27+00:00",
+        "latest_news": "2026-12-24T08:41:42+00:00"
+      },
+      {
+        "track": "生存建造",
+        "games": 5,
+        "news_items": 2372,
+        "first_news": "2013-11-08T17:34:23+00:00",
+        "latest_news": "2026-12-21T06:05:45+00:00"
+      }
+    ]
+  },
+  "news_items_by_month_last_12": {
+    "rows": 13,
+    "preview": [
+      {
+        "month": "2025-12",
+        "news_items": 10,
+        "update_keyword_items": 4
+      },
+      {
+        "month": "2026-01",
+        "news_items": 103,
+        "update_keyword_items": 70
+      },
+      {
+        "month": "2026-02",
+        "news_items": 119,
+        "update_keyword_items": 85
       }
     ]
   }

@@ -15,3 +15,12 @@ SELECT m.app_id, g.short_name, m.period, m.period_date, m.avg_players, m.peak_pl
 FROM monthly_stats m JOIN games g ON g.app_id = m.app_id
 WHERE m.period_date IS NOT NULL;
 
+DROP VIEW IF EXISTS v_news_monthly;
+CREATE VIEW v_news_monthly AS
+SELECT g.app_id, g.short_name, g.track, substr(n.published_at, 1, 7) AS month,
+       COUNT(*) AS news_items,
+       SUM(CASE WHEN n.is_update = 1 THEN 1 ELSE 0 END) AS update_keyword_items
+FROM news n JOIN games g ON g.app_id = n.app_id
+WHERE n.published_at IS NOT NULL
+GROUP BY g.app_id, substr(n.published_at, 1, 7);
+

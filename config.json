@@ -1,46 +1,43 @@
 {
+  "tracks": [
+    "竞技射击",
+    "MOBA/竞技动作",
+    "MMO/刷宝",
+    "生存建造",
+    "合作/长线独立"
+  ],
   "games": [
-    {
-      "app_id": 730,
-      "slug": "cs2",
-      "name": "Counter-Strike 2",
-      "short_name": "CS2"
-    },
-    {
-      "app_id": 570,
-      "slug": "dota2",
-      "name": "Dota 2",
-      "short_name": "Dota 2"
-    },
-    {
-      "app_id": 1172470,
-      "slug": "apex",
-      "name": "Apex Legends",
-      "short_name": "Apex"
-    },
-    {
-      "app_id": 578080,
-      "slug": "pubg",
-      "name": "PUBG: BATTLEGROUNDS",
-      "short_name": "PUBG"
-    },
-    {
-      "app_id": 252490,
-      "slug": "rust",
-      "name": "Rust",
-      "short_name": "Rust"
-    },
-    {
-      "app_id": 230410,
-      "slug": "warframe",
-      "name": "Warframe",
-      "short_name": "Warframe"
-    }
+    {"app_id": 730, "slug": "cs2", "name": "Counter-Strike 2", "short_name": "CS2", "track": "竞技射击"},
+    {"app_id": 1172470, "slug": "apex", "name": "Apex Legends", "short_name": "Apex", "track": "竞技射击"},
+    {"app_id": 578080, "slug": "pubg", "name": "PUBG: BATTLEGROUNDS", "short_name": "PUBG", "track": "竞技射击"},
+    {"app_id": 359550, "slug": "r6s", "name": "Rainbow Six Siege", "short_name": "R6S", "track": "竞技射击"},
+    {"app_id": 553850, "slug": "helldivers2", "name": "Helldivers 2", "short_name": "Helldivers 2", "track": "竞技射击"},
+    {"app_id": 570, "slug": "dota2", "name": "Dota 2", "short_name": "Dota 2", "track": "MOBA/竞技动作"},
+    {"app_id": 2767030, "slug": "marvelrivals", "name": "Marvel Rivals", "short_name": "Marvel Rivals", "track": "MOBA/竞技动作"},
+    {"app_id": 1203220, "slug": "naraka", "name": "Naraka: Bladepoint", "short_name": "Naraka", "track": "MOBA/竞技动作"},
+    {"app_id": 252950, "slug": "rocketleague", "name": "Rocket League", "short_name": "Rocket League", "track": "MOBA/竞技动作"},
+    {"app_id": 291550, "slug": "brawlhalla", "name": "Brawlhalla", "short_name": "Brawlhalla", "track": "MOBA/竞技动作"},
+    {"app_id": 230410, "slug": "warframe", "name": "Warframe", "short_name": "Warframe", "track": "MMO/刷宝"},
+    {"app_id": 1085660, "slug": "destiny2", "name": "Destiny 2", "short_name": "Destiny 2", "track": "MMO/刷宝"},
+    {"app_id": 2694490, "slug": "poe2", "name": "Path of Exile 2", "short_name": "PoE 2", "track": "MMO/刷宝"},
+    {"app_id": 1599340, "slug": "lostark", "name": "Lost Ark", "short_name": "Lost Ark", "track": "MMO/刷宝"},
+    {"app_id": 2246340, "slug": "mhwilds", "name": "Monster Hunter Wilds", "short_name": "MH Wilds", "track": "MMO/刷宝"},
+    {"app_id": 252490, "slug": "rust", "name": "Rust", "short_name": "Rust", "track": "生存建造"},
+    {"app_id": 892970, "slug": "valheim", "name": "Valheim", "short_name": "Valheim", "track": "生存建造"},
+    {"app_id": 1623730, "slug": "palworld", "name": "Palworld", "short_name": "Palworld", "track": "生存建造"},
+    {"app_id": 251570, "slug": "7dtd", "name": "7 Days to Die", "short_name": "7DTD", "track": "生存建造"},
+    {"app_id": 108600, "slug": "projectzomboid", "name": "Project Zomboid", "short_name": "Project Zomboid", "track": "生存建造"},
+    {"app_id": 548430, "slug": "deeprock", "name": "Deep Rock Galactic", "short_name": "DRG", "track": "合作/长线独立"},
+    {"app_id": 1172620, "slug": "seaofthieves", "name": "Sea of Thieves", "short_name": "Sea of Thieves", "track": "合作/长线独立"},
+    {"app_id": 381210, "slug": "deadbydaylight", "name": "Dead by Daylight", "short_name": "Dead by Daylight", "track": "合作/长线独立"},
+    {"app_id": 413150, "slug": "stardew", "name": "Stardew Valley", "short_name": "Stardew Valley", "track": "合作/长线独立"}
   ],
   "history_months": 12,
   "news_count": 20,
+  "news_backfill_count": 5000,
+  "news_maxlength": 700,
   "news_feed": "Community Announcements",
-  "request_delay_seconds": 1.2,
+  "request_delay_seconds": 1.0,
   "observation": {
     "min_days": 14,
     "recent_days": 7,

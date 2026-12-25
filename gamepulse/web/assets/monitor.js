@@ -3,15 +3,34 @@
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+  const CATEGORY_ORDER = ["版本更新", "活动", "赛事", "补偿", "维护", "反作弊", "其他"];
+  const RANGE_OPTIONS = [
+    { value: 7, label: "7 天" },
+    { value: 30, label: "30 天" },
+    { value: 90, label: "90 天" },
+    { value: 365, label: "12 个月" },
+    { value: 0, label: "全部" },
+  ];
+
   const state = {
     data: null,
-    view: "monitor",
-    selectedGame: "cs2",
-    archiveGame: "cs2",
-    newsGame: "all",
-    newsCategory: "all",
-    newsQuery: "",
-    newsLimit: 40,
+    archive: null,
+    view: "feed",
+    range: 30,
+    track: "all",
+    game: "all",
+    category: "all",
+    query: "",
+    limit: 40,
+    selectedGid: null,
+    byGid: new Map(),
+    bySlug: new Map(),
+    detailCache: new Map(),
+    detailPromises: new Map(),
+    dossierSlug: "cs2",
+    briefSlugs: new Set(),
+    ready: false,
   };
 
   const esc = (value) =>
@@ -21,297 +40,702 @@
       ">": "&gt;",
       '"': "&quot;",
       "'": "&#39;",
-    }[char]));
-  const int = (value) => {
+    })[char]);
+
+  const fmtInt = (value) => {
     if (value === null || value === undefined || Number.isNaN(Number(value))) return "—";
     return Math.round(Number(value)).toLocaleString("en-US");
   };
-  const num = (value, digits = 2) => {
-    if (value === null || value === undefined || Number.isNaN(Number(value))) return "—";
-    return Number(value).toFixed(digits);
-  };
-  const pct = (value, digits = 1) => {
-    if (value === null || value === undefined || Number.isNaN(Number(value))) return "—";
-    return `${Number(value).toFixed(digits)}%`;
-  };
+
   const signedPct = (value, digits = 1) => {
     if (value === null || value === undefined || Number.isNaN(Number(value))) return "—";
-    const n = Number(value);
-    return `${n > 0 ? "+" : ""}${n.toFixed(digits)}%`;
+    const number = Number(value);
+    return `${number > 0 ? "+" : ""}${number.toFixed(digits)}%`;
   };
-  const dateShort = (value) => String(value || "").slice(5, 10);
+
   const dateTime = (value) => String(value || "").replace("T", " ").slice(0, 16);
-  const cleanText = (value) =>
-    String(value || "")
-      .replace(/\{STEAM_CLAN_LOC_IMAGE\}\/[0-9a-f]+/gi, "")
-      .replace(/\s+/g, " ")
-      .trim();
-  const debounce = (fn, delay = 120) => {
+  const shiftDate = (iso, deltaDays) => {
+    if (!iso) return "";
+    const [year, month, day] = String(iso).slice(0, 10).split("-").map(Number);
+    const stamp = Date.UTC(year, (month || 1) - 1, day || 1) + deltaDays * 86400000;
+    return new Date(stamp).toISOString().slice(0, 10);
+  };
+
+  const categoryClass = (category) => {
+    if (category === "版本更新") return "cat-update";
+    if (category === "活动" || category === "赛事") return "cat-event";
+    if (category === "补偿" || category === "维护") return "cat-warn";
+    if (category === "反作弊") return "cat-anti";
+    return "cat-other";
+  };
+
+  const categoryTag = (category) =>
+    `<span class="cat-tag ${categoryClass(category)}">${esc(category || "其他")}</span>`;
+
+  const debounce = (fn, delay = 140) => {
     let timer = null;
     return (...args) => {
       clearTimeout(timer);
       timer = setTimeout(() => fn(...args), delay);
     };
   };
-  const gameBySlug = (slug) => state.data?.games.find((game) => game.slug === slug) || state.data?.games[0];
-  const categoryClass = (category) =>
-    ["版本更新", "维护", "补偿"].includes(category) ? "update" : category === "活动" || category === "赛事" ? "event" : category === "反作弊" ? "anti" : "";
+
+  const gameBySlug = (slug) => state.data?.games.find((game) => game.slug === slug) || null;
+  const referenceDate = () => state.data?.cadence_reference_date || "";
 
   async function loadData() {
-    const response = await fetch("data.json", { cache: "no-store" });
-    if (!response.ok) throw new Error(`data.json: ${response.status}`);
-    return response.json();
+    const [dataResponse, indexResponse] = await Promise.all([
+      fetch("data.json", { cache: "no-store" }),
+      fetch("data/news-index.json", { cache: "no-store" }),
+    ]);
+    if (!dataResponse.ok) throw new Error(`data.json: ${dataResponse.status}`);
+    if (!indexResponse.ok) throw new Error(`data/news-index.json: ${indexResponse.status}`);
+    const data = await dataResponse.json();
+    const indexPayload = await indexResponse.json();
+    return { data, archive: indexPayload };
   }
 
-  function sparkline(history) {
-    const points = (history || []).map((row) => Number(row.player_count));
-    if (points.length < 2) return "";
-    const min = Math.min(...points);
-    const max = Math.max(...points);
-    const W = 120;
-    const H = 24;
-    const x = (index) => 2 + (index / (points.length - 1)) * (W - 4);
-    const y = (value) => H - 3 - ((value - min) / Math.max(1, max - min)) * (H - 6);
-    return `<svg class="sparkline" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${points.map((value, index) => `${index ? "L" : "M"} ${x(index).toFixed(1)} ${y(value).toFixed(1)}`).join(" ")}"/></svg>`;
-  }
-
-  function snapshotChart(game) {
-    const history = (game.snapshot_history || []).slice().sort((a, b) => a.snapshot_date.localeCompare(b.snapshot_date));
-    if (!history.length) return "";
-    const W = 720;
-    const H = 260;
-    const L = 62;
-    const R = 22;
-    const T = 22;
-    const B = 43;
-    const values = history.map((row) => Number(row.player_count));
-    const min = Math.min(...values) * 0.94;
-    const max = Math.max(...values) * 1.04;
-    const x = (index) => L + (history.length === 1 ? 0 : (index / (history.length - 1)) * (W - L - R));
-    const y = (value) => T + (1 - (value - min) / Math.max(1, max - min)) * (H - T - B);
-    let svg = `<svg viewBox="0 0 ${W} ${H}" class="snapshot-svg" role="img" aria-label="${esc(game.short_name)} 采集轨迹">`;
-    for (let i = 0; i <= 4; i++) {
-      const value = min + ((max - min) * i) / 4;
-      svg += `<line x1="${L}" x2="${W - R}" y1="${y(value)}" y2="${y(value)}" class="grid-line"/><text x="${L - 8}" y="${y(value) + 3}" text-anchor="end" class="axis-text">${int(value)}</text>`;
+  function buildMaps() {
+    state.byGid.clear();
+    state.bySlug.clear();
+    for (const game of state.data.games) state.bySlug.set(game.slug, []);
+    for (const item of state.archive.items || []) {
+      state.byGid.set(item.gid, item);
+      if (!state.bySlug.has(item.slug)) state.bySlug.set(item.slug, []);
+      state.bySlug.get(item.slug).push(item);
     }
-    const points = history.map((row, index) => `${index ? "L" : "M"} ${x(index).toFixed(1)} ${y(row.player_count).toFixed(1)}`).join(" ");
-    svg += `<path d="${points}" fill="none" stroke="#2b7780" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
-    history.forEach((row, index) => {
-      const tipHtml = `<b>${esc(game.short_name)}</b> · ${esc(row.snapshot_date)}<br>${int(row.player_count)} 当前在线<br>采集：${esc(dateTime(row.captured_at))}`;
-      svg += `<circle cx="${x(index)}" cy="${y(row.player_count)}" r="4.5" fill="#2b7780" stroke="#fff" stroke-width="1.5" data-tip="${esc(tipHtml)}"/>`;
-      svg += `<text x="${x(index)}" y="${H - B + 17}" text-anchor="middle" class="axis-text">${esc(dateShort(row.snapshot_date))}</text>`;
-      svg += `<text x="${x(index)}" y="${y(row.player_count) - 10}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#18252e">${int(row.player_count)}</text>`;
+  }
+
+  function populateStaticControls() {
+    const tracks = state.data.tracks || [];
+    $("#feedTrack").innerHTML =
+      '<option value="all">全部赛道</option>' +
+      tracks.map((track) => `<option value="${esc(track)}">${esc(track)}</option>`).join("");
+    const present = new Set((state.archive.items || []).map((item) => item.category));
+    const categories = [...CATEGORY_ORDER.filter((category) => present.has(category)), ...CATEGORY_ORDER.filter((category) => !present.has(category))];
+    $("#feedCategory").innerHTML =
+      '<option value="all">全部类型</option>' +
+      categories.map((category) => `<option value="${esc(category)}">${esc(category)}</option>`).join("");
+    $("#dateChips").innerHTML = RANGE_OPTIONS.map(
+      (option) => `<button type="button" class="date-chip" data-range="${option.value}">${option.label}</button>`
+    ).join("");
+  }
+
+  function refreshGameOptions() {
+    const games = state.data.games.filter((game) => state.track === "all" || game.track === state.track);
+    let html = `<option value="all">全部游戏（${games.length}）</option>`;
+    for (const track of state.data.tracks || []) {
+      const inTrack = games.filter((game) => game.track === track);
+      if (!inTrack.length) continue;
+      html += `<optgroup label="${esc(track)}">`;
+      html += inTrack.map((game) => `<option value="${esc(game.slug)}">${esc(game.short_name)}</option>`).join("");
+      html += "</optgroup>";
+    }
+    $("#feedGame").innerHTML = html;
+    if (state.game !== "all" && !games.some((game) => game.slug === state.game)) state.game = "all";
+    $("#feedGame").value = state.game;
+  }
+
+  function syncFeedControls() {
+    $("#feedSearch").value = state.query;
+    $("#feedTrack").value = state.track;
+    refreshGameOptions();
+    $("#feedCategory").value = state.category;
+    $$("#dateChips [data-range]").forEach((button) =>
+      button.classList.toggle("active", Number(button.dataset.range) === state.range)
+    );
+  }
+
+  function filteredFeed() {
+    if (!state.data || !state.archive) return [];
+    const cutoff = state.range ? shiftDate(referenceDate(), -state.range) : null;
+    const query = state.query.trim().toLowerCase();
+    return (state.archive.items || []).filter((item) => {
+      if (cutoff && (!item.date || item.date < cutoff)) return false;
+      if (state.track !== "all" && item.track !== state.track) return false;
+      if (state.game !== "all" && item.slug !== state.game) return false;
+      if (state.category !== "all" && item.category !== state.category) return false;
+      if (query) {
+        const haystack = `${item.title || ""} ${item.snippet || ""} ${item.game || ""} ${item.track || ""} ${item.category || ""} ${item.author || ""}`.toLowerCase();
+        if (!haystack.includes(query)) return false;
+      }
+      return true;
     });
-    svg += `<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" class="axis-line"/><line x1="${L}" x2="${L}" y1="${T}" y2="${H - B}" class="axis-line"/>`;
-    svg += `<text x="${(L + W - R) / 2}" y="${H - 5}" text-anchor="middle" class="axis-title">采集日期（只展示记录，不推断趋势）</text>`;
-    svg += `<text x="14" y="${(T + H - B) / 2}" text-anchor="middle" class="axis-title" transform="rotate(-90 14 ${(T + H - B) / 2})">时间点在线人数</text></svg>`;
-    return svg;
+  }
+
+  function ensureSelection(list) {
+    if (!list.length) {
+      state.selectedGid = null;
+      return;
+    }
+    if (!state.selectedGid || !list.some((item) => item.gid === state.selectedGid)) {
+      state.selectedGid = list[0].gid;
+    }
+  }
+
+  function renderFeedList(list = filteredFeed()) {
+    ensureSelection(list);
+    $("#feedCount").textContent = `${fmtInt(list.length)} 条 · 显示前 ${fmtInt(Math.min(state.limit, list.length))} 条`;
+    const shown = list.slice(0, state.limit);
+    $("#feedList").innerHTML = shown.length
+      ? shown
+          .map(
+            (item) => `
+            <button type="button" class="feed-row ${item.gid === state.selectedGid ? "selected" : ""}" data-gid="${esc(item.gid)}" role="listitem">
+              <span class="feed-row-top">
+                <span class="feed-row-date">${esc(item.date || "—")}</span>
+                <span class="game-chip">${esc(item.game)}</span>
+                ${categoryTag(item.category)}
+              </span>
+              <span class="feed-row-title">${esc(item.title)}</span>
+              <span class="feed-row-snippet">${esc(item.snippet || "（无摘要）")}</span>
+            </button>`
+          )
+          .join("")
+      : '<div class="empty-state">没有匹配的公告。<br>可以放宽时间范围或清空关键词。</div>';
+    const more = $("#feedMore");
+    more.hidden = list.length <= state.limit;
+    more.textContent = `加载更多（已显示 ${fmtInt(shown.length)} / ${fmtInt(list.length)}）`;
+  }
+
+  function loadGameDetails(slug) {
+    if (state.detailCache.has(slug)) return Promise.resolve(state.detailCache.get(slug));
+    if (state.detailPromises.has(slug)) return state.detailPromises.get(slug);
+    const promise = fetch(`data/news/${encodeURIComponent(slug)}.json`, { cache: "force-cache" })
+      .then((response) => {
+        if (!response.ok) throw new Error(`news/${slug}.json: ${response.status}`);
+        return response.json();
+      })
+      .then((payload) => {
+        const map = new Map((payload.items || []).map((item) => [item.gid, item]));
+        state.detailCache.set(slug, map);
+        state.detailPromises.delete(slug);
+        return map;
+      })
+      .catch((error) => {
+        state.detailPromises.delete(slug);
+        throw error;
+      });
+    state.detailPromises.set(slug, promise);
+    return promise;
+  }
+
+  function updateDetailBody(item) {
+    const body = $("#detailBody");
+    if (!body || state.selectedGid !== item.gid) return;
+    const detail = state.detailCache.get(item.slug)?.get(item.gid);
+    const text = detailBodyText(item, detail);
+    body.classList.remove("loading");
+    body.textContent = text;
+  }
+
+  function detailBodyText(item, detail) {
+    let text = detail?.contents || item.snippet || "该公告没有可显示的正文摘要，请打开 Steam 原文核对。";
+    if (detail?.contents && detail.contents.length >= 680) {
+      text += "\n\n……（Steam 接口最多返回 700 字摘要；完整内容请打开 Steam 原文）";
+    }
+    return text;
+  }
+
+  function renderFeedDetail() {
+    const host = $("#feedDetail");
+    const item = state.selectedGid ? state.byGid.get(state.selectedGid) : null;
+    if (!item) {
+      host.innerHTML = '<div class="empty-state">请选择左侧一条公告查看详情。</div>';
+      return;
+    }
+    const game = gameBySlug(item.slug);
+    const detail = state.detailCache.get(item.slug)?.get(item.gid);
+    const bodyText = detailBodyText(item, detail);
+    host.innerHTML = `
+      <div class="detail-eyebrow">
+        <span>${esc(item.track)}</span><span>·</span><span>${esc(game?.name || item.name)}</span><span>·</span>${categoryTag(item.category)}
+      </div>
+      <h1 class="detail-title">${esc(item.title)}</h1>
+      <div class="detail-meta">
+        <span>发布 <b>${esc(item.date || "—")}</b></span>
+        <span>${esc(item.author || "Steam 官方")}</span>
+        <span>${esc(item.feed_label || "Community Announcements")}</span>
+        <span>类型由关键词规则判定</span>
+      </div>
+      <div class="detail-body ${detail ? "" : "loading"}" id="detailBody">${esc(bodyText)}</div>
+      <div class="detail-actions">
+        <a class="primary-btn" href="${esc(item.url || "#")}" target="_blank" rel="noopener">打开 Steam 原文 ↗</a>
+        <button type="button" class="mini-btn" data-open-dossier="${esc(item.slug)}">查看游戏档案</button>
+        <button type="button" class="mini-btn" data-export-one="${esc(item.slug)}">导出该游戏简报 .md</button>
+      </div>
+      <p class="callout" style="margin-top:16px">
+        <b>口径提醒：</b>公告类型是按标题优先、正文前 300 字回退的关键词规则判定的检索线索，不代表 Valve 官方分类；
+        公告数量与节奏也不能证明公告带来了玩家变化。请打开原文核对完整内容。
+      </p>`;
+    loadGameDetails(item.slug)
+      .then(() => updateDetailBody(item))
+      .catch(() => {
+        const body = $("#detailBody");
+        if (body && state.selectedGid === item.gid) {
+          body.classList.remove("loading");
+          body.textContent = `${item.snippet || "该公告摘要未载入。"}\n\n正文分片未载入，请打开 Steam 原文查看完整内容。`;
+        }
+      });
+  }
+
+  function renderFeedContext() {
+    const host = $("#feedContext");
+    const item = state.selectedGid ? state.byGid.get(state.selectedGid) : null;
+    if (!item) {
+      host.innerHTML = "";
+      return;
+    }
+    const game = gameBySlug(item.slug);
+    if (!game) {
+      host.innerHTML = "";
+      return;
+    }
+    const cadence = game.cadence;
+    const related = (state.bySlug.get(item.slug) || []).filter((row) => row.gid !== item.gid).slice(0, 4);
+    const interval =
+      cadence.update_interval_median_days !== null && cadence.update_interval_median_days !== undefined
+        ? `${Number(cadence.update_interval_median_days).toFixed(1)} 天`
+        : "—";
+    host.innerHTML = `
+      <section class="context-panel">
+        <div class="context-title">
+          <h2>${esc(game.short_name)} · 节奏上下文</h2>
+          <button type="button" class="text-btn" data-open-dossier="${esc(game.slug)}">打开完整档案 →</button>
+        </div>
+        <div class="context-grid">
+          <div class="context-box">
+            <h3>近 90 天公告 ${cadence.last_90d} 条 · 近 12 个月 ${cadence.last_12m} 条</h3>
+            <div class="mini-stats">
+              <div class="mini-stat"><b>${fmtInt(cadence.last_30d)}</b><span>近 30 天公告</span></div>
+              <div class="mini-stat"><b>${fmtInt(cadence.last_90d)}</b><span>近 90 天公告</span></div>
+              <div class="mini-stat"><b>${fmtInt(cadence.last_12m)}</b><span>近 12 个月公告</span></div>
+              <div class="mini-stat"><b>${fmtInt(cadence.updates_90d)}</b><span>近 90 天版本更新</span></div>
+              <div class="mini-stat"><b>${esc(interval)}</b><span>更新间隔中位数</span></div>
+            </div>
+            <div class="sample-banner">
+              <span>最近更新：<b>${esc(cadence.last_update_at || "—")}</b></span>
+              <span>采样：<b>${esc(game.observation.status_text)}</b>（只记录，不推断趋势）</span>
+            </div>
+          </div>
+          <div class="context-box">
+            <h3>该游戏最近公告</h3>
+            ${
+              related.length
+                ? `<ul class="context-news">${related
+                    .map(
+                      (row) => `<li><time>${esc(row.date || "—")}</time><button type="button" data-pick-gid="${esc(row.gid)}">${esc(row.title)}</button></li>`
+                    )
+                    .join("")}</ul>`
+                : '<p class="note-line">归档内没有更多同游戏公告。</p>'
+            }
+          </div>
+        </div>
+      </section>`;
+  }
+
+  function renderFeed() {
+    const list = filteredFeed();
+    renderFeedList(list);
+    renderFeedDetail();
+    renderFeedContext();
+  }
+
+  /* ---------- Dossiers ---------- */
+
+  function gamesByTrack(track) {
+    return state.data.games.filter((game) => game.track === track);
+  }
+
+  function updateBriefActions() {
+    const count = state.briefSlugs.size;
+    $("#briefCount").textContent = count ? `已勾选 ${count} 款` : "未勾选时导出当前档案";
+    $("#exportBrief").textContent = count ? `导出竞品简报 Markdown（${count}）` : "导出当前游戏简报 Markdown";
+  }
+
+  function renderDossierList() {
+    const selected = state.dossierSlug;
+    let html = "";
+    for (const track of state.data.tracks || []) {
+      const games = gamesByTrack(track);
+      html += `<div class="track-label">${esc(track)} · ${games.length} 款</div>`;
+      for (const game of games) {
+        html += `
+          <div class="dossier-row ${game.slug === selected ? "selected" : ""}" data-dossier-row="${esc(game.slug)}">
+            <input type="checkbox" data-brief-slug="${esc(game.slug)}" aria-label="加入简报：${esc(game.short_name)}" ${
+              state.briefSlugs.has(game.slug) ? "checked" : ""
+            }>
+            <button type="button" class="dossier-select" data-dossier-slug="${esc(game.slug)}">
+              <b>${esc(game.short_name)}</b>
+              <small>${esc(game.name)} · #${game.app_id} · ${game.observation.days}/${game.observation.needed} 天</small>
+            </button>
+          </div>`;
+      }
+    }
+    $("#dossierList").innerHTML = html;
+    updateBriefActions();
   }
 
   function monthlyChart(game) {
-    const history = (game.monthly_history || []).slice().sort((a, b) => a.period_date.localeCompare(b.period_date));
-    if (!history.length) return "";
+    const history = (game.monthly_history || [])
+      .slice()
+      .sort((left, right) => String(left.period_date).localeCompare(String(right.period_date)));
+    if (history.length < 2) return '<p class="note-line">暂无足够的 SteamCharts 月度数据。</p>';
     const W = 720;
-    const H = 280;
+    const H = 246;
     const L = 58;
-    const R = 22;
-    const T = 20;
-    const B = 42;
-    const values = history.map((row) => Number(row.avg_players));
-    const min = Math.min(...values) * 0.88;
-    const max = Math.max(...values) * 1.06;
+    const R = 18;
+    const T = 16;
+    const B = 38;
+    const values = history.map((row) => Number(row.avg_players) || 0);
+    const lo = Math.min(...values) * 0.9;
+    const hi = Math.max(...values) * 1.06 || 1;
     const x = (index) => L + (index / Math.max(1, history.length - 1)) * (W - L - R);
-    const y = (value) => T + (1 - (value - min) / Math.max(1, max - min)) * (H - T - B);
-    let svg = `<svg viewBox="0 0 ${W} ${H}" class="monthly-svg" role="img" aria-label="${esc(game.short_name)} 月度历史">`;
-    for (let i = 0; i <= 4; i++) {
-      const value = min + ((max - min) * i) / 4;
-      svg += `<line x1="${L}" x2="${W - R}" y1="${y(value)}" y2="${y(value)}" class="grid-line"/><text x="${L - 8}" y="${y(value) + 3}" text-anchor="end" class="axis-text">${int(value)}</text>`;
+    const y = (value) => T + (1 - (value - lo) / Math.max(1, hi - lo)) * (H - T - B);
+    let svg = `<svg viewBox="0 0 ${W} ${H}" class="monthly-svg" role="img" aria-label="${esc(game.short_name)} SteamCharts 月度平均在线">`;
+    for (let index = 0; index <= 4; index += 1) {
+      const value = lo + ((hi - lo) * index) / 4;
+      svg += `<line x1="${L}" x2="${W - R}" y1="${y(value).toFixed(1)}" y2="${y(value).toFixed(1)}" class="grid-line"/>`;
+      svg += `<text x="${L - 8}" y="${(y(value) + 3).toFixed(1)}" text-anchor="end" class="axis-text">${fmtInt(value)}</text>`;
     }
-    const points = history.map((row, index) => `${index ? "L" : "M"} ${x(index).toFixed(1)} ${y(row.avg_players).toFixed(1)}`).join(" ");
-    svg += `<path d="${points}" fill="none" stroke="#c08a2d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const points = history
+      .map((row, index) => `${index ? "L" : "M"} ${x(index).toFixed(1)} ${y(Number(row.avg_players) || 0).toFixed(1)}`)
+      .join(" ");
+    svg += `<path d="${points}" fill="none" stroke="#8b6a27" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
     history.forEach((row, index) => {
-      const tipHtml = `<b>${esc(row.period)}</b><br>均值 ${int(row.avg_players)} · 峰值 ${int(row.peak_players)}<br>SteamCharts 近 30 日 ${esc(row.pct_gain)}`;
-      svg += `<circle cx="${x(index)}" cy="${y(row.avg_players)}" r="3.6" fill="#c08a2d" stroke="#fff" stroke-width="1.2" data-tip="${esc(tipHtml)}"/>`;
-      if (index % 2 === 0 || index === history.length - 1) {
-        svg += `<text x="${x(index)}" y="${H - B + 16}" text-anchor="middle" class="axis-text">${esc(row.period.slice(0, 3))}</text>`;
+      const cx = x(index);
+      const cy = y(Number(row.avg_players) || 0);
+      const tip = `${row.period} · 均值 ${fmtInt(row.avg_players)} · 峰值 ${fmtInt(row.peak_players)} · 变化 ${row.pct_gain || "—"}`;
+      svg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.4" fill="#b47e21" stroke="#fbf9f3" stroke-width="1.2"><title>${esc(tip)}</title></circle>`;
+      if (index === 0 || index === history.length - 1 || index === Math.floor((history.length - 1) / 2)) {
+        svg += `<text x="${cx.toFixed(1)}" y="${H - B + 17}" text-anchor="middle" class="axis-text">${esc(String(row.period_date || row.period).slice(0, 7))}</text>`;
       }
     });
-    svg += `<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" class="axis-line"/><line x1="${L}" x2="${L}" y1="${T}" y2="${H - B}" class="axis-line"/>`;
-    svg += `<text x="${(L + W - R) / 2}" y="${H - 5}" text-anchor="middle" class="axis-title">SteamCharts 月度均值（第三方背景）</text></svg>`;
-    return svg;
+    svg += `<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" class="axis-line"/>`;
+    svg += `<line x1="${L}" x2="${L}" y1="${T}" y2="${H - B}" class="axis-line"/>`;
+    svg += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" class="axis-title">月份（SteamCharts 第三方月度均值，仅作背景）</text></svg>`;
+    return `<div class="chart-wrap">${svg}</div>`;
   }
 
-  function renderMonitor() {
-    const data = state.data;
-    const stats = data.stats;
-    $("#freshnessChip").textContent = `最新快照 ${stats.latest_snapshot_date} · ${stats.freshness_days} 天前`;
-    $("#generatedAt").textContent = `生成于 ${dateTime(data.generated_at).slice(0, 10)}`;
-    $("#navStatus").textContent = `${stats.games} 款游戏 · ${stats.games_observing}/${stats.games} 正在观察`;
-    $("#monitorStrip").innerHTML = `
-      <div class="monitor-cell"><b>${stats.games}</b><span>跟踪游戏</span><small>Steam 官方 API</small></div>
-      <div class="monitor-cell"><b>${stats.official_snapshots}</b><span>官方时间点快照</span><small>${stats.tracked_days_max} 天最多累计</small></div>
-      <div class="monitor-cell"><b>${stats.news_items}</b><span>官方公告缓存</span><small>公告分类采用关键词规则</small></div>
-      <div class="monitor-cell"><b>${stats.games_observing}/${stats.games}</b><span>仍在观察期</span><small>满 14 天才启用趋势规则</small></div>`;
-    const selected = gameBySlug(state.selectedGame);
-    $("#gameStrip").innerHTML = data.games
-      .map((game) => {
-        const active = game.slug === selected.slug;
-        const progress = Math.min(100, (Number(game.observation.days) / Number(game.observation.needed)) * 100);
-        return `<button type="button" class="game-tile ${active ? "selected" : ""}" data-game-slug="${esc(game.slug)}">
-          <span class="g-name"><strong>${esc(game.short_name)}</strong><span>${game.app_id}</span></span>
-          <span class="g-players">${int(game.current_players)}</span>
-          <span class="g-sub">${esc(game.observation.status_text)} · ${game.snapshot_history.length} 条快照</span>
-          ${sparkline(game.snapshot_history)}
-          <span class="g-progress"><i style="width:${progress}%"></i></span>
-        </button>`;
+  function renderDossierDetail() {
+    const game = gameBySlug(state.dossierSlug) || state.data.games[0];
+    if (!game) return;
+    state.dossierSlug = game.slug;
+    const cadence = game.cadence;
+    const observation = game.observation;
+    const interval =
+      cadence.update_interval_median_days !== null && cadence.update_interval_median_days !== undefined
+        ? `${Number(cadence.update_interval_median_days).toFixed(1)} 天`
+        : "—";
+    const intervalSub = cadence.update_interval_median_days !== null ? `${cadence.update_interval_n} 个间隔` : "间隔不足 3 个";
+
+    const categoryEntries = Object.entries(cadence.category_counts_90d || {});
+    const categoryMax = Math.max(1, ...categoryEntries.map(([, count]) => count));
+    const categoryHtml = categoryEntries.length
+      ? `<div class="type-bars">${categoryEntries
+          .map(
+            ([category, count]) => `
+            <div class="type-row">
+              <span>${esc(category)}</span>
+              <span class="type-track"><i style="width:${((count / categoryMax) * 100).toFixed(1)}%"></i></span>
+              <b>${count}</b>
+            </div>`
+          )
+          .join("")}</div>`
+      : '<p class="note-line">近 90 天没有官方公告。</p>';
+
+    const months = cadence.monthly_counts_12m || [];
+    const monthMax = Math.max(1, ...months.map((month) => month.count));
+    const monthsHtml = months
+      .map((month, index) => {
+        const height = month.count ? Math.max(4, Math.round((month.count / monthMax) * 48)) : 2;
+        const label = index % 2 === 0 || index === months.length - 1 ? month.month.slice(5) : "";
+        return `<span class="month-bar" title="${esc(month.month)}：${month.count} 条"><i style="height:${height}px"></i><small>${esc(label)}</small></span>`;
       })
       .join("");
-    $("#gameCurrent").innerHTML = `
-      <div class="game-current-top">
-        <div><h2>${esc(selected.name)}</h2><div class="app-id">App ID ${selected.app_id} · ${esc(selected.snapshot.snapshot_date)} · ${esc(dateTime(selected.snapshot.captured_at))}</div></div>
-        <div class="current-number"><b>${int(selected.current_players)}</b><span>当前时间点在线 · 非 DAU</span></div>
+
+    const snapshots = (game.snapshot_history || []).slice().reverse();
+    const shownSnaps = snapshots.slice(0, 30);
+    const snapshotTable = shownSnaps.length
+      ? `<div class="table-scroll"><table class="data-table">
+          <thead><tr><th>日期</th><th>采集时刻（UTC）</th><th class="num">时间点在线</th></tr></thead>
+          <tbody>${shownSnaps
+            .map(
+              (row) =>
+                `<tr><td>${esc(row.snapshot_date)}</td><td>${esc(dateTime(row.captured_at).slice(11, 16) || "—")}</td><td class="num">${fmtInt(row.player_count)}</td></tr>`
+            )
+            .join("")}</tbody>
+        </table></div>${snapshots.length > shownSnaps.length ? `<p class="note-line">仅展示最近 30 条，共 ${snapshots.length} 条采样记录。</p>` : ""}`
+      : '<p class="note-line">暂无官方在线采样记录。</p>';
+
+    const observationBlock = observation.ready
+      ? `<div class="observation-line"><span class="observation-pill ready">已满 ${observation.needed} 天</span><span>${esc(observation.status_text)}</span></div>
+         <p class="note-line">7 日均值 ${fmtInt(observation.avg_7d)} · 基线 ${fmtInt(observation.baseline)}（${observation.baseline_n} 个快照）· z = ${observation.z ?? "—"} · ${observation.anomaly ? "标记为异常波动，待复查" : "未达异常阈值"}。事件初筛：${game.event_study.ready ? "已启用（仍不是因果）" : "观察中，尚未启用"}。</p>`
+      : `<div class="observation-line"><span class="observation-pill">观察中</span><span>${esc(observation.status_text)}</span></div>
+         <div class="progress"><i style="width:${Math.min(100, (observation.days / Math.max(1, observation.needed)) * 100).toFixed(1)}%"></i></div>
+         <p class="note-line">未满 14 天：只保留采样日志，不计算 7 日均值、基线、z-score、异常波动或公告前后变化。</p>`;
+
+    const recent = (state.bySlug.get(game.slug) || []).slice(0, 10);
+    const recentHtml = recent.length
+      ? `<ul class="news-list-mini">${recent
+          .map(
+            (item) => `<li>
+              <div class="news-meta"><span>${esc(item.date || "—")}</span>${categoryTag(item.category)}</div>
+              <button type="button" class="news-link" data-open-gid="${esc(item.gid)}">${esc(item.title)}</button>
+            </li>`
+          )
+          .join("")}</ul>
+        <p class="note-line">共 ${fmtInt(cadence.news_total)} 条归档公告，展示最近 10 条。</p>`
+      : '<p class="note-line">该游戏暂无归档公告。</p>';
+
+    const steamLast30 = game.last_30_days;
+    const latestMonth = game.latest_month;
+    const backgroundBits = [];
+    if (steamLast30) backgroundBits.push(`SteamCharts 近 30 日均值 ${fmtInt(steamLast30.avg_players)}（${esc(steamLast30.pct_gain || "—")}）`);
+    if (latestMonth) backgroundBits.push(`最新完整月 ${esc(latestMonth.period)}：均值 ${fmtInt(latestMonth.avg_players)}`);
+    backgroundBits.push(`官方周榜：${esc(game.ranking_text)}`);
+
+    $("#dossierDetail").innerHTML = `
+      <div class="dossier-head">
+        <div>
+          <h2>${esc(game.name)}</h2>
+          <div class="dossier-sub">${esc(game.track)} · App ID ${game.app_id} · 最新官方公告 <b>${esc(cadence.last_news_at || "—")}</b></div>
+        </div>
+        <div class="dossier-head-right">
+          <b>${fmtInt(game.current_players)}</b>
+          <span>时间点在线 · 非 DAU · ${esc(game.snapshot?.snapshot_date || "—")}</span>
+          <button type="button" class="link-btn" data-open-feed-game="${esc(game.slug)}" style="margin-top:5px">在动态流查看该游戏公告 →</button>
+        </div>
       </div>
-      <div class="current-grid">
-        <div class="current-cell"><b>${signedPct(selected.observation.latest_change_pct)}</b><span>较上次采集</span><small>采集时刻不同，不是日环比</small></div>
-        <div class="current-cell"><b>${int(selected.last_30_days.avg_players)}</b><span>SteamCharts 30 日均值</span><small>当前偏离 ${signedPct(selected.current_vs_30d_pct)} · 方向性参考</small></div>
-        <div class="current-cell"><b>${int(selected.latest_month.avg_players)}</b><span>最新完整月均值</span><small>${esc(selected.latest_month.period)} · ${esc(selected.latest_month.pct_gain)}</small></div>
-        <div class="current-cell"><b>#${selected.ranking.rank}</b><span>官方周榜</span><small>${esc(selected.ranking_text)} · ${esc(selected.ranking.snapshot_date)}</small></div>
+      <div class="stat-strip">
+        <div class="stat-cell"><b>${fmtInt(cadence.last_30d)}</b><span>近 30 天公告</span></div>
+        <div class="stat-cell"><b>${fmtInt(cadence.last_90d)}</b><span>近 90 天公告</span></div>
+        <div class="stat-cell"><b>${fmtInt(cadence.last_12m)}</b><span>近 12 个月公告</span></div>
+        <div class="stat-cell"><b>${fmtInt(cadence.updates_90d)}</b><span>近 90 天版本更新</span></div>
+        <div class="stat-cell"><b>${esc(interval)}</b><span>更新间隔中位数 · ${esc(intervalSub)}</span></div>
       </div>
-      <div class="current-warning">当前在线是 Valve API 在一个时间点的观测，不是日活。SteamCharts 30 日均值与官方快照采样时点不同，只作方向性背景；较上次采集的差值也不能当作日环比。</div>`;
-    const history = selected.snapshot_history || [];
-    $("#snapshotNote").textContent = `${history.length} 条采集记录 · ${selected.observation.status_text}`;
-    $("#snapshotChart").innerHTML = snapshotChart(selected);
-    $("#snapshotNoteBody").textContent = `采集时刻：${history.map((row) => `${row.snapshot_date} ${dateTime(row.captured_at).slice(11)}`).join(" / ")}。不同日期的采集时刻并不一致；这里只展示采集记录，不输出涨跌、异常或趋势结论。`;
-    const news = [...(selected.news || [])].sort((a, b) => String(b.published_at).localeCompare(String(a.published_at))).slice(0, 5);
-    $("#gameNews").innerHTML = news.length
-      ? news.map((item) => `<div class="news-compact-item"><time class="news-date">${esc(dateTime(item.published_at).slice(0, 10))}</time><div><a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.title)}</a><small>${esc(item.author || "Steam")} · ${esc(item.feed_label || "")}</small></div><span class="cat-tag ${categoryClass(item.category)}">${esc(item.category)}</span></div>`).join("")
-      : '<p class="panel-note">当前没有缓存公告。</p>';
-    $("#observationCard").innerHTML = `
-      <div class="panel-head"><h2>观察期</h2><span>${esc(selected.observation.status_text)}</span></div>
-      <div class="panel-body">
-        <div class="obs-head"><b>${selected.observation.days} / ${selected.observation.needed} 天</b><span class="status">${selected.observation.observing ? "观察中" : "已启用趋势规则"}</span></div>
-        <div class="progress"><i style="width:${Math.min(100, (selected.observation.days / selected.observation.needed) * 100)}%"></i></div>
-        <p class="obs-note">${selected.observation.ready ? "已满 14 天，可计算 7 日均值 vs 基线、z-score 与公告前后初筛；仍保留采样与因果边界。" : "未满 14 天：不计算 7 日均值、基线、z-score、异常波动或公告前后变化。"}</p>
-        <div class="obs-rule"><span><b>当前门槛</b> ${data.observation_config.min_days} 个每日快照</span><span><b>趋势规则</b> 最近 ${data.observation_config.recent_days} 天 vs 此前最多 ${data.observation_config.baseline_days} 天</span><span><b>事件初筛</b> ${selected.event_study.ready ? "已启用" : esc(selected.event_study.note)}</span></div>
+      <p class="callout">${esc(backgroundBits.join(" · "))}。最近更新：${esc(cadence.last_update_at || "—")}。公告分类为关键词规则，仅作复核线索。</p>
+      <div class="dossier-grid">
+        <section class="panel">
+          <div class="panel-head"><h3>近 90 天公告类型</h3><span>关键词规则 · 复核线索</span></div>
+          ${categoryHtml}
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h3>近 12 个月公告节奏</h3><span>按月公告条数</span></div>
+          <div class="month-bars">${monthsHtml}</div>
+          <p class="month-note">仅统计官方 Community Announcements；公告多不等于玩家活跃。</p>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h3>SteamCharts 月度背景</h3><span>第三方历史 · 12 个月</span></div>
+          ${monthlyChart(game)}
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h3>在线采样日志</h3><span>${esc(observation.status_text)}</span></div>
+          ${observationBlock}
+          ${snapshotTable}
+          <p class="note-line">不同日期的采集时刻可能不同；这里只展示记录，不把不同时刻的点连成趋势线，也不把当前在线当作 DAU。</p>
+        </section>
+        <section class="panel" style="grid-column:1 / -1">
+          <div class="panel-head"><h3>最近官方公告</h3><span>点击到动态流查看正文</span></div>
+          ${recentHtml}
+        </section>
       </div>`;
-    const signalEntries = Object.entries(selected.signal_counts_30d || {});
-    $("#signalPanel").innerHTML = `
-      <div class="panel-head"><h2>近 30 天公告信号</h2><span>${selected.update_news_30d} 条含版本更新关键词</span></div>
-      <div class="panel-body">
-        <div class="signal-chips">${signalEntries.length ? signalEntries.map(([category, count]) => `<span class="signal-chip ${count >= 4 ? "hot" : ""}"><span>${esc(category)}</span><b>${count}</b></span>`).join("") : '<span class="signal-chip"><span>暂无</span><b>0</b></span>'}</div>
-        <p class="panel-note" style="padding:0">版本更新 / 活动 / 赛事 / 补偿 / 维护 / 反作弊 / 其他按标题优先的关键词规则分类，不是事件效应。</p>
-        <button type="button" class="text-btn" data-open-news="${esc(selected.slug)}" style="margin-top:9px">查看该游戏全部公告 →</button>
-      </div>`;
-    $("#weeklySummary").innerHTML = `
-      <p>本周记录 ${stats.official_snapshots} 条官方快照、${stats.news_items} 条公告；最新快照 ${stats.latest_snapshot_date}（${stats.freshness_days} 天前）。</p>
-      <p>${stats.games_observing}/${stats.games} 款游戏仍在观察期，单款最多 ${stats.tracked_days_max} 天。当前没有启用趋势或公告效应判断。</p>
-      <a href="weekly.md">打开本周 Markdown 简报 ↗</a>`;
   }
 
-  function renderArchive() {
-    const games = state.data.games;
-    const selected = gameBySlug(state.archiveGame);
-    $("#archiveTable").innerHTML = `
-      <table class="data-table">
-        <thead><tr><th>游戏</th><th class="num">App ID</th><th class="num">当前在线</th><th>观察期</th><th class="num">快照</th><th class="num">30 日均值</th><th class="num">最新月均值</th><th>官方周榜</th><th class="num">30 天公告</th></tr></thead>
-        <tbody>${games
-          .map((game) => `<tr data-archive-game="${esc(game.slug)}" class="${game.slug === selected.slug ? "selected" : ""}"><td><b>${esc(game.short_name)}</b><br><span class="app-id">${esc(game.name)}</span></td><td class="num">${game.app_id}</td><td class="num">${int(game.current_players)}</td><td><span class="status-pill ${game.observation.ready ? "ready" : ""}">${esc(game.observation.status_text)}</span></td><td class="num">${game.snapshot_history.length}</td><td class="num">${int(game.last_30_days.avg_players)}</td><td class="num">${int(game.latest_month.avg_players)}</td><td>${esc(game.ranking_text || "—")}</td><td class="num">${game.news.length}</td></tr>`)
-          .join("")}</tbody>
-      </table>`;
-    $("#monthlyNote").textContent = `${selected.short_name} · ${selected.monthly_history.length} 个月 · 第三方背景`;
-    $("#monthlyChart").innerHTML = monthlyChart(selected);
-    $("#archiveSelected").textContent = `${selected.short_name} · App ${selected.app_id}`;
-    const signals = Object.entries(selected.signal_counts_30d || {}).map(([category, count]) => `${category} ${count}`).join(" · ") || "暂无";
-    $("#archiveDetail").innerHTML = `
-      <div class="archive-detail-grid">
-        <dl class="archive-kv"><dt>游戏</dt><dd>${esc(selected.name)}</dd></dl>
-        <dl class="archive-kv"><dt>最新快照</dt><dd>${esc(selected.snapshot.snapshot_date)} · ${int(selected.current_players)}</dd></dl>
-        <dl class="archive-kv"><dt>观察期</dt><dd>${esc(selected.observation.status_text)}</dd></dl>
-        <dl class="archive-kv"><dt>30 日 SteamCharts 均值</dt><dd>${int(selected.last_30_days.avg_players)}（${esc(selected.last_30_days.pct_gain)}）</dd></dl>
-        <dl class="archive-kv"><dt>最新完整月均值</dt><dd>${int(selected.latest_month.avg_players)}（${esc(selected.latest_month.period)}）</dd></dl>
-        <dl class="archive-kv"><dt>官方周榜</dt><dd>${esc(selected.ranking_text || "—")}</dd></dl>
-        <dl class="archive-kv"><dt>近 30 天公告信号</dt><dd>${esc(signals)}</dd></dl>
-        <dl class="archive-kv"><dt>当前偏差</dt><dd>${signedPct(selected.current_vs_30d_pct)}（与 30 日均值，方向性参考）</dd></dl>
-      </div>
-      <a class="archive-link" href="#monitor" data-open-monitor="${esc(selected.slug)}">在今日监测中打开 →</a>`;
-  }
-
-  function populateNewsControls() {
-    const data = state.data;
-    const games = data.games;
-    $("#newsGame").innerHTML = '<option value="all">全部游戏</option>' + games.map((game) => `<option value="${esc(game.slug)}">${esc(game.short_name)}</option>`).join("");
-    const categories = Array.from(new Set(games.flatMap((game) => (game.news || []).map((item) => item.category)).filter(Boolean))).sort();
-    $("#newsCategory").innerHTML = '<option value="all">全部分类</option>' + categories.map((category) => `<option value="${esc(category)}">${esc(category)}</option>`).join("");
-    $("#newsGame").value = state.newsGame;
-    $("#newsCategory").value = state.newsCategory;
-    $("#newsSearch").value = state.newsQuery;
-  }
-
-  function allNews() {
-    return state.data.games.flatMap((game) =>
-      (game.news || []).map((item) => ({
-        ...item,
-        gameShort: game.short_name,
-        gameSlug: game.slug,
-        gameName: game.name,
-      }))
-    );
-  }
-  function filteredNews() {
-    const query = state.newsQuery.trim().toLowerCase();
-    return allNews()
-      .filter((item) => {
-        if (state.newsGame !== "all" && item.gameSlug !== state.newsGame) return false;
-        if (state.newsCategory !== "all" && item.category !== state.newsCategory) return false;
-        if (query && !`${item.title} ${item.summary || ""} ${item.author || ""} ${item.gameShort}`.toLowerCase().includes(query)) return false;
-        return true;
-      })
-      .sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)));
-  }
-  function renderNews() {
-    $("#newsGame").value = state.newsGame;
-    $("#newsCategory").value = state.newsCategory;
-    const list = filteredNews();
-    $("#newsCount").textContent = `${list.length} 条公告`;
-    const shown = list.slice(0, state.newsLimit);
-    $("#newsList").innerHTML = shown.length
-      ? shown
-          .map((item) => {
-            const summary = cleanText(item.summary || "").slice(0, 260);
-            return `<article class="news-item">
-              <div class="news-item-top"><time>${esc(dateTime(item.published_at).slice(0, 10))}</time><span class="game-label">${esc(item.gameShort)}</span><span class="cat-tag ${categoryClass(item.category)}">${esc(item.category)}</span></div>
-              <h2><a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.title)}</a></h2>
-              ${summary ? `<p>${esc(summary)}${cleanText(item.summary || "").length > 260 ? "…" : ""}</p>` : ""}
-              <div class="author">${esc(item.author || "Steam")} · ${esc(item.feed_label || "Community Announcements")}</div>
-            </article>`;
-          })
-          .join("")
-      : '<div class="panel-body small-note">没有匹配的公告。</div>';
-    $("#newsMore").hidden = list.length <= state.newsLimit;
-    $("#newsMore").textContent = `加载更多（已显示 ${shown.length} / ${list.length}）`;
-  }
+  /* ---------- Rules ---------- */
 
   function renderRules() {
     const data = state.data;
     const quality = data.data_quality || [];
-    const ok = quality.filter((item) => item.ok).length;
+    const passed = quality.filter((item) => item.ok).length;
     $("#rulesContent").innerHTML = `
-      <div class="page-heading"><div><h1>规则与数据</h1><p>观察期门槛、数据质量、字段口径与来源；当前样本不足时，页面拒绝输出趋势结论。</p></div></div>
+      <div class="rules-head">
+        <h1>数据与规则</h1>
+        <p>GamePulse 的口径、质量检查与边界。游戏样本、公告分类与采样日志分别有明确的解释范围；请勿把它们当作 Steam 全量榜单或玩家热度预测。</p>
+      </div>
       <div class="rules-grid">
-        <section class="rule-card"><h2>数据质量 · ${ok} / ${quality.length} PASS</h2><div class="table-scroll"><table class="quality-table"><thead><tr><th>检查项</th><th>当前值</th><th>期望 / 备注</th><th>结果</th></tr></thead><tbody>${quality.map((item) => `<tr><td>${esc(item.item)}</td><td>${esc(item.value)}</td><td>${esc(item.expect)}</td><td class="${item.ok ? "quality-ok" : "quality-bad"}">${item.ok ? "PASS" : "FAIL"}</td></tr>`).join("")}</tbody></table></div></section>
-        <section class="rule-card"><h2>观察与判断规则</h2><ul>
-          <li>累计不足 ${data.observation_config.min_days} 个每日快照：只显示“观察中 X/14 天”，不输出趋势、异常或公告前后结论。</li>
-          <li>满 14 天后：最近 ${data.observation_config.recent_days} 个快照均值 vs 此前最多 ${data.observation_config.baseline_days} 个快照基线；|z| ≥ 2 只作复查标记。</li>
-          <li>事件初筛是公告前后各 3 个自然日快照均值比较，不是因果估计。</li>
-          <li>当前在线不是 DAU；不同采样时刻的差值不是日环比；SteamCharts 只作第三方历史背景。</li>
-        </ul></section>
-        <section class="rule-card"><h2>字段口径</h2>${(data.data_dictionary || []).map((row) => `<div class="dictionary-row"><b>${esc(row.field)}</b><span>${esc(row.meaning)}</span></div>`).join("")}</section>
-        <section class="rule-card"><h2>来源与限制</h2><ul>${(data.sources || []).map((item) => `<li>${esc(item)}</li>`).join("")}${(data.limitations || []).map((item) => `<li>${esc(item)}</li>`).join("")}</ul><p style="margin-top:10px"><a href="weekly.md">本周监测简报</a> · <a href="report.md">文字报告</a> · <a href="https://github.com/qq3505671095-coder/gamepulse/blob/main/README.md" target="_blank" rel="noopener">复现说明</a></p></section>
+        <section class="rule-card wide">
+          <h2>数据质量 · ${passed}/${quality.length} 项通过</h2>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>检查项</th><th>当前值</th><th>期望</th><th>结果</th></tr></thead>
+              <tbody>${quality
+                .map(
+                  (item) => `<tr><td>${esc(item.item)}</td><td>${esc(item.value)}</td><td>${esc(item.expect)}</td><td class="${
+                    item.ok ? "quality-ok" : "quality-bad"
+                  }">${item.ok ? "PASS" : "FAIL"}</td></tr>`
+                )
+                .join("")}</tbody>
+            </table>
+          </div>
+        </section>
+        <section class="rule-card">
+          <h2>公告与节奏口径</h2>
+          <ul>
+            <li>公告来自 Valve Steam Web API 的 Community Announcements；首次回填使用 <code>count=5000</code>，之后每日抓最新 20 条并按 gid upsert。</li>
+            <li>公告类型为关键词规则：标题优先，标题未命中时看正文前 300 字；优先顺序为补偿 → 反作弊 → 维护 → 赛事 → 版本更新 → 活动 → 其他。</li>
+            <li>节奏指标以数据基准日（<code>${esc(data.cadence_reference_date)}</code>）为基准：近 30 / 90 / 365 天按发布日计数。</li>
+            <li>更新间隔 = 近 12 个月相邻“版本更新”公告之间天数的中位数，至少 3 个间隔才计算。</li>
+            <li>游戏池为 5 条赛道 24 款游戏的编辑样本，不是 Steam 全市场；未入样不代表热度低。</li>
+          </ul>
+        </section>
+        <section class="rule-card">
+          <h2>采样与观察期</h2>
+          <ul>
+            <li>当前在线来自 GetNumberOfCurrentPlayers，是每天 08:15（北京时间）的一个时间点快照，不是 DAU；不同日期采集时刻可能不同。</li>
+            <li>采样日志只展示日期、采集时刻和在线人数；在累计满 14 个快照前不计算趋势、异常或公告前后变化。</li>
+            <li>满 14 天后：7 日均值 vs 剔除最近 7 天后此前最多 28 天基线，给出比值与 z-score；|z| ≥ 2 仅表示相对自身基线波动较大，是复查标记。</li>
+            <li>事件初筛比较公告前后各 3 个自然日快照均值，未控制周末与叠加活动，不是因果。</li>
+            <li>SteamCharts 月度均值为第三方历史背景；官方周榜只代表是否进入 GetMostPlayedGames 榜单。</li>
+          </ul>
+        </section>
+        <section class="rule-card wide">
+          <h2>字段口径</h2>
+          ${(data.data_dictionary || [])
+            .map((row) => `<div class="dictionary-row"><b>${esc(row.field)}</b><span>${esc(row.meaning)}</span></div>`)
+            .join("")}
+        </section>
+        <section class="rule-card wide">
+          <h2>来源与限制</h2>
+          <ul>
+            ${(data.sources || []).map((item) => `<li>${esc(item)}</li>`).join("")}
+            ${(data.limitations || []).map((item) => `<li>${esc(item)}</li>`).join("")}
+          </ul>
+          <div class="rule-links">
+            <a href="report.md">文字报告</a>
+            <a href="weekly.md">本周动态周报</a>
+            <a href="https://github.com/qq3505671095-coder/gamepulse/blob/main/README.md" target="_blank" rel="noopener">复现说明 ↗</a>
+          </div>
+        </section>
       </div>`;
   }
 
+  /* ---------- Export ---------- */
+
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  function flashButton(button, message) {
+    if (!button) return;
+    button.dataset.originalText = button.textContent;
+    button.textContent = message;
+    clearTimeout(button._flashTimer);
+    button._flashTimer = setTimeout(() => {
+      if (button.dataset.originalText) {
+        button.textContent = button.dataset.originalText;
+        delete button.dataset.originalText;
+      }
+    }, 1800);
+  }
+
+  function csvCell(value) {
+    let text = String(value ?? "");
+    if (/^[=+\-@]/.test(text)) text = `'${text}`;
+    return `"${text.replace(/"/g, '""')}"`;
+  }
+
+  function exportCsv(button) {
+    const rows = filteredFeed();
+    if (!rows.length) return;
+    const header = ["日期", "游戏", "赛道", "公告类型", "标题", "链接", "作者"];
+    const body = rows.map((item) => [
+      item.date || "",
+      item.game || "",
+      item.track || "",
+      item.category || "",
+      item.title || "",
+      item.url || "",
+      item.author || "",
+    ]);
+    const csv = "\ufeff" + [header, ...body].map((row) => row.map(csvCell).join(",")).join("\r\n");
+    downloadFile(`gamepulse_announcements_${referenceDate()}.csv`, csv, "text/csv;charset=utf-8");
+    flashButton(button, `已导出 ${rows.length} 条`);
+  }
+
+  const mdTitle = (value) => String(value || "").replace(/\s+/g, " ").replace(/[\[\]]/g, "\\$&");
+
+  function buildBriefMarkdown(slugs) {
+    const ordered = state.data.games
+      .filter((game) => slugs.includes(game.slug))
+      .sort((left, right) => state.data.games.indexOf(left) - state.data.games.indexOf(right));
+    const lines = [
+      "# GamePulse 竞品动态简报",
+      "",
+      `> 生成时间：${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC · 数据基准：${referenceDate()} · 范围：${ordered.length} 款游戏`,
+      "",
+      "## 口径提醒",
+      "",
+      "- 公告类型由标题优先的关键词规则判定，是检索与复核线索，不是 Valve 官方分类，也不证明公告带来了玩家变化。",
+      "- 节奏指标以数据基准日为基准：近 30 / 90 / 365 天按发布日计数；更新间隔为近 12 个月相邻“版本更新”公告间隔中位数（至少 3 个间隔才计算）。",
+      "- 在线人数是每日一个时间点采样，不是 DAU；未满 14 个快照只记录，不做趋势或事件结论。",
+      "",
+    ];
+    for (const game of ordered) {
+      const cadence = game.cadence;
+      const observation = game.observation;
+      const interval =
+        cadence.update_interval_median_days !== null && cadence.update_interval_median_days !== undefined
+          ? `${Number(cadence.update_interval_median_days).toFixed(1)} 天（n=${cadence.update_interval_n}）`
+          : "间隔不足 3 个";
+      lines.push(`## ${game.short_name} · ${game.name}`, "");
+      lines.push(`- 赛道：${game.track} · App ID：${game.app_id}`);
+      lines.push(`- 公告：近 30 天 ${cadence.last_30d} 条 · 近 90 天 ${cadence.last_90d} 条 · 近 12 个月 ${cadence.last_12m} 条 · 总归档 ${cadence.news_total} 条`);
+      lines.push(`- 版本更新：近 90 天 ${cadence.updates_90d} 条 · 近 12 个月 ${cadence.updates_12m} 条 · 最近更新 ${cadence.last_update_at || "—"} · 更新间隔中位数 ${interval}`);
+      const categories = Object.entries(cadence.category_counts_90d || {})
+        .map(([category, count]) => `${category} ${count}`)
+        .join(" · ");
+      if (categories) lines.push(`- 近 90 天类型：${categories}`);
+      lines.push(`- 官方周榜：${game.ranking_text}`);
+      if (game.last_30_days) {
+        lines.push(`- SteamCharts 近 30 日均值：${fmtInt(game.last_30_days.avg_players)}（${game.last_30_days.pct_gain || "—"}）`);
+      }
+      lines.push(`- 采样：${observation.status_text} · 最新时间点在线 ${fmtInt(game.current_players)}（${game.snapshot?.snapshot_date || "—"}，非 DAU）`);
+      lines.push("");
+      const items = (state.bySlug.get(game.slug) || []).slice(0, 10);
+      if (items.length) {
+        lines.push("最近官方公告（10 条）：", "");
+        for (const item of items) {
+          lines.push(`- ${item.date || "—"} [${mdTitle(item.title)}](${item.url || "#"}) · ${item.category}`);
+        }
+        lines.push("");
+      }
+    }
+    lines.push("## 数据来源与边界", "");
+    lines.push("- 数据：Valve Steam Web API（GetNewsForApp / GetNumberOfCurrentPlayers / GetMostPlayedGames）；SteamCharts 月度背景为第三方统计。");
+    lines.push("- 24 款游戏 / 5 条赛道为编辑样本；公告分类为关键词规则；采样只作日志；事件初筛不是因果。");
+    lines.push("");
+    return lines.join("\n");
+  }
+
+  function exportBrief(slugs, button) {
+    const unique = [...new Set((slugs || []).filter((slug) => gameBySlug(slug)))];
+    if (!unique.length) return;
+    const markdown = buildBriefMarkdown(unique);
+    downloadFile(`gamepulse_brief_${referenceDate()}.md`, markdown, "text/markdown;charset=utf-8");
+    flashButton(button, "已导出简报");
+  }
+
+  /* ---------- Navigation ---------- */
+
+  function viewFromHash() {
+    const raw = location.hash.replace(/^#\/?/, "").split("?")[0];
+    if (raw === "monitor" || raw === "news") return "feed";
+    if (raw === "archive") return "dossiers";
+    if (["feed", "dossiers", "rules"].includes(raw)) return raw;
+    return "feed";
+  }
+
   function showView(view, updateHash = true) {
-    if (!["monitor", "archive", "news", "rules"].includes(view)) return;
+    if (!["feed", "dossiers", "rules"].includes(view)) view = "feed";
     state.view = view;
     $$(".nav-tab").forEach((button) => button.classList.toggle("active", button.dataset.view === view));
     $$(".view").forEach((panel) => {
@@ -319,11 +743,45 @@
       panel.hidden = !active;
       panel.classList.toggle("active", active);
     });
-    if (updateHash) history.replaceState(null, "", `#${view}`);
-    if (view === "monitor") renderMonitor();
-    if (view === "archive") renderArchive();
-    if (view === "news") renderNews();
+    if (updateHash) {
+      history.replaceState(null, "", `#${view}`);
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+    if (view === "feed") renderFeed();
+    if (view === "dossiers") {
+      renderDossierList();
+      renderDossierDetail();
+    }
     if (view === "rules") renderRules();
+  }
+
+  function jumpToGid(gid) {
+    const item = state.byGid.get(gid);
+    if (!item) return;
+    state.selectedGid = gid;
+    if (!filteredFeed().some((row) => row.gid === gid)) {
+      state.range = 0;
+      state.track = "all";
+      state.game = "all";
+      state.category = "all";
+      state.query = "";
+      state.limit = 40;
+      syncFeedControls();
+    }
+    showView("feed");
+  }
+
+  function openGameInFeed(slug) {
+    const items = state.bySlug.get(slug) || [];
+    state.range = 0;
+    state.track = "all";
+    state.category = "all";
+    state.query = "";
+    state.game = slug;
+    state.limit = 40;
+    state.selectedGid = items[0]?.gid || null;
+    syncFeedControls();
+    showView("feed");
   }
 
   function attachEvents() {
@@ -334,85 +792,164 @@
         showView(link.dataset.viewLink);
       })
     );
-    $("#gameStrip").addEventListener("click", (event) => {
-      const tile = event.target.closest("[data-game-slug]");
-      if (!tile) return;
-      state.selectedGame = tile.dataset.gameSlug;
-      renderMonitor();
-    });
-    $("#allNewsBtn").addEventListener("click", () => {
-      state.newsGame = state.selectedGame;
-      state.newsLimit = 40;
-      $("#newsGame").value = state.newsGame;
-      showView("news");
-    });
-    $("#signalPanel").addEventListener("click", (event) => {
-      const button = event.target.closest("[data-open-news]");
+
+    $("#dateChips").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-range]");
       if (!button) return;
-      state.newsGame = button.dataset.openNews;
-      state.newsLimit = 40;
-      $("#newsGame").value = state.newsGame;
-      showView("news");
+      state.range = Number(button.dataset.range);
+      state.limit = 40;
+      syncFeedControls();
+      renderFeed();
     });
-    $("#archiveTable").addEventListener("click", (event) => {
-      const row = event.target.closest("[data-archive-game]");
-      if (!row) return;
-      state.archiveGame = row.dataset.archiveGame;
-      renderArchive();
-    });
-    $("#archiveDetail").addEventListener("click", (event) => {
-      const link = event.target.closest("[data-open-monitor]");
-      if (!link) return;
-      event.preventDefault();
-      state.selectedGame = link.dataset.openMonitor;
-      showView("monitor");
-    });
-    $("#newsSearch").addEventListener(
+    $("#feedSearch").addEventListener(
       "input",
       debounce((event) => {
-        state.newsQuery = event.target.value;
-        state.newsLimit = 40;
-        renderNews();
+        state.query = event.target.value;
+        state.limit = 40;
+        renderFeed();
       })
     );
-    $("#newsGame").addEventListener("change", (event) => {
-      state.newsGame = event.target.value;
-      state.newsLimit = 40;
-      renderNews();
+    $("#feedSearch").addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.target.value = "";
+        state.query = "";
+        state.limit = 40;
+        renderFeed();
+        event.target.blur();
+      }
     });
-    $("#newsCategory").addEventListener("change", (event) => {
-      state.newsCategory = event.target.value;
-      state.newsLimit = 40;
-      renderNews();
+    $("#feedTrack").addEventListener("change", (event) => {
+      state.track = event.target.value;
+      state.limit = 40;
+      refreshGameOptions();
+      renderFeed();
     });
-    $("#newsMore").addEventListener("click", () => {
-      state.newsLimit += 40;
-      renderNews();
+    $("#feedGame").addEventListener("change", (event) => {
+      state.game = event.target.value;
+      state.limit = 40;
+      renderFeed();
     });
-    window.addEventListener("hashchange", () => {
-      const view = location.hash.replace("#", "");
-      if (["monitor", "archive", "news", "rules"].includes(view)) showView(view, false);
+    $("#feedCategory").addEventListener("change", (event) => {
+      state.category = event.target.value;
+      state.limit = 40;
+      renderFeed();
     });
+    $("#feedReset").addEventListener("click", () => {
+      state.range = 30;
+      state.track = "all";
+      state.game = "all";
+      state.category = "all";
+      state.query = "";
+      state.limit = 40;
+      syncFeedControls();
+      renderFeed();
+    });
+    $("#feedMore").addEventListener("click", () => {
+      state.limit += 40;
+      renderFeedList();
+    });
+    $("#exportCsv").addEventListener("click", (event) => exportCsv(event.currentTarget));
+    $("#feedList").addEventListener("click", (event) => {
+      const row = event.target.closest("[data-gid]");
+      if (!row) return;
+      state.selectedGid = row.dataset.gid;
+      renderFeedList();
+      renderFeedDetail();
+      renderFeedContext();
+    });
+    $("#feedDetail").addEventListener("click", (event) => {
+      const dossierButton = event.target.closest("[data-open-dossier]");
+      if (dossierButton) {
+        state.dossierSlug = dossierButton.dataset.openDossier;
+        showView("dossiers");
+        return;
+      }
+      const exportButton = event.target.closest("[data-export-one]");
+      if (exportButton) exportBrief([exportButton.dataset.exportOne], exportButton);
+    });
+    $("#feedContext").addEventListener("click", (event) => {
+      const dossierButton = event.target.closest("[data-open-dossier]");
+      if (dossierButton) {
+        state.dossierSlug = dossierButton.dataset.openDossier;
+        showView("dossiers");
+        return;
+      }
+      const pick = event.target.closest("[data-pick-gid]");
+      if (pick) {
+        state.selectedGid = pick.dataset.pickGid;
+        renderFeedList();
+        renderFeedDetail();
+        renderFeedContext();
+      }
+    });
+    $("#dossierList").addEventListener("change", (event) => {
+      const checkbox = event.target.closest("[data-brief-slug]");
+      if (!checkbox) return;
+      if (checkbox.checked) state.briefSlugs.add(checkbox.dataset.briefSlug);
+      else state.briefSlugs.delete(checkbox.dataset.briefSlug);
+      updateBriefActions();
+    });
+    $("#dossierList").addEventListener("click", (event) => {
+      if (event.target.closest("input[type='checkbox']")) return;
+      const button = event.target.closest("[data-dossier-slug]");
+      if (!button) return;
+      state.dossierSlug = button.dataset.dossierSlug;
+      renderDossierList();
+      renderDossierDetail();
+    });
+    $("#dossierDetail").addEventListener("click", (event) => {
+      const newsButton = event.target.closest("[data-open-gid]");
+      if (newsButton) {
+        jumpToGid(newsButton.dataset.openGid);
+        return;
+      }
+      const feedButton = event.target.closest("[data-open-feed-game]");
+      if (feedButton) {
+        openGameInFeed(feedButton.dataset.openFeedGame);
+        return;
+      }
+      const exportButton = event.target.closest("[data-export-one]");
+      if (exportButton) exportBrief([exportButton.dataset.exportOne], exportButton);
+    });
+    $("#exportBrief").addEventListener("click", (event) => {
+      const slugs = state.briefSlugs.size ? [...state.briefSlugs] : [state.dossierSlug];
+      exportBrief(slugs, event.currentTarget);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
+      const tag = (event.target.tagName || "").toLowerCase();
+      if (["input", "textarea", "select"].includes(tag) || event.target.isContentEditable) return;
+      if (state.view !== "feed") return;
+      event.preventDefault();
+      $("#feedSearch").focus();
+      $("#feedSearch").select();
+    });
+    window.addEventListener("hashchange", () => showView(viewFromHash(), false));
   }
 
   async function init() {
     try {
-      state.data = await loadData();
+      const loaded = await loadData();
+      state.data = loaded.data;
+      state.archive = loaded.archive;
+      buildMaps();
+      populateStaticControls();
+      state.track = "all";
+      state.game = "all";
+      state.category = "all";
+      syncFeedControls();
+      $("#headerStatus").textContent = `数据基准 ${state.data.cadence_reference_date} · ${state.data.stats.games} 款游戏 · ${fmtInt(state.data.stats.news_items)} 条公告`;
+      $("#navStatus").textContent = `${state.data.stats.games} 款 · ${state.data.stats.tracks} 条赛道 · ${fmtInt(state.data.stats.news_items)} 条公告`;
+      $("#feedSub").textContent = `${state.data.stats.tracks} 条赛道 · ${state.data.stats.games} 款游戏 · 官方公告 ${state.data.stats.first_news_date || "—"} 至 ${state.data.stats.latest_news_date || "—"}`;
+      if (Number(state.data.stats.freshness_days) > 2) $("#freshnessDot").classList.add("stale");
+      attachEvents();
+      state.ready = true;
+      document.documentElement.dataset.ready = "1";
+      showView(viewFromHash(), false);
     } catch (error) {
-      $("#view-monitor .gp-wrap").innerHTML = `<div class="panel"><div class="panel-body">数据加载失败：${esc(error.message)}</div></div>`;
-      return;
+      $("#feedMain").innerHTML = `<div class="error-box">数据载入失败：${esc(error.message)}。请刷新页面或检查 data.json。</div>`;
+      document.documentElement.dataset.ready = "error";
     }
-    const initialGame = state.data.games.find((game) => game.slug === "cs2") || state.data.games[0];
-    state.selectedGame = initialGame.slug;
-    state.archiveGame = initialGame.slug;
-    populateNewsControls();
-    renderMonitor();
-    renderArchive();
-    renderNews();
-    renderRules();
-    attachEvents();
-    const hash = location.hash.replace("#", "");
-    showView(["monitor", "archive", "news", "rules"].includes(hash) ? hash : "monitor", false);
   }
 
   init();

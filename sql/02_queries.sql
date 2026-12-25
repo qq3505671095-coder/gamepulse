@@ -66,3 +66,22 @@ FROM games g;
 SELECT snapshot_date, player_count FROM player_snapshots
 WHERE app_id = 730 ORDER BY snapshot_date;
 
+-- name: track_news_coverage
+SELECT g.track,
+       COUNT(DISTINCT g.app_id) AS games,
+       COUNT(n.gid) AS news_items,
+       MIN(n.published_at) AS first_news,
+       MAX(n.published_at) AS latest_news
+FROM games g LEFT JOIN news n ON n.app_id = g.app_id
+GROUP BY g.track
+ORDER BY games DESC, g.track;
+
+-- name: news_items_by_month_last_12
+SELECT substr(published_at, 1, 7) AS month,
+       COUNT(*) AS news_items,
+       SUM(CASE WHEN is_update = 1 THEN 1 ELSE 0 END) AS update_keyword_items
+FROM news
+WHERE published_at >= date((SELECT MAX(published_at) FROM news), '-365 days')
+GROUP BY substr(published_at, 1, 7)
+ORDER BY month;
+

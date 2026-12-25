@@ -3,8 +3,8 @@ import unittest
 from datetime import date, timedelta
 from pathlib import Path
 
-from gamepulse.analyze import build_event_study, compute_observation
-from gamepulse.collect import classify_news
+from gamepulse.analyze import build_event_study, compute_cadence, compute_observation
+from gamepulse.collect import classify_news, clean_html
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -25,6 +25,50 @@ class ClassifierTests(unittest.TestCase):
         self.assertEqual(classify_news("A Letter From The Team")["category"], "其他")
         # body is checked only when the title has no match
         self.assertEqual(classify_news("Community Post", "We published a patch yesterday")["category"], "版本更新")
+
+
+class CleanHtmlTests(unittest.TestCase):
+    def test_strips_html_bbcode_and_tokens(self):
+        raw = "<p>Hello<br>world</p>[b]bold[/b] [url=https://example.com]link[/url] [img]x.png[/img] {STEAM_CLAN_IMAGE}/abc"
+        cleaned = clean_html(raw)
+        for expected in ["Hello", "world", "bold", "link"]:
+            self.assertIn(expected, cleaned)
+        for unwanted in ["<p>", "[b]", "[img]", "STEAM_CLAN_IMAGE", "x.png"]:
+            self.assertNotIn(unwanted, cleaned)
+
+
+class CadenceTests(unittest.TestCase):
+    def test_cadence_windows_and_update_intervals(self):
+        news = [
+            {"published_at": "2026-12-20T00:00:00+00:00", "category": "版本更新"},
+            {"published_at": "2026-12-15T00:00:00+00:00", "category": "活动"},
+            {"published_at": "2026-12-10T00:00:00+00:00", "category": "版本更新"},
+            {"published_at": "2026-12-01T00:00:00+00:00", "category": "版本更新"},
+            {"published_at": "2026-11-22T00:00:00+00:00", "category": "版本更新"},
+            {"published_at": "2025-01-01T00:00:00+00:00", "category": "其他"},
+        ]
+        result = compute_cadence(news, date(2026, 12, 25))
+        self.assertEqual(result["news_total"], 6)
+        self.assertEqual(result["last_30d"], 4)
+        self.assertEqual(result["last_90d"], 5)
+        self.assertEqual(result["last_12m"], 5)
+        self.assertEqual(result["updates_90d"], 4)
+        self.assertEqual(result["updates_12m"], 4)
+        self.assertEqual(result["category_counts_90d"], {"版本更新": 4, "活动": 1})
+        self.assertEqual(result["last_update_at"], "2026-12-20")
+        self.assertAlmostEqual(result["update_interval_median_days"], 9.0)
+        self.assertEqual(result["update_interval_n"], 3)
+        self.assertEqual(len(result["monthly_counts_12m"]), 12)
+        self.assertEqual(sum(item["count"] for item in result["monthly_counts_12m"]), 5)
+
+    def test_cadence_does_not_publish_interval_without_three_gaps(self):
+        news = [
+            {"published_at": "2026-12-20T00:00:00+00:00", "category": "版本更新"},
+            {"published_at": "2026-12-10T00:00:00+00:00", "category": "版本更新"},
+        ]
+        result = compute_cadence(news, date(2026, 12, 25))
+        self.assertIsNone(result["update_interval_median_days"])
+        self.assertEqual(result["update_interval_n"], 0)
 
 
 class ObservationTests(unittest.TestCase):
@@ -84,34 +128,67 @@ class EventStudyTests(unittest.TestCase):
 class DashboardUpgradeTests(unittest.TestCase):
     def test_dashboard_contract(self):
         data = json.loads((ROOT / "docs" / "data.json").read_text(encoding="utf-8"))
-        self.assertEqual(data["stats"]["games"], 6)
-        self.assertEqual(len(data["games"]), 6)
+        self.assertEqual(data["stats"]["games"], 24)
+        self.assertEqual(data["stats"]["tracks"], 5)
+        self.assertEqual(len(data["games"]), 24)
+        self.assertEqual(data["tracks"], ["竞技射击", "MOBA/竞技动作", "MMO/刷宝", "生存建造", "合作/长线独立"])
         names = {g["short_name"] for g in data["games"]}
-        self.assertEqual(names, {"CS2", "Dota 2", "Apex", "PUBG", "Rust", "Warframe"})
+        for expected in ["CS2", "Apex", "PUBG", "R6S", "Helldivers 2", "Dota 2", "Marvel Rivals", "Warframe", "Rust", "Stardew Valley"]:
+            self.assertIn(expected, names)
+        by_name = {g["short_name"]: g for g in data["games"]}
+        self.assertEqual(by_name["CS2"]["track"], "竞技射击")
+        self.assertEqual(by_name["Rust"]["track"], "生存建造")
         for g in data["games"]:
             self.assertIn("observation", g)
             self.assertIn("snapshot_history", g)
             self.assertIn("event_study", g)
+            self.assertIn("cadence", g)
+            self.assertIn("track", g)
             self.assertGreaterEqual(g["observation"]["days"], 1)
-            self.assertTrue(g["observation"]["observing"], "as of 2026-12-23 all games are still within the 14-day window")
+            self.assertTrue(g["observation"]["observing"], "all games are still within the 14-day window")
             self.assertFalse(g["event_study"]["ready"])
             self.assertGreater(len(g["news"]), 0)
             self.assertTrue(all(n["category"] for n in g["news"]))
+            self.assertGreater(g["cadence"]["news_total"], 0)
+            self.assertGreaterEqual(g["cadence"]["news_total"], 50)
+            self.assertEqual(len(g["cadence"]["monthly_counts_12m"]), 12)
+            self.assertTrue(all(value is None or value > 0 for value in [g["cadence"]["update_interval_median_days"]]))
         self.assertTrue(all(c["ok"] for c in data["data_quality"]))
-        self.assertGreaterEqual(data["stats"]["official_snapshots"], 9)
+        self.assertGreaterEqual(data["stats"]["official_snapshots"], 24)
+        self.assertGreater(data["stats"]["news_items"], 10000)
         self.assertTrue((ROOT / "docs" / "weekly.md").exists())
         self.assertTrue(list((ROOT / "reports").glob("weekly_*.md")))
         checks = json.loads((ROOT / "reports" / "sql_checks.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(checks), 10)
+        self.assertEqual(len(checks), 12)
+        self.assertIn("track_news_coverage", checks)
+
+    def test_news_archive_contract(self):
+        index_payload = json.loads((ROOT / "docs" / "data" / "news-index.json").read_text(encoding="utf-8"))
+        data = json.loads((ROOT / "docs" / "data.json").read_text(encoding="utf-8"))
+        self.assertEqual(index_payload["total"], len(index_payload["items"]))
+        self.assertEqual(index_payload["total"], data["stats"]["news_items"])
+        first = index_payload["items"][0]
+        for key in ["gid", "slug", "game", "track", "title", "url", "date", "category", "snippet"]:
+            self.assertIn(key, first)
+        self.assertNotIn("contents", first)
+        cs2 = json.loads((ROOT / "docs" / "data" / "news" / "cs2.json").read_text(encoding="utf-8"))
+        self.assertEqual(cs2["slug"], "cs2")
+        self.assertGreater(cs2["count"], 100)
+        self.assertIn("contents", cs2["items"][0])
+        for game in data["games"]:
+            self.assertTrue((ROOT / "docs" / "data" / "news" / f"{game['slug']}.json").exists())
 
     def test_monitor_workbench_contract(self):
         html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
         js = (ROOT / "docs" / "assets" / "monitor.js").read_text(encoding="utf-8")
-        for text in ["Steam 信号监测台", "今日监测", "游戏档案", "公告", "规则与数据", "gameStrip", "snapshotChart", "newsList", "assets/monitor.css"]:
+        for text in ["Steam 竞品运营动态台", "动态流", "游戏档案", "数据与规则", "feedList", "feedDetail", "dossierList", "rulesContent", "assets/monitor.css"]:
             self.assertIn(text, html)
         self.assertIn("assets/monitor.js", html)
-        for text in ["renderMonitor", "renderArchive", "renderNews", "renderRules", "observation", "snapshot_history"]:
+        for text in ["renderFeed", "renderDossierDetail", "renderRules", "loadGameDetails", "exportCsv", "buildBriefMarkdown", "observation", "snapshot_history"]:
             self.assertIn(text, js)
+        self.assertNotIn("snapshotChart", js)
+        self.assertNotIn("今日监测", html)
+        self.assertNotIn("信号监测台", html)
         self.assertNotIn("search-index.json", js)
         self.assertNotIn("decision-shell", html)
         self.assertNotIn("workbench.css", html)
@@ -121,6 +198,7 @@ class DashboardUpgradeTests(unittest.TestCase):
         self.assertNotIn("portfolio.github.io", html)
         self.assertTrue((ROOT / "GLOSSARY.md").exists())
         self.assertTrue((ROOT / "docs" / "adr" / "0002-monitor-first-operations-workbench.md").exists())
+        self.assertTrue((ROOT / "docs" / "adr" / "0003-announcement-first-competitor-workbench.md").exists())
 
 
 if __name__ == "__main__":
