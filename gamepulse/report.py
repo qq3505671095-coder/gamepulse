@@ -174,7 +174,7 @@ h1{margin:8px 0 8px;font-size:34px;line-height:1.2}
 
 def build_markdown(data: dict[str, Any]) -> str:
     lines = [
-        "# GamePulse · Steam 公开信号监测",
+        "# GamePulse · Steam 信号监测台",
         "",
         f"> 生成时间：{data['generated_at']}（UTC） · 最新官方快照：{data['stats']['latest_snapshot_date'] or '—'}",
         "",
@@ -357,9 +357,9 @@ def build_readme(data: dict[str, Any]) -> str:
     lines = [
         "# GamePulse · Steam 公开信号监测",
         "",
-        "> 当样本不足时，系统应该拒绝给出趋势结论。本项目记录 6 款 Steam 游戏的官方时间点在线、周榜与公告，并明确展示哪些问题现在还不能判断。",
+        "> 记录 6 款 Steam 游戏的官方时间点在线、周榜与公告；样本不足时只展示采集记录与观察进度，不给出趋势结论。",
         "",
-        "- 在线看板：https://qq3505671095-coder.github.io/gamepulse/",
+        "- 在线监测台：https://qq3505671095-coder.github.io/gamepulse/",
         "- 代码仓库：https://github.com/qq3505671095-coder/gamepulse",
         "- 本周周报：`reports/weekly_<ISO周>.md`（页面顶部“本周运营周报”也可打开）",
         "",
@@ -381,16 +381,17 @@ def build_readme(data: dict[str, Any]) -> str:
         "- **公告分类**：标题优先的关键词规则，分为版本更新 / 活动 / 赛事 / 补偿 / 维护 / 反作弊 / 其他，并汇总最近 30 天信号数量。",
         "- **公告前后初筛**：快照满 14 天后，对版本/活动/赛事公告比较公告前后各 3 个自然日的快照均值；未满 14 天显示“观察中”。",
         "- **运营动作映射**：达到观察门槛后，把待复查信号映射到验证动作、负责人和观察指标；观察期内不据此下结论。",
-        "- 工作区：总览 / 游戏 / 公告与方法；侧边 Explorer、真实数据搜索（游戏 / 公告 / 指标口径）、`Ctrl/Cmd+K`、数据质量检查、指标口径、周报与 Markdown 报告；移动端适配。",
+        "- 工作台：今日监测 / 游戏档案 / 公告 / 规则与数据；游戏选择、公告搜索与筛选、数据质量、指标口径、周报与 Markdown 报告；移动端适配。",
         "- SQL 指标视图与查询示例（`sql/`），`python -m gamepulse sql` 一键跑通并输出校验结果。",
         "",
-        "## 看板与报告",
+        "## 监测台与报告",
         "",
-        "![GamePulse 看板截图](docs/screenshot.png)",
+        "![GamePulse Steam 信号监测台截图](docs/screenshot.png)",
         "",
-        "- **总览**：今日观察名单（当前在线、较上次快照、观察期状态、30 天信号、官方周榜）、数据新鲜度与本周周报入口。",
-        "- **游戏**：6 款游戏的逐日官方快照曲线、SteamCharts 月度背景、观察期状态、公告前后初筛、公告分类与信号汇总。",
-        "- **公告与方法**：可按游戏/分类筛选的公告浏览器、数据质量检查、数据字典、数据来源与局限。",
+        "- **今日监测**：游戏观察带、当前游戏采集轨迹、观察期进度、近 30 天公告信号与本周简报。",
+        "- **游戏档案**：6 款游戏的当前状态、SteamCharts 12 个月背景、观察期、公告计数与官方周榜。",
+        "- **公告**：可按游戏、分类、关键词筛选的 85 条官方公告浏览器。",
+        "- **规则与数据**：数据质量、字段口径、观察规则、来源与限制。",
         "- 文字报告：`reports/latest.md`、`reports/weekly_<ISO周>.md`、`docs/report.md`。",
         "",
         "## 快速开始",
@@ -398,9 +399,9 @@ def build_readme(data: dict[str, Any]) -> str:
         "```powershell",
         "cd D:\\codex\\gamepulse",
         "py -3 -m pip install -r requirements.txt",
-        "py -3 -m gamepulse init      # 首次：导入 SteamCharts 月度历史 + 官方数据 + 看板",
-        "py -3 -m gamepulse update    # 日常：抓官方数据 + 重建看板、周报",
-        "py -3 -m gamepulse report    # 只重建看板与报告",
+        "py -3 -m gamepulse init      # 首次：导入 SteamCharts 月度历史 + 官方数据 + 监测台",
+        "py -3 -m gamepulse update    # 日常：抓官方数据 + 重建监测台、周报",
+        "py -3 -m gamepulse report    # 只重建监测台与报告",
         "py -3 -m gamepulse sql       # 运行 SQL 指标视图与校验查询",
         "py -3 -m unittest discover -s tests -v",
         "```",
@@ -413,8 +414,8 @@ def build_readme(data: dict[str, Any]) -> str:
         "├─ gamepulse/",
         "│  ├─ collect.py           # 官方 API 采集 + 公告分类规则",
         "│  ├─ analyze.py           # 观察期 7d vs 基线、事件初筛、数据质量",
-        "│  ├─ report.py            # 看板 JSON、Markdown 周报/README",
-        "│  ├─ web/                 # 静态看板模板（原生 HTML/CSS/JS）",
+        "│  ├─ report.py            # 监测台 JSON、Markdown 周报/README",
+        "│  ├─ web/                 # 监测台模板（原生 HTML/CSS/JS）",
         "│  └─ sql.py               # SQLite 指标视图与校验查询",
         "├─ sql/                    # 01_views.sql / 02_queries.sql",
         "├─ data/gamepulse.db       # SQLite（games/monthly_stats/player_snapshots/news/rankings）",
@@ -428,7 +429,7 @@ def build_readme(data: dict[str, Any]) -> str:
         f"- 当前最新快照：{s['latest_snapshot_date']}；最多累计 {s['tracked_days_max']} 天；{s['games_observing']}/{s['games']} 款游戏仍在观察期（需要 14 天）。",
         "- 当前在线是每天 08:15 的时间点快照，**不是 DAU**；不能直接和 SteamCharts 的近 30 日均值做严格同比，只作方向性参考。",
         "- 7 日均值 = 最近 7 个每日快照均值；基线 = 剔除最近 7 天后、此前最多 28 天快照均值；z = (7 日均值 − 基线) / 基线标准差；|z|≥2 标记异常波动。",
-        "- 观察期未满时，看板只展示“观察中 X/14 天”，不输出趋势或事件效应结论。",
+        "- 观察期未满时，监测台只展示“观察中 X/14 天”，不输出趋势或事件效应结论。",
         "- 周榜仅代表是否进入 Valve 官方周榜（GetMostPlayedGames），未入榜不等于热度低。",
         "- 公告分类是关键词规则（标题优先、正文前 300 字），可能有漏判/误判；公告前后初筛未控制周末与叠加活动，不是因果结论。",
         "- SteamCharts 是第三方统计，仅作历史背景。",
@@ -436,7 +437,7 @@ def build_readme(data: dict[str, Any]) -> str:
         "## 数据来源与限制",
         "",
         "- Valve Steam Web API（官方）；SteamCharts（第三方历史背景）；公开数据监测展示，不代表 Valve 官方口径。",
-        "- 完整注意事项见 `HANDOFF.md` 与看板“公告与方法”。",
+        "- 完整注意事项见 `HANDOFF.md` 与监测台“规则与数据”。",
         "",
         "---",
         "作者：林存哲 · 上海对外经贸大学 · 2026",
@@ -492,16 +493,14 @@ def write_outputs(data: dict[str, Any]) -> dict[str, str]:
     docs_assets = DOCS_DIR / "assets"
     docs_assets.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(WEB_DIR / "index.html", html_path)
-    shutil.copyfile(WEB_DIR / "assets" / "style.css", docs_assets / "style.css")
-    shutil.copyfile(WEB_DIR / "assets" / "app.js", docs_assets / "app.js")
+    shutil.copyfile(WEB_DIR / "assets" / "monitor.css", docs_assets / "monitor.css")
+    shutil.copyfile(WEB_DIR / "assets" / "monitor.js", docs_assets / "monitor.js")
     markdown_path.write_text(markdown, encoding="utf-8")
     weekly_path.write_text(weekly, encoding="utf-8")
     (DOCS_DIR / "report.md").write_text(markdown, encoding="utf-8")
     (DOCS_DIR / "weekly.md").write_text(weekly, encoding="utf-8")
     (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")
     (DOCS_DIR / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    from .search_index import write_search_index
-    write_search_index(data, DOCS_DIR)
     (Path(__file__).resolve().parent.parent / "README.md").write_text(readme, encoding="utf-8")
     return {
         "markdown": str(markdown_path),

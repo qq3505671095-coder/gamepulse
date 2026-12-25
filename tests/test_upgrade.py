@@ -104,26 +104,23 @@ class DashboardUpgradeTests(unittest.TestCase):
         checks = json.loads((ROOT / "reports" / "sql_checks.json").read_text(encoding="utf-8"))
         self.assertEqual(len(checks), 10)
 
-    def test_decision_first_dashboard_contract(self):
+    def test_monitor_workbench_contract(self):
         html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
-        css = (ROOT / "docs" / "assets" / "workbench.css").read_text(encoding="utf-8")
-        app = (ROOT / "docs" / "assets" / "app.js").read_text(encoding="utf-8")
-        self.assertIn('class="decision-shell"', html)
-        self.assertIn('id="decisionState"', html)
-        self.assertIn("assets/workbench.css", html)
-        self.assertIn("assets/workbench.js", html)
-        self.assertIn('class="wb-sidebar"', html)
-        self.assertIn(".hero, .stats, .highlights { display: none !important; }", css)
-        search = json.loads((ROOT / "docs" / "data" / "search-index.json").read_text(encoding="utf-8"))
-        self.assertGreaterEqual(search["total"], 90)
-        self.assertIn("gamepulse:game:730", {row["id"] for row in search["records"]})
-        from gamepulse.search_index import build_records
-        self.assertEqual(len(build_records(json.loads((ROOT / "docs" / "data.json").read_text(encoding="utf-8")))), search["total"])
+        js = (ROOT / "docs" / "assets" / "monitor.js").read_text(encoding="utf-8")
+        for text in ["Steam 信号监测台", "今日监测", "游戏档案", "公告", "规则与数据", "gameStrip", "snapshotChart", "newsList", "assets/monitor.css"]:
+            self.assertIn(text, html)
+        self.assertIn("assets/monitor.js", html)
+        for text in ["renderMonitor", "renderArchive", "renderNews", "renderRules", "observation", "snapshot_history"]:
+            self.assertIn(text, js)
+        self.assertNotIn("search-index.json", js)
+        self.assertNotIn("decision-shell", html)
+        self.assertNotIn("workbench.css", html)
+        self.assertNotIn("workbench.js", html)
+        self.assertNotIn("Ctrl K", html)
         self.assertNotIn("DECISION_BRIEF.md", html)
         self.assertNotIn("portfolio.github.io", html)
-        self.assertIn("尚不足以下趋势或事件结论", (ROOT / "DECISION_BRIEF.md").read_text(encoding="utf-8"))
-        self.assertIn("decisionState", app)
         self.assertTrue((ROOT / "GLOSSARY.md").exists())
+        self.assertTrue((ROOT / "docs" / "adr" / "0002-monitor-first-operations-workbench.md").exists())
 
 
 if __name__ == "__main__":

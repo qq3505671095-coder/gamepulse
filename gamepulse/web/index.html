@@ -3,165 +3,110 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GamePulse · Steam 公开信号监测</title>
-  <meta name="description" content="GamePulse：持续采集 6 款 Steam 游戏的官方在线、周榜与公告，并明确区分观察期证据与可判断信号。">
-  <meta property="og:title" content="GamePulse · Steam 公开信号监测">
-  <meta property="og:description" content="6 款游戏、每日 08:15 官方快照、公告分类与 14 天观察期规则；样本不足时明确不输出趋势结论。">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f2c4c'/%3E%3Cpath d='M8 34h12l5-12 7 24 6-18 5 8h13' stroke='%23f5b041' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/style.css">
-  <link rel="stylesheet" href="assets/workbench.css">
+  <title>GamePulse · Steam 信号监测台</title>
+  <meta name="description" content="GamePulse 监测 6 款 Steam 游戏的官方时间点在线、周榜与公告；观察期未满 14 天只记录，不判断趋势。">
+  <meta property="og:title" content="GamePulse · Steam 信号监测台">
+  <meta property="og:description" content="6 款游戏、21 条官方快照、85 条公告；观察期透明，样本不足时拒绝下趋势结论。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23132a3e'/%3E%3Cpath d='M8 34h12l5-12 7 24 6-18 5 8h13' stroke='%23e6b04c' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/monitor.css">
 </head>
-<body id="top" data-app="gamepulse">
-  <header class="topbar">
-    <div class="topbar-inner wrap">
-      <a class="brand" href="#top" aria-label="GamePulse 首页">
-        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0f2c4c"/><path d="M5 21h8l3-7 4 14 4-10 3 5h8" stroke="#f5b041" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="brand-name">GamePulse</span>
-        <span class="brand-sub">Steam 热度与版本动态雷达</span>
+<body data-view="monitor">
+  <header class="gp-header">
+    <div class="header-inner">
+      <a class="brand" href="#monitor" data-view-link="monitor" aria-label="GamePulse Steam 信号监测台">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36"><rect width="36" height="36" rx="7"/><path d="M5 21h8l3-7 4 14 4-10 3 5h7"/></svg>
+        </span>
+        <span class="brand-text"><strong>GamePulse</strong><small>Steam 信号监测台</small></span>
       </a>
-      <div class="topbar-actions">
-        <button class="cmd-trigger" type="button" aria-label="搜索项目中的真实数据"><span>搜索数据</span><kbd>Ctrl K</kbd></button>
-        <a class="gh" href="https://github.com/qq3505671095-coder/gamepulse" target="_blank" rel="noopener">GitHub ↗</a>
+      <span class="freshness-chip" id="freshnessChip">最新快照</span>
+      <div class="header-right">
+        <a class="header-link" href="weekly.md">本周监测简报</a>
+        <a class="header-link" href="https://github.com/qq3505671095-coder/gamepulse" target="_blank" rel="noopener">源代码 ↗</a>
       </div>
     </div>
   </header>
 
-  <div class="wb-shell">
-    <aside class="wb-sidebar" aria-label="分析工作区">
-      <p class="side-label">Explorer</p>
-      <nav class="nav side-nav" aria-label="主导航">
-        <button data-tab="overview" class="active">总览</button>
-        <button data-tab="games">游戏</button>
-        <button data-tab="method">公告与方法</button>
-      </nav>
-      <div class="side-context">
-        <h4>监测上下文</h4>
-        <dl>
-          <div><dt>数据源</dt><dd>Valve API</dd></div>
-          <div><dt>游戏</dt><dd>6 款</dd></div>
-          <div><dt>采集</dt><dd>每日 08:15</dd></div>
-          <div><dt>观察期</dt><dd>14 天</dd></div>
-        </dl>
-      </div>
-      <div class="side-bottom">
-        <a href="https://github.com/qq3505671095-coder/gamepulse/blob/main/docs/weekly.md" target="_blank" rel="noopener">自动周报 ↗</a>
-        <a href="https://github.com/qq3505671095-coder/gamepulse/blob/main/README.md" target="_blank" rel="noopener">方法与复现说明 ↗</a>
-      </div>
-    </aside>
+  <nav class="gp-nav" aria-label="主导航">
+    <div class="nav-inner">
+      <button type="button" class="nav-tab active" data-view="monitor">今日监测</button>
+      <button type="button" class="nav-tab" data-view="archive">游戏档案</button>
+      <button type="button" class="nav-tab" data-view="news">公告</button>
+      <button type="button" class="nav-tab" data-view="rules">规则与数据</button>
+      <span class="nav-status" id="navStatus">6 款游戏 · 观察期中</span>
+    </div>
+  </nav>
+
   <main>
-    <section class="decision-shell">
-      <div class="wrap decision">
-        <div class="decision-main">
-          <p class="decision-code">STEAM / LIVE MONITORING</p>
-          <p class="decision-source">Valve 官方 API · 每日 08:15（北京时间）· 6 款 Steam 游戏</p>
-          <h1>现在能说，游戏热度在变吗？</h1>
-          <p class="decision-answer"><span class="answer-label">当前结论</span><span id="decisionState">正在读取最新观察期状态…</span> 在累计满 14 天前，这里只记录时间点快照与公告分类，<strong>不输出涨跌、异常波动或公告事件效应</strong>。</p>
-          <div class="decision-actions">
-            <button class="btn primary" data-goto="overview">查看当前数据</button>
-            <button class="btn" data-goto="method">查看判断规则</button>
-          </div>
+    <section class="view active" id="view-monitor" data-view-panel="monitor">
+      <div class="gp-wrap">
+        <div class="page-heading">
+          <div><h1>Steam 信号监测</h1><p>记录官方时间点在线、周榜与公告。满 14 天前只展示观察进度，不把不同采集时刻的差值包装成趋势或公告效应。</p></div>
+          <span class="heading-note" id="generatedAt"></span>
         </div>
-        <aside class="decision-board">
-          <div class="board-status"><span>观察状态</span><span class="evidence-badge pending">仍在观察期</span></div>
-          <dl>
-            <div><dt>现在能做什么</dt><dd>检查数据新鲜度、采集稳定性和公告分类；把待验证问题写成明确假设。</dd></div>
-            <div><dt>现在不能做什么</dt><dd>不能把当前在线当 DAU，不能把不同采集时刻的差值包装成日环比或趋势。</dd></div>
-            <div><dt>何时可以判断</dt><dd>每款游戏累计满 14 个快照后，启用 7 日对基线、z-score 与公告前后观察。</dd></div>
-          </dl>
-        </aside>
-      </div>
-      <div class="wrap decision-metrics" aria-label="当前数据状态">
-        <div class="decision-metric"><b id="dmSnapshots">—</b><small>累计官方快照；由每日 Actions 自然补齐</small></div>
-        <div class="decision-metric"><b id="dmDays">—</b><small>单款游戏最多累计天数；满 14 天才激活趋势判断</small></div>
-        <div class="decision-metric"><b id="dmFreshness">—</b><small>最新快照日期与新鲜度</small></div>
-      </div>
-    </section>
-    <section class="hero wrap">
-      <div class="hero-copy">
-        <div class="eyebrow">Valve Official API · Daily 08:15 CST Snapshot</div>
-        <h1>6 款游戏，<br>每天 08:15 的 <em>热度体检</em>。</h1>
-        <p class="lede">官方当前在线、官方周榜、官方公告放进同一条时间线；数据没攒够 14 天就诚实写“观察中”，够了才计算 7 日均值 vs 基线、异常波动与公告前后变化。把“这周该看什么”变成可执行的运营动作。</p>
-        <div class="hero-actions">
-          <button class="btn primary" data-goto="overview">看今日观察</button>
-          <button class="btn ghost" data-goto="method">看观察规则</button>
+        <div class="monitor-strip" id="monitorStrip"></div>
+        <div class="game-strip" id="gameStrip" aria-label="游戏观察带"></div>
+        <div class="monitor-grid">
+          <section class="monitor-main">
+            <div class="panel game-current" id="gameCurrent"></div>
+            <section class="panel">
+              <div class="panel-head"><h2>采集记录</h2><span id="snapshotNote"></span></div>
+              <div class="chart-scroll" id="snapshotChart"></div>
+              <p class="panel-note" id="snapshotNoteBody"></p>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h2>最近公告</h2><button type="button" class="text-btn" id="allNewsBtn">查看全部公告 →</button></div>
+              <div id="gameNews" class="news-compact"></div>
+            </section>
+          </section>
+          <aside class="monitor-side">
+            <section class="panel observation-card" id="observationCard"></section>
+            <section class="panel" id="signalPanel"></section>
+            <section class="panel weekly-card">
+              <div class="panel-head"><h2>本周监测简报</h2><span>只记录与待观察</span></div>
+              <div class="panel-body" id="weeklySummary"></div>
+            </section>
+          </aside>
         </div>
-        <div class="hero-foot" id="heroFoot"></div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 560 440" role="img">
-          <defs>
-            <linearGradient id="gpBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123a60"/><stop offset="1" stop-color="#08192c"/></linearGradient>
-            <linearGradient id="gpLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4aa3c7"/><stop offset="1" stop-color="#f5b041"/></linearGradient>
-          </defs>
-          <rect width="560" height="440" rx="28" fill="url(#gpBg)"/>
-          <text x="20" y="330" font-family="Georgia, serif" font-style="italic" font-size="160" fill="#ffffff" opacity="0.03">PULSE</text>
-          <g stroke="#ffffff" stroke-opacity="0.08"><line x1="40" y1="120" x2="520" y2="120"/><line x1="40" y1="180" x2="520" y2="180"/><line x1="40" y1="240" x2="520" y2="240"/><line x1="40" y1="300" x2="520" y2="300"/></g>
-          <path d="M 28 232 L 120 232 L 150 210 L 176 262 L 204 150 L 232 286 L 258 222 L 290 232 L 380 232 L 410 214 L 436 252 L 462 196 L 490 236 L 534 232" fill="none" stroke="url(#gpLine)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="204" cy="150" r="7" fill="#f5b041" stroke="#fff3da" stroke-width="2"/>
-          <circle cx="204" cy="150" r="18" fill="none" stroke="#f5b041" stroke-opacity="0.35"/>
-          <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">
-            <rect x="28" y="24" width="250" height="32" rx="16" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.14"/>
-            <circle cx="46" cy="40" r="4" fill="#f5b041"/>
-            <text x="58" y="44" font-size="11.5" fill="#f4f8fc" opacity="0.9">Valve 官方 API · 每日 08:15 自动采集</text>
-            <rect x="356" y="24" width="176" height="32" rx="16" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.14"/>
-            <text x="444" y="44" font-size="11.5" fill="#f4f8fc" opacity="0.9" text-anchor="middle">6 games · daily snapshot · 14d rule</text>
-            <rect x="30" y="348" width="238" height="58" rx="14" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.12"/>
-            <text x="46" y="372" font-size="10.5" fill="#f4f8fc" opacity="0.6">官方当前在线 ≠ DAU</text>
-            <text x="46" y="393" font-size="14.5" font-weight="700" fill="#f4f8fc">时间点快照 · 只做方向参考</text>
-            <rect x="286" y="348" width="246" height="58" rx="14" fill="#f5b041" fill-opacity="0.95"/>
-            <text x="302" y="372" font-size="10.5" fill="#2a1c05" opacity="0.72">观察期规则</text>
-            <text x="302" y="393" font-size="14" font-weight="700" fill="#2a1c05">累计 14 天再算 7 日 vs 基线</text>
-          </g>
-        </svg>
       </div>
     </section>
 
-    <section class="stats wrap" id="statStrip" aria-label="核心指标"></section>
-
-    <section class="wb-explorer wrap" id="wbExplorer" aria-label="搜索项目数据"></section>
-    <section class="workspace wrap" id="workspace">
-      <div class="section-head">
-        <div><div class="eyebrow" id="paneKicker">WORKSPACE</div><h2 id="paneTitle">今日观察</h2></div>
-        <div class="pane-hint" id="paneHint">数据新鲜度、观察期状态与公告信号。</div>
-      </div>
-
-      <div class="pane active" id="pane-overview">
-        <div class="two-col">
-          <div class="card"><div class="card-title"><h3>今日观察名单</h3><span class="sub">按当前在线排序 · 点击游戏查看详情</span></div><div id="watchTable"></div></div>
-          <div class="card"><div class="card-title"><h3>数据新鲜度与公告信号</h3><span class="sub">截至最新快照</span></div><div id="freshness" class="pill-set"></div><div id="signalSummary" style="margin-top:12px"></div><div id="weeklyLink" style="margin-top:10px"></div></div>
+    <section class="view" id="view-archive" data-view-panel="archive" hidden>
+      <div class="gp-wrap">
+        <div class="page-heading"><div><h1>游戏档案</h1><p>6 款游戏的当前采集状态、SteamCharts 月度背景与公告信号计数。点击行切换档案。</p></div></div>
+        <section class="panel"><div class="table-scroll" id="archiveTable"></div></section>
+        <div class="archive-grid">
+          <section class="panel"><div class="panel-head"><h2>12 个月背景</h2><span id="monthlyNote"></span></div><div class="chart-scroll" id="monthlyChart"></div></section>
+          <section class="panel"><div class="panel-head"><h2>当前游戏档案</h2><span id="archiveSelected"></span></div><div class="panel-body" id="archiveDetail"></div></section>
         </div>
-        <div class="card"><div class="card-title"><h3>运营动作：信号 → 动作 → 负责人 → 观察指标</h3><span class="sub">不是“看见涨跌就下结论”</span></div><div id="actionCards" class="action-grid"></div></div>
       </div>
+    </section>
 
-      <div class="pane" id="pane-games">
-        <div class="game-tabs" id="gameTabs"></div>
-        <div id="gameDetail"></div>
-        <div class="card"><div class="card-title"><h3>全部游戏对比</h3><span class="sub">当前在线 / 较上次 / 近 30 日均值 / 快照天数</span></div><div id="compareTable"></div></div>
+    <section class="view" id="view-news" data-view-panel="news" hidden>
+      <div class="gp-wrap">
+        <div class="page-heading"><div><h1>公告</h1><p>按游戏、主题分类和关键词检索官方公告。公告分类是标题优先的关键词规则，不是事件效应。</p></div></div>
+        <div class="news-toolbar">
+          <label class="search-field">搜索<input id="newsSearch" type="search" placeholder="标题、作者、摘要" autocomplete="off"></label>
+          <label>游戏<select id="newsGame"></select></label>
+          <label>分类<select id="newsCategory"></select></label>
+          <output id="newsCount"></output>
+        </div>
+        <div class="news-list" id="newsList"></div>
+        <button type="button" class="load-more" id="newsMore" hidden>加载更多</button>
       </div>
+    </section>
 
-      <div class="pane" id="pane-method">
-        <div class="two-col">
-          <div class="card"><div class="card-title"><h3>数据质量检查</h3><span class="sub">每次报告自动复跑</span></div><div id="dqCard"></div></div>
-          <div class="card"><div class="card-title"><h3>指标口径（数据字典）</h3><span class="sub">读数字前先读这里</span></div><div id="dictCard"></div></div>
-        </div>
-        <div class="card">
-          <div class="card-title"><h3>公告分类浏览</h3><span class="sub">标题优先的关键词规则 · 最近 30 天信号汇总</span></div>
-          <div class="controls"><label class="control">游戏 <select id="newsGame"></select></label><label class="control">分类 <select id="newsCat"></select></label><span class="small-note" id="newsCount"></span></div>
-          <div id="newsExplorer"></div>
-        </div>
-        <div class="card"><div class="card-title"><h3>数据来源、方法与局限</h3><span class="sub">诚实说明边界</span></div><div id="limitsCard"></div></div>
-      </div>
+    <section class="view" id="view-rules" data-view-panel="rules" hidden>
+      <div class="gp-wrap" id="rulesContent"></div>
     </section>
   </main>
-  </div>
 
-  <footer>
-    <div class="foot wrap">
-      <div>GamePulse · 数据：Valve Steam Web API（官方）+ SteamCharts（第三方历史背景）· 公开数据监测展示</div>
-      <div><a href="https://github.com/qq3505671095-coder/gamepulse" target="_blank" rel="noopener">源代码与复现说明 ↗</a> &nbsp;·&nbsp; 林存哲 · 2026</div>
-    </div>
+  <footer class="gp-footer">
+    <div>GamePulse · 数据：Valve Steam Web API（官方）· SteamCharts（第三方历史背景）· 公开信号监测，非 Valve 官方口径</div>
+    <a href="https://github.com/qq3505671095-coder/gamepulse/blob/main/README.md" target="_blank" rel="noopener">复现说明 ↗</a>
   </footer>
-  <script src="assets/app.js"></script>
-  <script src="assets/workbench.js"></script>
+
+  <div id="tooltip" class="tooltip" role="tooltip" aria-hidden="true"></div>
+  <script src="assets/monitor.js"></script>
 </body>
 </html>
