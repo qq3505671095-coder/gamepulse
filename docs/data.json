@@ -1,6 +1,6 @@
 {
   "title": "GamePulse · Steam 竞品运营动态台",
-  "generated_at": "2026-12-26T05:52:57+00:00",
+  "generated_at": "2026-12-26T06:15:18+00:00",
   "games": [
     {
       "app_id": 730,
@@ -148,7 +148,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1852363463726825",
@@ -162,7 +164,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "Major"
         },
         {
           "gid": "1851729137123967",
@@ -176,7 +180,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Major"
         },
         {
           "gid": "1851095567592272",
@@ -190,7 +196,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Major"
         },
         {
           "gid": "1849827110444052",
@@ -204,7 +212,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1849827110426557",
@@ -218,7 +228,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1849827110421976",
@@ -232,7 +244,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1849827110421973",
@@ -246,7 +260,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1849192144180746",
@@ -260,7 +276,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1848557880481353",
@@ -274,7 +292,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1847920302232686",
@@ -288,7 +308,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1847286114034398",
@@ -302,7 +324,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1846651706675829",
@@ -316,7 +340,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1846018067931597",
@@ -330,7 +356,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1845383656394875",
@@ -344,7 +372,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1845383656387875",
@@ -358,7 +388,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1845383656379136",
@@ -372,7 +404,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1844751498232642",
@@ -386,7 +420,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1844751498226015",
@@ -400,7 +436,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1844751498222773",
@@ -414,7 +452,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         }
       ],
       "update_news_30d": 4,
@@ -688,7 +728,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Sale"
         },
         {
           "gid": "1852363463725892",
@@ -703,7 +745,9 @@
           "tags": [
             "反作弊",
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Anti-Cheat"
         },
         {
           "gid": "1852363463723110",
@@ -717,7 +761,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1851729137130705",
@@ -731,7 +777,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1851729137130380",
@@ -745,7 +793,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1851729137116747",
@@ -759,7 +809,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1851729137111927",
@@ -773,7 +825,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1851095567593082",
@@ -787,7 +841,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Event"
         },
         {
           "gid": "1851095567588736",
@@ -801,7 +857,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "holiday"
         },
         {
           "gid": "1851095567573739",
@@ -815,7 +873,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Event"
         },
         {
           "gid": "1850460853004646",
@@ -827,7 +887,9 @@
           "summary": "📋TESTING:Our upcoming matchmaking test will merge regions for Wildcard and Mixtape matches for players in Brazil (into US Central) and Australia (into Southeast Asia). The goal for these tests is to reduce matchmaking queue times and tighten skill bands while maintaining reasonab",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1850460852987287",
@@ -841,7 +903,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1850460852982409",
@@ -855,7 +919,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1849827110447315",
@@ -869,7 +935,9 @@
           "category": "反作弊",
           "tags": [
             "反作弊"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Anti-Cheat"
         },
         {
           "gid": "1849827110447151",
@@ -881,7 +949,9 @@
           "summary": "Hey, r/ApexLegends!We’ll be answering as many questions as possible about Weapon and Legends Balance this Wednesday, November 25th, 2026, from 10 am PT to 12pm PT.Drop your questions below ahead of our AMA and tune back for replies when we go live. As always, feedback is also wel",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1849827110430249",
@@ -896,7 +966,9 @@
           "tags": [
             "反作弊",
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Anti-Cheat"
         },
         {
           "gid": "1849827110426441",
@@ -910,7 +982,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1849458702695438",
@@ -924,7 +998,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1849192144184669",
@@ -938,7 +1014,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1849192144184215",
@@ -953,7 +1031,9 @@
           "tags": [
             "反作弊",
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Anti-Cheat"
         }
       ],
       "update_news_30d": 9,
@@ -1233,7 +1313,9 @@
           "category": "反作弊",
           "tags": [
             "反作弊"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Bans"
         },
         {
           "gid": "1852363463723369",
@@ -1247,7 +1329,9 @@
           "category": "反作弊",
           "tags": [
             "反作弊"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Bans"
         },
         {
           "gid": "1851729137125385",
@@ -1261,7 +1345,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Esports"
         },
         {
           "gid": "1851729137123532",
@@ -1275,7 +1361,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "Esports"
         },
         {
           "gid": "1851729137119819",
@@ -1289,7 +1377,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "Esports"
         },
         {
           "gid": "1851729137109291",
@@ -1303,7 +1393,9 @@
           "category": "反作弊",
           "tags": [
             "反作弊"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Bans"
         },
         {
           "gid": "1851095567588005",
@@ -1317,7 +1409,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "Esports"
         },
         {
           "gid": "1851095567583956",
@@ -1331,7 +1425,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "Championship"
         },
         {
           "gid": "1851095567580985",
@@ -1345,7 +1441,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "Championship"
         },
         {
           "gid": "1851095567575024",
@@ -1359,7 +1457,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "Championship"
         },
         {
           "gid": "1851095567570472",
@@ -1373,7 +1473,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "Championship"
         },
         {
           "gid": "1851095567567499",
@@ -1387,7 +1489,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "Championship"
         },
         {
           "gid": "1851095567567218",
@@ -1401,7 +1505,9 @@
           "category": "反作弊",
           "tags": [
             "反作弊"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Bans"
         },
         {
           "gid": "1851095567566955",
@@ -1413,7 +1519,9 @@
           "summary": "Read the full announcement here!",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1850460853004513",
@@ -1425,7 +1533,9 @@
           "summary": "The next edition of PUBG Saturday Custom Games is happening this Saturday, December 5th at 20:00 CET, bringing the community together once again for custom matches, creator co-streams, and G-Coin giveaways.Tune in live on Twitch: Join the games, squad up with the community, and f",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1850460853002006",
@@ -1439,7 +1549,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1850460853002005",
@@ -1453,7 +1565,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1850460853002003",
@@ -1467,7 +1581,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1850460853001868",
@@ -1479,7 +1595,9 @@
           "summary": "Read the full announcement here!",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1850460853000827",
@@ -1493,7 +1611,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "Championship"
         }
       ],
       "update_news_30d": 12,
@@ -1767,7 +1887,9 @@
           "summary": "TACHANKA SUITS UP FOR HELL The Tachanka Doom Elite Set has arrived in Rainbow Six Siege. Inspired by one of gaming's most legendary warriors, this Elite Set reimagines Tachanka as the Doom Slayer, bringing his unmistakable armor and relentless presence to the battlefield. Whether",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1852363463731347",
@@ -1781,7 +1903,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "holiday"
         },
         {
           "gid": "1851729137133800",
@@ -1793,7 +1917,9 @@
           "summary": "FREEZE FOR ALL RETURNS Freeze For All is back, bringing players into an intense 8-player free-for-all set in the frozen Arctic Workshop. Fight for survival against every opponent, collect Frozen Souls to gain the upper hand, and secure powerful Golden Weapons to dominate the comp",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851095567572088",
@@ -1807,7 +1933,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "season"
         },
         {
           "gid": "1850460853004016",
@@ -1821,7 +1949,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "season"
         },
         {
           "gid": "1849458702694565",
@@ -1835,7 +1965,9 @@
           "category": "反作弊",
           "tags": [
             "反作弊"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "BANS"
         },
         {
           "gid": "1849458702686619",
@@ -1849,7 +1981,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1848664643355550",
@@ -1863,7 +1997,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Season"
         },
         {
           "gid": "1847920302249111",
@@ -1875,7 +2011,9 @@
           "summary": "Rainbow Six Siege Community Checkpoint Recap: Balancing, Testing Grounds, Hostage and more.It’s been a big year for Rainbow Siege, most recently with the introduction of Operation Split Fire and Noor, its new Operator, the introduction of the Legend Division, a 3v3 Arcade Mode, a",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1847286114049337",
@@ -1889,7 +2027,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Major"
         },
         {
           "gid": "1846651706677729",
@@ -1904,7 +2044,9 @@
           "tags": [
             "版本更新",
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "UPDATE"
         },
         {
           "gid": "1846651706677678",
@@ -1919,7 +2061,9 @@
           "tags": [
             "版本更新",
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "PATCH"
         },
         {
           "gid": "1846651706674567",
@@ -1931,7 +2075,9 @@
           "summary": "DOKTOR'S CURSE RETURNS Doktor's Curse is back from October 15 to November 2, bringing one of Rainbow Six Siege's most beloved limited-time events back to the spotlight. Step into Doktor's twisted laboratory and choose your side in the iconic Hide & Seek game mode. Hunt down your",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1844751498218701",
@@ -1945,7 +2091,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "event"
         },
         {
           "gid": "1844751498217908",
@@ -1959,7 +2107,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "PATCH"
         },
         {
           "gid": "1844115010492911",
@@ -1973,7 +2123,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Sale"
         },
         {
           "gid": "1842846814455551",
@@ -1985,7 +2137,9 @@
           "summary": "A Fresh Way to Play Siege Available from September 8 to September 21, the new 3v3 Arcade limited-time mode introduces a faster and more accessible way to experience Rainbow Six Siege. Built around smaller teams and shorter matches, 3v3 Arcade delivers quick action while preservin",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1842846814440239",
@@ -1997,7 +2151,9 @@
           "summary": "Join us for a replay of the Rainbow Six Siege Community Checkpoint. Recorded LIVE on Day 4 of Gamescom 2026.",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1842212951313816",
@@ -2011,7 +2167,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "PATCH"
         },
         {
           "gid": "1842212951313694",
@@ -2025,7 +2183,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "Season"
         }
       ],
       "update_news_30d": 4,
@@ -2288,7 +2448,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Season"
         },
         {
           "gid": "1852363463733773",
@@ -2300,7 +2462,9 @@
           "summary": "Happy December, Helldivers - we hope you’ve been enjoying Wings of Annihilation! Last month we shared an early look at the changes being made to address Stratagem bouncing and Hellpod steering. The team has been eager to share more insight into the challenges involved and how we’",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851729137133407",
@@ -2312,7 +2476,9 @@
           "summary": "Attention, all sectors! It’s time to do your part for Super Earth! The Cyborg Legion has set its sights on Emeria and the Helldivers are tasked with holding the line. But we need your help. All citizens of Super Earth and galactic colonies must band together to keep alight the Fl",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851729137114402",
@@ -2324,7 +2490,9 @@
           "summary": "Release Captain Morris here to report that Managed Democracy is tenuously restored on Marfark but our megacities on Vernen Wells and Bekvam III still burn! Citizens under siege by the Automaton armada call for the Helldivers, will you answer? 🔧 Fixes Crash FixesFixed a crash that",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851095567591192",
@@ -2339,7 +2507,9 @@
           "tags": [
             "赛事",
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Major"
         },
         {
           "gid": "1851095567590636",
@@ -2351,7 +2521,9 @@
           "summary": "🌍 Overview Calling all Super Destroyers! This is Release Captain Morris - there’s no time to waste! Your latest orders from Super Earth High Command are being broadcast on the emergency band to all corners of the Galactic Map. They’re coming! Look to the skies, Helldivers! *** IN",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1850460853003629",
@@ -2363,7 +2535,9 @@
           "summary": "Introducing the Essential Warbond Helldivers, this Warbond looks a little different than you have seen before. We wanted to explore a highly focused, compact, just-as-bombastic selection of weapons, armor, and items wrapped up to unlock across two pages rather than three. And we’",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1849192144178073",
@@ -2377,7 +2551,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "hotfix"
         },
         {
           "gid": "1848664643360280",
@@ -2391,7 +2567,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1847920302251987",
@@ -2403,7 +2581,9 @@
           "summary": "Attention, Helldivers. The Ministry of Truth confirms that a new Terminid strain is skittering across the front lines. Designated the Noxious strain, these menaces are fast, venomous, and fundamentally opposed to Managed Democracy.Worse still, the bugs have been digging. Terminid",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1847920302234123",
@@ -2415,7 +2595,9 @@
           "summary": "*** INCOMING TRANSMISSION FROM SUPER EARTH HIGH COMMAND ***StratagemsAMW-20 APEXProblem we want to solve:Demolition strength was too low resulting in being unable to destroy things that weapons in the same category could (Anti Material Rifle and Autocannon)Its Caliber was too hig",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1847286114032347",
@@ -2429,7 +2611,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "hotfix"
         },
         {
           "gid": "1846651706694344",
@@ -2443,7 +2627,9 @@
           "category": "反作弊",
           "tags": [
             "反作弊"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "Anti-Cheat"
         },
         {
           "gid": "1846651706693839",
@@ -2457,7 +2643,9 @@
           "category": "反作弊",
           "tags": [
             "反作弊"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "anti-cheat"
         },
         {
           "gid": "1846018067943957",
@@ -2469,7 +2657,9 @@
           "summary": "Picture this: A chilly autumn breeze ripples through the forest as a battalion of Automatons amble towards an outpost. They move together like cogs in a larger wheel, chanting in their electric tongues as they march, when a peal of thunder breaks their mechanical trance.But it’s",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1845383656392989",
@@ -2483,7 +2673,9 @@
           "category": "维护",
           "tags": [
             "维护"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Maintenance"
         },
         {
           "gid": "1844751498224310",
@@ -2495,7 +2687,9 @@
           "summary": "From the desk of our Creative Director, Mikael ErikssonHelldivers,The Void has been pierced and the Illuminate's latest shenanigans have been decisively dealt with! Well done! The Devoid of Liberty launch has run its course and history has been written. Before we dive into whatev",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1844751498220713",
@@ -2509,7 +2703,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "Hotfix"
         },
         {
           "gid": "1844115010503588",
@@ -2521,7 +2717,9 @@
           "summary": "*** INCOMING TRANSMISSION FROM SUPER EARTH HIGH COMMAND *** 🤝 Community Feedback Changes Enemies will no longer target unoccupied vehicles The career stats now correctly tracks kills from mines, vehicles, drones and backpacks Players can no longer get stuck in a state where they",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1843481262704549",
@@ -2533,7 +2731,9 @@
           "summary": "Official transmission: Super Earth High Command.FAO: All active units and potential new recruits.Helldivers, the quickest route from tyranny to Liberty is one straight line of righteous operational advancement.And today you have been granted clearance to forge a path clean throug",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         }
       ],
       "update_news_30d": 3,
@@ -2797,7 +2997,9 @@
           "summary": "Her whole life, everyone's told Bex (junior witch second class) not to summon Bogg Shuggoth (the World Devourer) into our world, even though he always seemed really nice when he whispered to her in the dark to summon him into our world. Well, it turns out Bex was right and everyo",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851095567589435",
@@ -2811,7 +3013,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1851095567570780",
@@ -2823,7 +3027,9 @@
           "summary": "You've all waited patiently -- most of you, anyway, not you, yes you, we see you, stop fidgeting -- and now you can finally stop all that patient waiting and begin the considerably less pleasant business of QUESTIONING YOUR OWN SANITY. Are you going mad? Or was it all a dream? Bu",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1850460852979142",
@@ -2837,7 +3043,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1849827110425804",
@@ -2851,7 +3059,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1846018067924633",
@@ -2863,7 +3073,9 @@
           "summary": "Some time ago, a time now none of us can quite recall, we began to set our minds on matters of the monstrous. Our work has always concerned itself with the manufacture of frightening things, so there was no reason at that time for alarm.Until we began to fill a new treasure chest",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1843481262705400",
@@ -2877,7 +3089,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1842212951298513",
@@ -2889,7 +3103,9 @@
           "summary": "Congratulations to Team Spirit, Grand Champions at The International 2026. After enduring a challenging year, Team Spirit regained their ultimate form just in time to take a five-game Grand Finals slugfest and claim the Aegis of Champions in Shanghai.Spirit's Group Stage started",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1841579228661427",
@@ -2903,7 +3119,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Event"
         },
         {
           "gid": "1840944183772671",
@@ -2915,7 +3133,9 @@
           "summary": "It's the final countdown: Players and talent have landed, and all of the pieces are falling into place to make Shanghai the center of the Dota universe for the next two weeks. It's time to finish crafting your fantasy rosters, lock in your first round of predictions, and get read",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1839676055886687",
@@ -2929,7 +3149,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1839676055886685",
@@ -2941,7 +3163,9 @@
           "summary": "Nearly a year has passed since Team Falcons hoisted the Aegis of Champions as the final team standing in Hamburg. But that was last year's story, and the time has come to turn our thoughts to Shanghai and the crop of competitors who vie to write the tale of this year. All of thei",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1836506165566626",
@@ -2955,7 +3179,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1836506165551627",
@@ -2967,7 +3193,9 @@
           "summary": "Don't you hate it when you wake up in a prison car with no memory of how you got there and, worse, no way to escape, only to discover you've been captured by an evil puppet-man as part of some dark bargain with an ancient world-conquering evil? We've all been there. We're pulling",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1834602721189111",
@@ -2981,7 +3209,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1833334318578495",
@@ -2993,7 +3223,9 @@
           "summary": "In just a few short months, the finest Dota teams in the world will gather in Shanghai to battle for the Aegis of Champions in front of thousands of cheering fans. We've announced the official team invitations, and now we'd like to extend one to you. If you want to be one of thos",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1833334318578465",
@@ -3005,7 +3237,9 @@
           "summary": "Throughout the year, Dota teams around the world battle to prove themselves worthy of direct invitation to The International — and a chance to compete for the Aegis of Champions on the world's biggest stage. Teams that secure invites can begin to focus on their final preparations",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1832065502810383",
@@ -3019,7 +3253,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1831432155578766",
@@ -3031,7 +3267,9 @@
           "summary": "The International is getting closer. After many years, Dota's ultimate proving ground is returning to China and returning to August, which is now just a few short months away. In preparation, we've updated the registration process for any teams interested in participating in The",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1828894815568310",
@@ -3045,7 +3283,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         }
       ],
       "update_news_30d": 1,
@@ -3318,7 +3558,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1852363463728175",
@@ -3332,7 +3574,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1851729137113923",
@@ -3346,7 +3590,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Season"
         },
         {
           "gid": "1851729137113922",
@@ -3361,7 +3607,9 @@
           "tags": [
             "版本更新",
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1851729137113921",
@@ -3373,7 +3621,9 @@
           "summary": "ADJUSTMENTSA new wave of adjustments is on the way! Captain America is throwing harder shields and recovering his barrier faster, Deadpool is leveling up quicker across all three roles, Black Cat is getting a discount on her Fortune-powered treasures, and Cloak & Dagger are bring",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851095567572007",
@@ -3387,7 +3637,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1850460852984843",
@@ -3401,7 +3653,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1849827110427665",
@@ -3415,7 +3669,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1849192144182227",
@@ -3430,7 +3686,9 @@
           "tags": [
             "版本更新",
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1849192144182226",
@@ -3444,7 +3702,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Season"
         },
         {
           "gid": "1849192144182225",
@@ -3458,7 +3718,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "patch"
         },
         {
           "gid": "1848664643340504",
@@ -3470,7 +3732,9 @@
           "summary": "Featuring fan-favorite Marvel Rivals heroes across a colorful lineup of gum and mints, the limited-edition collection brings a new way for players to get lost in the game.RE-SPAWN by Razer announced its new Marvel Rivals limited-edition collection, bringing together gaming, flavo",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1848664643340420",
@@ -3484,7 +3748,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1848664643340419",
@@ -3496,7 +3762,9 @@
           "summary": "Greeting Rivals!Last time, we checked out how hero concepts, costumes, and animations get made. Today, we're taking a look at the bigger picture - the actual world our heroes live in!A hero is more than just their look. The maps they fight on, the stories they carry, and how all",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1847920302234131",
@@ -3510,7 +3778,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1847286114035848",
@@ -3522,7 +3792,9 @@
           "summary": "Greeting Rivals!Art Vision Vol. 06 Part 2 has sketched its way into reality! Tune in now to discover a behind-the-scenes look at how our talented roster of artists bring their dedication and passion to life. From ability designs to themed costumes and more, find out what inspires",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1847286114031572",
@@ -3536,7 +3808,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1846651706678168",
@@ -3548,7 +3822,9 @@
           "summary": "Greeting Rivals!It's time to check in with the Marvel Rivals art team: Art Vision Vol. 06 is here!Tune in to see what our team has been up to lately, as our talented roster of artists keeps you up to date on everything going on behind the scenes! From hero to costume designs, we'",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1846651706676631",
@@ -3562,7 +3838,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1846018067929021",
@@ -3576,7 +3854,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Season"
         }
       ],
       "update_news_30d": 6,
@@ -3836,7 +4116,9 @@
           "category": "反作弊",
           "tags": [
             "反作弊"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Banned"
         },
         {
           "gid": "1852363463746098",
@@ -3850,7 +4132,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1852363463740843",
@@ -3862,7 +4146,9 @@
           "summary": "Here's everything you need to know about Naraka Fest 2026 — the key announcements at a glance. Let's take a look!CUSTOM PRIZE POOL & PLAY TO LEVEL UPEvery peak has its master. At this year's \\, pledge allegiance to one and fight for their School.This year, use \\ to open \\. You pi",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851729137133184",
@@ -3876,7 +4162,9 @@
           "category": "反作弊",
           "tags": [
             "反作弊"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Banned"
         },
         {
           "gid": "1851095567591250",
@@ -3890,7 +4178,9 @@
           "category": "反作弊",
           "tags": [
             "反作弊"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Banned"
         },
         {
           "gid": "1851095567568970",
@@ -3904,7 +4194,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1850460853002899",
@@ -3918,7 +4210,9 @@
           "category": "反作弊",
           "tags": [
             "反作弊"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Banned"
         },
         {
           "gid": "1849827110446054",
@@ -3932,7 +4226,9 @@
           "category": "反作弊",
           "tags": [
             "反作弊"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Banned"
         },
         {
           "gid": "1849827110438887",
@@ -3946,7 +4242,9 @@
           "category": "维护",
           "tags": [
             "维护"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Maintenance"
         },
         {
           "gid": "1849827110424239",
@@ -3960,7 +4258,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1849458702692939",
@@ -3974,7 +4274,9 @@
           "category": "反作弊",
           "tags": [
             "反作弊"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Banned"
         },
         {
           "gid": "1848664643359279",
@@ -3988,7 +4290,9 @@
           "category": "反作弊",
           "tags": [
             "反作弊"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Banned"
         },
         {
           "gid": "1848557880479637",
@@ -4002,7 +4306,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1847920302252036",
@@ -4016,7 +4322,9 @@
           "category": "反作弊",
           "tags": [
             "反作弊"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Banned"
         },
         {
           "gid": "1847286114049406",
@@ -4030,7 +4338,9 @@
           "category": "反作弊",
           "tags": [
             "反作弊"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Banned"
         },
         {
           "gid": "1847286114029068",
@@ -4044,7 +4354,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1846651706695473",
@@ -4058,7 +4370,9 @@
           "category": "反作弊",
           "tags": [
             "反作弊"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Banned"
         },
         {
           "gid": "1846018067943855",
@@ -4072,7 +4386,9 @@
           "category": "反作弊",
           "tags": [
             "反作弊"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Banned"
         },
         {
           "gid": "1846018067929989",
@@ -4086,7 +4402,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1845383656376400",
@@ -4100,7 +4418,9 @@
           "category": "反作弊",
           "tags": [
             "反作弊"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Banned"
         }
       ],
       "update_news_30d": 3,
@@ -4364,7 +4684,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1851729137134348",
@@ -4378,7 +4700,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Season"
         },
         {
           "gid": "1844751498216898",
@@ -4392,7 +4716,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1844115010495663",
@@ -4406,7 +4732,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Season"
         },
         {
           "gid": "1842846814440827",
@@ -4420,7 +4748,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Championship"
         },
         {
           "gid": "1840310314337696",
@@ -4434,7 +4764,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1840310314337668",
@@ -4448,7 +4780,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Season"
         },
         {
           "gid": "1827626365758252",
@@ -4460,7 +4794,9 @@
           "summary": "What is Bracket Rivalry?Pick your side and compete. Bracket Rivalry tips off with eight creator duos entering a single-elimination showdown, all chasing the same goal: win their matchup, advance to the next round, and prove they belong at the top.Swing by the Shop to claim a free",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1826992588590467",
@@ -4475,7 +4811,9 @@
           "tags": [
             "版本更新",
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1826992588588691",
@@ -4489,7 +4827,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1826362059925057",
@@ -4503,7 +4843,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Season"
         },
         {
           "gid": "1825093633183030",
@@ -4517,7 +4859,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Major"
         },
         {
           "gid": "1823825466500239",
@@ -4531,7 +4875,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "Season"
         },
         {
           "gid": "1822556746160489",
@@ -4545,7 +4891,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1822556746157249",
@@ -4557,7 +4905,9 @@
           "summary": "The gang’s all here. Cartman, Stan, Kyle, Kenny, and Butters have driven all the way from South Park, Colorado, to the arena. From January 22 at 4 PM PT to February 5 at 4 PM PT, complete Challenges in Cartman’s Crash Out to unlock their Toppers and an animated Cheesy Poofs Octan",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1819386365090637",
@@ -4569,7 +4919,9 @@
           "summary": "Rocket League’s Frosty Fest 2025 runs from December 18 at 4 PM PT to January 7 at 4 PM PT! When you log in, you’ll be placed in one of the four Harry Potter Hogwarts houses for the Hogwarts House Rivalry and receive that house’s Player Title. Play matches and collect wins to help",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1818752592121426",
@@ -4584,7 +4936,9 @@
           "tags": [
             "版本更新",
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1818752592119421",
@@ -4598,7 +4952,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1818118366176900",
@@ -4612,7 +4968,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Season"
         },
         {
           "gid": "1818118366170770",
@@ -4626,7 +4984,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Season"
         }
       ],
       "update_news_30d": 2,
@@ -4886,7 +5246,9 @@
           "tags": [
             "版本更新",
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1849827110424333",
@@ -4901,7 +5263,9 @@
           "tags": [
             "赛事",
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Tournament"
         },
         {
           "gid": "1849458702686805",
@@ -4915,7 +5279,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Event"
         },
         {
           "gid": "1849458702686795",
@@ -4929,7 +5295,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "Tournament"
         },
         {
           "gid": "1849458702686742",
@@ -4943,7 +5311,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Tournament"
         },
         {
           "gid": "1849458702684349",
@@ -4957,7 +5327,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1846651706681642",
@@ -4972,7 +5344,9 @@
           "tags": [
             "反作弊",
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Anti-Cheat"
         },
         {
           "gid": "1846651706672605",
@@ -4987,7 +5361,9 @@
           "tags": [
             "版本更新",
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1846018067941916",
@@ -5001,7 +5377,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "Championship"
         },
         {
           "gid": "1846018067934129",
@@ -5013,7 +5391,9 @@
           "summary": "Never tasting defeat. Always thirsting for blood. Teros’ wandering reign of power fell upon everyone that stood against him. On October 14, he achieves his final form. Ascended Teros comes with:2 Animated Weapon SkinsCustom Dash and Jump EffectsImmolation - Trail EffectThe Triumv",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1845383656397136",
@@ -5025,7 +5405,9 @@
           "summary": "In accordance with updated age rating requirements, after October 14, Mallhalla Chests will no longer be available for purchase in some countries. This will not affect previously purchased Chest Skins; those items will remain in players’ Inventories. From October 7th, until Octob",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1845383656378485",
@@ -5039,7 +5421,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Championship"
         },
         {
           "gid": "1844751498227589",
@@ -5053,7 +5437,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Championship"
         },
         {
           "gid": "1844115010495627",
@@ -5067,7 +5453,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Championship"
         },
         {
           "gid": "1843481262705379",
@@ -5082,7 +5470,9 @@
           "tags": [
             "版本更新",
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1842846814456650",
@@ -5096,7 +5486,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "BATTLE PASS"
         },
         {
           "gid": "1842212951304949",
@@ -5110,7 +5502,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Championship"
         },
         {
           "gid": "1841579228672117",
@@ -5124,7 +5518,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Tournament"
         },
         {
           "gid": "1840944183789510",
@@ -5138,7 +5534,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1840310314342402",
@@ -5150,7 +5548,9 @@
           "summary": "Another month, another incredible batch of community art! If you're posting Brawlhalla fan art remember to use #BrawlhallaArt and/or tag us @Brawlhalla so we can find it 😄@Zustos_ has continued his Draw Every Legend project. It's looking FANTASTIC!@bubu_bug Aurus eats a pomegrana",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         }
       ],
       "update_news_30d": 1,
@@ -5412,7 +5812,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Holiday"
         },
         {
           "gid": "1852363463752582",
@@ -5426,7 +5828,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "New Year"
         },
         {
           "gid": "1852363463739317",
@@ -5440,7 +5844,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1852363463725444",
@@ -5452,7 +5858,9 @@
           "summary": "Journey to Tau in style with an all-new collection of Community-made Customizations! TennoGen Tau is now available on all platforms, showcasing the extraordinary talent of our Community through striking new designs for your Warframes, Weapons and more. This all-new release includ",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851729137134552",
@@ -5466,7 +5874,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1851729137130681",
@@ -5478,7 +5888,9 @@
           "summary": "Between the rain-slick streets of Fornax and the battle-scarred wastelands of Perita, there's no shortage of threats waiting for you in Tau, Tenno. Make sure you have all the equipment you need to take on this new system with a suite of fresh bundles to reinforce your Arsenal! Le",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851729137111825",
@@ -5490,7 +5902,9 @@
           "summary": "Take advantage of instant access and acquire the Prime items you want by selecting from the Weapons, Prime, Complete and Accessories Packs, depending on your platform and preferences. You can also earn Kullervo Prime and his signature Prime Weapons in-game by collecting and crack",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851729137111087",
@@ -5504,7 +5918,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1851095567579290",
@@ -5518,7 +5934,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1850460853004828",
@@ -5532,7 +5950,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "holiday"
         },
         {
           "gid": "1850460853004082",
@@ -5546,7 +5966,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Sale"
         },
         {
           "gid": "1850460853000739",
@@ -5558,7 +5980,9 @@
           "summary": "Warframe: Tau is coming December 9, and we had plenty to show during our final Devstream of 2026. The team went further into Fornax and Perita than ever before, offering a closer look at its hubs and Missions, including Bounties and completely new experiences exclusive to the Tau",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1850460852991326",
@@ -5570,7 +5994,9 @@
           "summary": "A new era of Warframe begins December 9! After 13 years of exploring the Origin System, it’s time to venture into an entirely new star chart when Warframe: Tau launches on all platforms! Explore the mafia-riddled metropolis of Fornax and the badlands of Perita, take on new Missio",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1850460852991086",
@@ -5582,7 +6008,9 @@
           "summary": "Kullervo transcends his perpetual prison to join the ranks of Prime Access on December 9 alongside the release of Warframe: Tau. Embellished with the gladiatorial trappings of a preeminent praetorian, he seeks his redemption armed with potent Prime Weapons and exclusive Prime Acc",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1850460852986903",
@@ -5594,7 +6022,9 @@
           "summary": "Prime and Hydroid Prime, along with their signature Prime Weapons and Prime Accessories, are available together for the first time ever. Sevagoth Prime The Void's perilous tempests require a formidable helmsman to navigate — a role that Sevagoth Prime ceaselessly endures. Command",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1849827110443706",
@@ -5606,7 +6036,9 @@
           "summary": "This is a rallying cry, Tenno! Warframe has been nominated for Best Community Support at The Game Awards 2026. That means that this year, we need your help to bring it home. To cast your vote, visit The Game Awards Best Community Support nomination page and sign in through a Goog",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1849458702690281",
@@ -5620,7 +6052,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Sale"
         },
         {
           "gid": "1849458702690279",
@@ -5634,7 +6068,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Sale"
         },
         {
           "gid": "1849192144187946",
@@ -5648,7 +6084,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Sale"
         },
         {
           "gid": "1848664643360829",
@@ -5660,7 +6098,9 @@
           "summary": "Coming Soon: Devstream #199 - Tau Part TwoThe last Devstream of 2026 draws near, Tenno! Devstream #199 - Tau Part Two will go even deeper into the rain slicked ring-city of Fornax! Learn about the coming Tau Gamemodes, Highway system, Tau Steel Path, and much more. PLUS, don’t mi",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         }
       ],
       "update_news_30d": 7,
@@ -5927,7 +6367,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1835871199305217",
@@ -5941,7 +6383,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "patch"
         },
         {
           "gid": "1835236783561593",
@@ -5955,7 +6399,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1834602721203033",
@@ -5967,7 +6413,9 @@
           "summary": "As a thank you to all players who are joining us for Monument of Triumph, we have a collection of Armor Ornaments and cosmetics going live.Sign in to your Bungie account and hit the links below to redeem each code.Deadlands Titan Ornament SetDeadlands Warlock Ornament SetDeadland",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1834602721203017",
@@ -5981,7 +6429,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1834602721202520",
@@ -5993,7 +6443,9 @@
           "summary": "Destiny 2: The Collection includes all available expansions and content packs in addition to four reward passes as well as access to endgame pursuits such as Raids, Dungeons, and more.",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1834602721202516",
@@ -6007,7 +6459,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1834602721188673",
@@ -6019,7 +6473,9 @@
           "summary": "Experience fresh challenges, features, abilities, rewards, and more on June 9, 2026 as you play through new and updated content including Pantheon, Sparrow Racing League, and an all-new Triumph pursuit celebrating Destiny 2's defining moments.",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1834602721188373",
@@ -6033,7 +6489,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1834602721187973",
@@ -6045,7 +6503,9 @@
           "summary": "https://www.bungie.net/7/en/News/Article/dev_insights_abilities_armor_previewWelcome back for our third and final Dev Insights article before Monument of Triumph launches on June 9. Last Thursday was all about our weapons sandbox and today we’ll be focusing on Guardian abilities,",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1833968530892066",
@@ -6059,7 +6519,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1833968530891931",
@@ -6073,7 +6535,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1833968530888682",
@@ -6085,7 +6549,9 @@
           "summary": "https://www.bungie.net/News/Article/dev_insights_return_of_the_directorWelcome to our first Dev Insights article, prepping for the release of Monument of Triumph on June 9. We have quite a bit to get through over the next few weeks. Today's article focuses on the return of the Di",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1833334318570039",
@@ -6097,7 +6563,9 @@
           "summary": "For almost twelve years, we have had the joy and honor to explore the Destiny universe with you all. Through all the ups and downs, surprises and triumphs, building Destiny alongside our players has been a monumental privilege. While our love for Destiny 2 has not changed, it has",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1832700592790003",
@@ -6109,7 +6577,9 @@
           "summary": "This Week in Destiny, we have a new set of community emblems to announce and for you, our players, to earn. We'll let you all be the judges of them, but we think these are among the most beautiful we've ever made for Destiny 2.Commander's Orders have been completedNew emblems for",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1832065502813013",
@@ -6121,7 +6591,9 @@
           "summary": "This week in Destiny, we are quite impressed with how fast you Guardians are progressing towards the Commander’s Orders escalated target after reaching the primary goal of the Community Challenge.Commander's Orders nears completionAnimal Instinct emblem being distributedCelebrati",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1831432155569583",
@@ -6133,7 +6605,9 @@
           "summary": "This week, we’re going over the current goal of our Community Challenge and adding a new reward to reach for.Adding to our Community Challenge!Activities to explore this weekend in Destiny",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1830797770233921",
@@ -6145,7 +6619,9 @@
           "summary": "This Week in Destiny, we have a new Community Challenge ready for you straight from the desk of Vanguard Commander Zavala. Nothing too fancy: put on some amazing weapons, defeat enemies of humanity, get something great as reward. Topics of the week: A new communal Community Chall",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1830163047258215",
@@ -6159,7 +6635,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "tournament"
         },
         {
           "gid": "1829528821307977",
@@ -6171,7 +6649,9 @@
           "summary": "This week in Destiny, the final week of Guardian Games is here and it’s time to review the results. We’ll also be going over the initial set of picks from our Community Challenge and highlighting the newest changes coming to Iron Banner!Warlocks Take Guardian Games 2026!How to Ea",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         }
       ],
       "update_news_30d": 0,
@@ -6426,7 +6906,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Holiday"
         },
         {
           "gid": "1852363463757614",
@@ -6440,7 +6922,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "holiday"
         },
         {
           "gid": "1852363463757373",
@@ -6452,7 +6936,9 @@
           "summary": "Intelligence reports have confirmed that the Karui, in their desperation at losing the war, have turned to other means of victory. Deep underneath one of their fortifications, they are attempting to develop a new type of weapon. A weapon of mass corruption.At 11AM PST on December",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1852363463745401",
@@ -6466,7 +6952,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "event"
         },
         {
           "gid": "1852363463734180",
@@ -6478,7 +6966,9 @@
           "summary": "Path of Exile 2's loading screens feature artwork created and directed by the fantastic and talented artists on our team. We've gathered a collection of new high-resolution loading screen artwork from Acts One through Six for you to use as desktop wallpapers.And there’s more wher",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1852363463733708",
@@ -6490,7 +6980,9 @@
           "summary": "It's been four days since Path of Exile 2 went into 1.0, and what a release it has been!But of course we have to look at what kind of improvements we can make to some areas of the game that we have been getting feedback on, and so today we are going to go through a bunch of chang",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851729137127864",
@@ -6502,7 +6994,9 @@
           "summary": "What an incredible launch weekend it has been!At 6am 14 December this morning here in New Zealand, we woke up to find that 958,000 players were playing Path of Exile 2 simultaneously across all platforms. That's nearly a million Exiles adventuring through Wraeclast at once!It's b",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851729137124912",
@@ -6514,7 +7008,9 @@
           "summary": "Path of Exile 2 is now fully released! With the epic conclusion to the campaign, two new playable classes, four new Ascendancy Classes, an ambitious new league and a wealth of improvements across the game, there's never been a better time to venture into Wraeclast.",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851729137124516",
@@ -6526,7 +7022,9 @@
           "summary": "Adventures are best shared with a friend, or more! To celebrate the Full Release of Path of Exile 2, we're introducing a new Refer-a-Friend campaign, where both you and your friends can earn exclusive cosmetic rewards simply by playing the game.Whether you're introducing someone",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851729137121525",
@@ -6538,7 +7036,9 @@
           "summary": "Unleash your inner primal with the Path of Exile 2: Conquerors of Wraeclast Mystery Box! Featuring a collection of 60 microtransactions inspired by the magnificent beasts and nightmarish horrors of Wraeclast, there's plenty to discover. From transforming your Hideout into a beast",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851729137116798",
@@ -6550,7 +7050,9 @@
           "summary": "The time has come! Path of Exile 2 is finally leaving Early Access and launching as a free-to-play game tomorrow! We can’t wait to share this journey with all of you. Here’s everything you need to know about the launch.Path of Exile 2 Full Release TimingPath of Exile 2 fully rele",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851729137116544",
@@ -6562,7 +7064,9 @@
           "summary": "The Fall of Innocence has set in motion a chain of events that will forever change the fate of Wraeclast. As darkness spreads across the land, the final chapters of an epic journey await.Discover the conclusion to the campaign, master two new playable classes, pledge your allegia",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851729137116368",
@@ -6574,7 +7078,9 @@
           "summary": "With the launch of Path of Exile 2's Conquerors of Wraeclast league, you'll be able to earn exclusive cosmetic rewards by completing a set of eight league challenges. Put your skills to the test by taking on formidable encounters, mastering various endgame systems, and exploring",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851729137116083",
@@ -6586,7 +7092,9 @@
           "summary": "Acquire the new Saviour Avatar on Discord Quest, just by playing Path of Exile 2 for 15 minutes! Embody the Twilight Order with this ornate Avatar, with radiant flames culminating in a brilliant celestial glow.Participation TimesDec 11, 2026, 11AM PSTDec 25, 2026, 5PM PSTHow do I",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851729137112948",
@@ -6598,7 +7106,9 @@
           "summary": "One of the most frequent requests we've received from our international community is the ability to view item names in English while playing Path of Exile 2 in another language.With the Full Release, we're introducing an option to display item names and other in-game terminology",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851729137112511",
@@ -6610,7 +7120,9 @@
           "summary": "Tune in to The Game Awards ceremony on December 10th PST to earn the Stained Glass Portal Effect and begin your adventures in the Full Release in style.Step through a dazzling rift of resplendent energy with The Stained Glass Portal Effect, which can be earned by watching The Gam",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851729137112390",
@@ -6622,7 +7134,9 @@
           "summary": "A master of Stealth and Darkness, the Assassin specialises in hunting down targets and unleashing deadly attacks from the shadows.Embrace your bloodlust with devastating chain attacks, vanish into the shadows to evade incoming danger, or strike a bargain with Prospero, exchanging",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851729137111845",
@@ -6634,7 +7148,9 @@
           "summary": "As we count down to the Full Release of Path of Exile 2, we're delving into the shadows to reveal three of the new Unique Items coming to Wraeclast. From elusive movement to deadly ambushes, these Uniques offer new ways to master the art of assassination and turn the darkness to",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851729137108622",
@@ -6646,7 +7162,9 @@
           "summary": "Join us in celebrating the Full Release of Path of Exile 2 on December 11th PST with Twitch Drops throughout the two weeks of launch, alongside an additional cosmetic reward for supporting your favourite content creators! Week 1 Twitch Drops - Caged Hatchling Back Attachment Star",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851095567585747",
@@ -6658,7 +7176,9 @@
           "summary": "With Path of Exile 2 fully releasing in just a few days, there are still some questions you might have about the launch. In this news post, we’ve gathered some information that might be useful to both new and existing players. When does the game fully launch? Path of Exile 2 will",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         }
       ],
       "update_news_30d": 5,
@@ -6913,7 +7433,9 @@
           "tags": [
             "补偿",
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "compensat"
         },
         {
           "gid": "1852363463748942",
@@ -6927,7 +7449,9 @@
           "category": "维护",
           "tags": [
             "维护"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "maintenance"
         },
         {
           "gid": "1851729137134443",
@@ -6941,7 +7465,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1851095567578578",
@@ -6955,7 +7481,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "major"
         },
         {
           "gid": "1849458702694596",
@@ -6969,7 +7497,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1846651706695881",
@@ -6983,7 +7513,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1843481262705049",
@@ -6997,7 +7529,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1840944183773300",
@@ -7011,7 +7545,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1840310314354539",
@@ -7025,7 +7561,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1837955055366639",
@@ -7039,7 +7577,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Release Notes"
         },
         {
           "gid": "1836506165554712",
@@ -7053,7 +7593,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1835236783572205",
@@ -7065,7 +7607,9 @@
           "summary": "Heroes of Arkesia,Craft an original emote for the chance to get your creation into Lost Ark. You can focus on your favorite character, create the perfect reaction for a preferred activity, or anything else — as long it is Lost Ark themed! Here's everything you need to know to joi",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1835236783561687",
@@ -7079,7 +7623,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "Event"
         },
         {
           "gid": "1834602721202358",
@@ -7093,7 +7639,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Release Notes"
         },
         {
           "gid": "1832700592787190",
@@ -7107,7 +7655,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Release Notes"
         },
         {
           "gid": "1830163047255712",
@@ -7119,7 +7669,9 @@
           "summary": "Heroes of Arkesia,We caught up with Smilegate to learn what went into creating the new Shadow Raid experience.After the fall of Kazeros, the Primordial Beings have begun to stir. Serca, the Witch of Pain, makes her debut in Arkesia. Shadow Raids introduce three new mechanics that",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1829528821318276",
@@ -7133,7 +7685,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Release Notes"
         },
         {
           "gid": "1828894815555555",
@@ -7145,7 +7699,9 @@
           "summary": "Embark on an epic adventure across the continent of Arkesia with every step you take. Face overwhelming battles against the Abyss Lord, Kazeros, in intense combat that unfolds before your eyes. Experience Lost Ark in a stunning new dimension, fully realized in 3D. Version 4.1 com",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1826992588594033",
@@ -7159,7 +7715,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1826362059933357",
@@ -7173,7 +7731,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Release Notes"
         }
       ],
       "update_news_30d": 2,
@@ -7436,7 +7996,9 @@
           "summary": "Following the release of new game footage for Monster Hunter Wilds: Ascendance, releasing 2027, we have also announced that the Open Beta Test will be live later today. The purpose of this test is to allow players to experience a limited portion of Monster Hunter Wilds: Ascendanc",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851095567572276",
@@ -7450,7 +8012,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1851095567570742",
@@ -7465,7 +8029,9 @@
           "tags": [
             "维护",
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Maintenance"
         },
         {
           "gid": "1847920302230509",
@@ -7479,7 +8045,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1844115010496733",
@@ -7493,7 +8061,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "event"
         },
         {
           "gid": "1844115010491010",
@@ -7505,7 +8075,9 @@
           "summary": "Thank you so much for your continued support of Monster Hunter Wilds. In preparation for the release of Monster Hunter Wilds: Ascendance, scheduled for 2027, there will be various changes made to Character Edits. In line with these changes, we will be ending the distribution of C",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1844115010490908",
@@ -7517,7 +8089,9 @@
           "summary": "During Capcom Spotlight | TGS 2026, we revealed that the elder dragon Teostra will appear in Monster Hunter Wilds: Ascendance. Teostra Get a glimpse of Teostra in this new trailer for Monster Hunter Wilds: Ascendance (TGS 2026 Ver.)! Monster Hunter Wilds: Ascendance — Official We",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1844115010488498",
@@ -7529,7 +8103,9 @@
           "summary": "All-new actions are coming to Monster Hunter Wilds: Ascendance, a massive expansion scheduled to release in 2027. Here's your first look at what's in store for the Gunlance, Insect Glaive, Hunting Horn, Heavy Bowgun, Lance, Switch Axe, and Long Sword. Check out the intro videos,",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1843481262691145",
@@ -7543,7 +8119,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "event"
         },
         {
           "gid": "1842846814455054",
@@ -7555,7 +8133,9 @@
           "summary": "Introducing all-new actions coming to Monster Hunter Wilds: Ascendance, a massive expansion scheduled to release in 2027. With the addition of the Boost Bracer, your arsenal expands with devastating new attacks. New intro videos for each weapon type will be dropping daily. So far",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1842846814445479",
@@ -7567,7 +8147,9 @@
           "summary": "Get ready! Trailer #1 for Monster Hunter Wilds: Ascendance has arrived. This massive expansion to Monster Hunter Wilds roars into action in 2027, packed with new additions to enhance gameplay. Monster Hunter Wilds: Ascendance — Trailer #1 Check out the trailer to get your first l",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1842846814439778",
@@ -7581,7 +8163,9 @@
           "category": "赛事",
           "tags": [
             "赛事"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "major"
         },
         {
           "gid": "1840944183778483",
@@ -7595,7 +8179,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1840310314346672",
@@ -7609,7 +8195,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1840310314338284",
@@ -7621,7 +8209,9 @@
           "summary": "The Monster Hunter Wilds Prologue Demo is now available. Those who have yet to experience the hunt—now's your chance! Required Storage Space: More than 26 GB https://www.monsterhunter.com/wilds/en-us/ Experience evolved hunting action, seamless immersion, and a glimpse of the sto",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1839676055896314",
@@ -7633,7 +8223,9 @@
           "summary": "As previously announced, to streamline the available options for new hunters joining Monster Hunter Wilds, we have discontinued select existing bundles and introduced a new bundle that includes the cosmetic DLC released since launch. The Gold Edition, which features the digital v",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1839676055896017",
@@ -7647,7 +8239,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1839676055895943",
@@ -7662,7 +8256,9 @@
           "tags": [
             "维护",
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Maintenance"
         },
         {
           "gid": "1837955055364767",
@@ -7674,7 +8270,9 @@
           "summary": "Thank you so much for supporting Monster Hunter Wilds. To streamline the available options for new hunters joining Monster Hunter Wilds, we are discontinuing select existing bundles and introducing a new bundle that includes the cosmetic DLC released since launch. Date and Time A",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1834602721192909",
@@ -7686,7 +8284,9 @@
           "summary": "Monster Hunter Wilds: Ascendance, the massive expansion to Monster Hunter Wilds, is coming in 2027! Featuring a continuation of the story, new areas and monsters, new hunter actions, and the arrival of Master Rank quests, there are a variety of additions that will excite both vet",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         }
       ],
       "update_news_30d": 2,
@@ -7948,7 +8548,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Rustmas"
         },
         {
           "gid": "1851095567574560",
@@ -7960,7 +8562,9 @@
           "summary": "THIRTEEN YEARS OF RUSTThirteen years ago, Rust on PC was just a scrappy experiment - a bare-bones survival sandbox (with zombies!) where a rock, a torch, and sheer stubbornness were all you had between you and a potentially very bad time on the beach. Looking at the game today, i",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1848664643342609",
@@ -7972,7 +8576,9 @@
           "summary": "BLUEPRINT REWORKWorkbenches no longer require blueprint fragments to craft, and scrap isn’t used on the tech trees. Instead, we’re introducing three tiers of blueprints; blueprint fragments, blueprint pages and blueprint books. These are the new currencies spent to progress tech",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1847286114033781",
@@ -7986,7 +8592,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "EVENT"
         },
         {
           "gid": "1845383656383226",
@@ -8000,7 +8608,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "patch"
         },
         {
           "gid": "1842846814444168",
@@ -8012,7 +8622,9 @@
           "summary": "MONUMENT BLOCKERSMonument blockers are a new obstacle we're adding to monuments with red keycard puzzle rooms. They’re intended to slow down early access to the loot at these monuments. They require a significant amount of damage to destroy but once destroyed they won't respawn.",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1840310314342737",
@@ -8024,7 +8636,9 @@
           "summary": "PLAYER MAINTAINED MONUMENTSThis month we're releasing a set of features we call Player Maintained Monuments - tying together our existing monuments in new and interesting ways while pushing players to interact with each other in the process.POWERING UP THE POWER PLANTUsing new He",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1836506165568689",
@@ -8036,7 +8650,9 @@
           "summary": "APARTMENT COMPLEXThe apartment complex is a new monument that allows players getting started with a wipe to find a place to call home. Simply talk to the receptionist in the lobby to get started and rent a room.There are options for every budget, from the basement to the penthous",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1834602721188341",
@@ -8050,7 +8666,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "pass"
         },
         {
           "gid": "1832065502812966",
@@ -8062,7 +8680,9 @@
           "summary": "WORKBENCH UPGRADESWorkbenches have received a whole new upgrade system - along with nine upgrades to find and customise your benches with! Each upgrade provides a different bonus effect, and you can mix and match them to find your favourite combos.These upgrades are not craftable",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1828894815558283",
@@ -8074,7 +8694,9 @@
           "summary": "NEW ITEM: ARMOURED LADDER HATCHThe Armoured Ladder Hatch is a new top-tier construction. A direct upgrade from the Metal Ladder Hatch, the Armoured Ladder Hatch is built for players who want maximum durability on their vertical access points.Unlocked at Tier 3, it’s available in",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1826362059922240",
@@ -8086,7 +8708,9 @@
           "summary": "EXTENDED DAYTIMEThis month we've extended the amount of time each day has sunlight by around 20 minutes. The duration of night is unchanged (around 10 minutes). This should hopefully allow for more time for daylight activities while still keeping nighttime tactics viable.BOAT BUI",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1823825466497600",
@@ -8100,7 +8724,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "UPDATE"
         },
         {
           "gid": "1822556746159893",
@@ -8114,7 +8740,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "UPDATE"
         },
         {
           "gid": "1819386365117542",
@@ -8128,7 +8756,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "Holiday"
         },
         {
           "gid": "1819386365102640",
@@ -8140,7 +8770,9 @@
           "summary": "We're through to the final round! But in case you're new here, over the years, Rust has undergone some huge changes - including graphic, physics, and engine updates and rebuilds, all because we’ve wanted to make Rust what it is, and what it could be. We're guided by the community",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1819386365091956",
@@ -8154,7 +8786,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "HOLIDAY"
         },
         {
           "gid": "1816849002020990",
@@ -8166,7 +8800,9 @@
           "summary": "It's that time of year again... The Steam Awards are here and the 'Labor of Love' award perfectly describes our past year as we soon hit twelve years of development! Day in and day out, our teams are grinding around the clock (literally on every continent) to keep the survival ch",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1815580768269579",
@@ -8178,7 +8814,9 @@
           "summary": "PROGRESSION CHANGESContinuing from last month’s controversial Meta Shift changes and our push to make meaningful experimental changes to Rust’s progression, this month we’re taking things a step further.By making progression easier! Wait, what? Bear with me.One of the main issues",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1814309641446360",
@@ -8190,7 +8828,9 @@
           "summary": "THE DEATH KORPS OF KRIEG - DLC SKINSThe infamous Death Korps of Krieg march into Rust, bringing their grim, war-forged resolve to the island.This pack delivers battle-scarred war gear, inspired by one of Warhammer 40,000’s most fearless regiments.Gear up and march across the isla",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         }
       ],
       "update_news_30d": 2,
@@ -8457,7 +9097,9 @@
           "summary": "First of all we would like to offer our thanks to everyone who nominated us! We're delighted to say that Valheim is now in the final rounds for the Steam Awards for the categories Best Handheld Game AND Best Game You Suck At. If you would like to give us your vote in these catego",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1850460852999237",
@@ -8471,7 +9113,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Hotfix"
         },
         {
           "gid": "1850460852985647",
@@ -8485,7 +9129,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Hotfix"
         },
         {
           "gid": "1850460852981078",
@@ -8497,7 +9143,9 @@
           "summary": "We hope you would like to do us the honour of nominating us in this year's Steam Awards! You are, as always, free and encouraged to nominate us for whichever categories you want, but we would like to direct some special attention to the Better With Friends category. For what bett",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1850460852980500",
@@ -8511,7 +9159,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1847920302230913",
@@ -8525,7 +9175,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1846651706676865",
@@ -8539,7 +9191,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1845383656396226",
@@ -8553,7 +9207,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1845383656377310",
@@ -8565,7 +9221,9 @@
           "summary": "Greetings Vikings! We can’t believe it’s only been a scant few weeks since we released 1.0. We’re so happy to see so many new and returning players alike, and we’re grateful for all the love you’ve shown us so far. Without you, we wouldn’t be here, so thank you! We’re thrilled to",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1844751498224366",
@@ -8579,7 +9237,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1844115010494664",
@@ -8593,7 +9253,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1844115010491701",
@@ -8607,7 +9269,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1843481262695240",
@@ -8621,7 +9285,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Hotfix"
         },
         {
           "gid": "1843481262688942",
@@ -8633,7 +9299,9 @@
           "summary": "The time has come to finally venture into the Deep North and Valheim 1.0. We know you’re most likely just itching to jump into the game, so we will not keep you with needless talk! If you have questions about mods and world saves, please do make sure to check out our 1.0 FAQ, oth",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1841579228664600",
@@ -8645,7 +9313,9 @@
           "summary": "Greetings vikings! We hope you’re having a wonderful summer! We’re currently gearing up for the 1.0 release in September, fixing some final bugs and getting everything ready for you to experience in just a few weeks. We hope you’re as excited as we are! In the meantime, please do",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1836506165545761",
@@ -8657,7 +9327,9 @@
           "summary": "Hello vikings! What a month June has been! We were finally able to reveal our 1.0 release date at the PC Gaming Show earlier this month, and we’re delighted that so many of you seem excited for the launch! At last it is official that Valheim 1.0, with Deep North and all, releases",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1835236783557552",
@@ -8669,7 +9341,9 @@
           "summary": "Vikings! As Valheim nears its 1.0 release, we are looking to feature stories of our community members and fans who have played the game. Over the years we’ve heard many stories about players finding new friends, a welcoming community and even love through the game, and we’d love",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1834602721196984",
@@ -8681,7 +9355,9 @@
           "summary": "Vikings! For a long time you have asked when we will see the release of the Deep North, and at last we have a date to offer you! Valheim 1.0 will arrive on 9 September, with new enemies to kill, bases to build and weapons to craft. The release will hit PC, Linux, Mac, Xbox One an",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1833968530887840",
@@ -8693,7 +9369,9 @@
           "summary": "Hello vikings! We would like to start off on a slightly different note this month, where instead of us sharing something with you, we want to ask you to share something with us. We are entering the final stages of development for the Deep North, and for Valheim 1.0, and for that",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1832065502808130",
@@ -8707,7 +9385,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         }
       ],
       "update_news_30d": 2,
@@ -8962,7 +9642,9 @@
           "summary": "Palworld version v1.1.1 has been released!＝＝＝▼Bug Fixes・Fixed an issue where ceilings, floors, and walls were missing in some dungeons on Sakurajima.・Fixed an issue where players could not place Fake Gold Bars, Schematics, or various Sphere Models on tables while standing on the",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1852363463732475",
@@ -8976,7 +9658,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Sale"
         },
         {
           "gid": "1852363463731254",
@@ -8988,7 +9672,9 @@
           "summary": "Pal Tamers!Thanks to your support, Palworld has been nominated in two categories at the 2026 Steam Awards!- Just Five More Minutes Award- Best Handheld Game AwardWhether you've lost track of time building your base or taken your Pals on the go, we hope you've been enjoying your a",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851729137131696",
@@ -9003,7 +9689,9 @@
           "tags": [
             "赛事",
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "major"
         },
         {
           "gid": "1851729137115638",
@@ -9015,7 +9703,9 @@
           "summary": "Hey, Pal Tamers!The Steam Free Weekend is here! You can play the full game for free until December 14 at 10 AM PST.If you've been wanting to try Palworld, now's your chance! And for those already playing, why not invite a few friends who haven't tried the game yet?Free Weekend Pe",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851095567575831",
@@ -9029,7 +9719,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1850460852986596",
@@ -9043,7 +9735,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1849827110442979",
@@ -9055,7 +9749,9 @@
           "summary": "Hello, everyone!Nominations for the Steam Awards 2026 are now open!In 2026, Palworld finally reached its full release!Have you ever found yourself thinking something like this while playing Palworld?\"Just five more minutes of exploring.\"\"Just one more Pal to catch.\"\"Just a little",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1847920302229254",
@@ -9067,7 +9763,9 @@
           "summary": "We're thrilled to announce that the Palworld × Graveyard Keeper 2 Steam Bundle is now officially available!Whether you'd rather explore a vast world alongside mysterious Pals or restore a town, manage a graveyard, and put the undead to work, there's plenty of adventure waiting fo",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1846651706695192",
@@ -9081,7 +9779,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1844751498224251",
@@ -9093,7 +9793,9 @@
           "summary": "We are thrilled to announce that the Palworld × RuneScape: Dragonwilds Steam Bundle is now officially available!You can now grab both of these unique open-world survival craft games at a 10% OFF discount!If you already own Palworld, you can still use this bundle to purchase RuneS",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1843481262703464",
@@ -9105,7 +9807,9 @@
           "summary": "▼Bug Fixes・Fixed an issue where terrain, building, and other textures could load at significantly reduced resolution for some players・Fixed an issue where some map icon filters could unintentionally be turned off after the player respawned",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1842846814452062",
@@ -9117,7 +9821,9 @@
           "summary": "Palworld version v1.0.4 has been released! ＝＝＝ ▼New Missions ・Added the sub-missions “Beyond Dimensions” and “From the Far Side of the Moon.” “Beyond Dimensions” can be accepted from an NPC at Fisherman’s Point in Mount Obsidian. “From the Far Side of the Moon” can be progressed",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1842212951313335",
@@ -9129,7 +9835,9 @@
           "summary": "Pal Tamers！The time has come to decide who stands at the top of the Palpagos Islands. Voting for the Palworld Global Popularity Poll 2026 is officially open!With the launch of version 1.0, our roster has expanded to over 280+ Pals, and every single one of them (plus some in-game",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1840944183772872",
@@ -9141,7 +9849,9 @@
           "summary": "\\Palworld version v1.0.3 has been released! ＝＝＝\\▼Items and Equipment ・Changed the unlock level of some Jetragon-related technologies from 79 to 70, and reduced the materials required for the Pal Gear used to ride Jetragon.・Changed the technology unlock level of the Aquatic Constr",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1839676055885050",
@@ -9153,7 +9863,9 @@
           "summary": "・Fixed an issue where an infinite loading screen would occur after defeating the World Tree boss in some cases.*Crossplay with other platforms will not be affected.",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1839676055884093",
@@ -9167,7 +9879,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "patch"
         },
         {
           "gid": "1839676055881423",
@@ -9181,7 +9895,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1838407329253279",
@@ -9193,7 +9909,9 @@
           "summary": "Palworld version v1.0.1 has been released!＝＝＝・Fixed an issue where save data could be unintentionally discarded after certain operations.・Fixed an issue where the burning status could continue after touching a campfire.＝＝＝Thank you for your continued support of Palworld.",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1837955055355658",
@@ -9205,7 +9923,9 @@
           "summary": "Palworld 1.0 - ChangelogPal Tamers, the time has come.Today, Palworld exits early access. Palworld 1.0 is here!Sunreach, a mysterious new island floating in the sky…The World Tree, the heart of the Palworld story…Palpagos has grown, and a new adventure awaits.Palworld 1.0 adds 72",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         }
       ],
       "update_news_30d": 4,
@@ -9468,7 +10188,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1851729137111416",
@@ -9480,7 +10202,9 @@
           "summary": "Hello Survivors!V3.5.0 addresses the missing Twitch Drops rewards and fixes a long list of bugs, including the ability to consume items directly from your campfire inventory. Read below for a list of what’s been updated, and please continue to share your feedback with us so we ca",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851095567592802",
@@ -9494,7 +10218,9 @@
           "category": "反作弊",
           "tags": [
             "反作弊"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "Anti-Cheat"
         },
         {
           "gid": "1851095567569583",
@@ -9508,7 +10234,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "update"
         },
         {
           "gid": "1849458702694760",
@@ -9522,7 +10250,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1847286114045870",
@@ -9536,7 +10266,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "hotfix"
         },
         {
           "gid": "1847286114037017",
@@ -9548,7 +10280,9 @@
           "summary": "Hello Survivors! Digging through a packed backpack in the middle of a horde is about to get much easier. V3.4.0 adds a search bar and filters to your backpack and containers, so you can find what you need in seconds. Stay alert, spend less time searching, and more time surviving!",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1845383656394144",
@@ -9560,7 +10294,9 @@
           "summary": "A lack of inventory space got you down survivor? Well, worry no more with the new Bigger Backpack system! Craft, loot, or buy your way to a bigger inventory today! V3.3.0 also introduces a new inventory grid size of 8x6. That's 4 rows of free-to-use slots and 2 rows of encumbered",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1844751498222345",
@@ -9574,7 +10310,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1842212951297614",
@@ -9586,7 +10324,9 @@
           "summary": "Heads-up, Survivors. You’ll be seeing more drops like this one - 3.1, 3.2, and beyond - coming your way more regularly. We’ve built a dedicated team focused specifically on these smaller updates, with one goal in mind: delivering bug fixes and quality-of-life improvements more co",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1841579228663821",
@@ -9600,7 +10340,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1839041357036164",
@@ -9612,7 +10354,9 @@
           "summary": "3.1 Stable is officially live.The coop's built, chickens are ready to collect, and feathers are ready to craft. BOK.If you're playing on a dedicated server and can't connect yet, you will need to select the correct branch, Default Public Version which is the v3.1.0 stable, availa",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1839041357032749",
@@ -9626,7 +10370,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1839041357024873",
@@ -9640,7 +10386,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1837955055364155",
@@ -9652,7 +10400,9 @@
           "summary": "Hello Survivors!V3.0.1 is now Stable with fixes for several reported bugs.Here’s what changed since V3.0.0 b259:ChangedSign Tech error handling improvementsFixedSeveral issues related to the Beachwear CosmeticSeveral male and female outfits missing armsAn issue in the Sign Tech s",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1837955055355316",
@@ -9664,7 +10414,9 @@
           "summary": "Hello Survivors!Today we have our first batch of fixes and changes for our V3 release.Here is how you participate: Right click on the game in steamClick on propertiesClick the “Game Versions & Betas” tabThe drop down menu will have latest_experimental available",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1836506165560649",
@@ -9678,7 +10430,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "Patch"
         },
         {
           "gid": "1836506165551936",
@@ -9692,7 +10446,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1835871199314073",
@@ -9706,7 +10462,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1835236783571927",
@@ -9718,7 +10476,9 @@
           "summary": "Hey Survivors! The V3.0 Experimental Release is live now!Here is how you participate: Right click on the game in steamClick on propertiesClick the “Game Versions & Betas” tabThe drop down menu will have latest_experimental available",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         }
       ],
       "update_news_30d": 3,
@@ -9977,7 +10737,9 @@
           "summary": "A couple of things happened yesterday that involved us, The Indie Stone. One was planned and expected; the other, not so much.A Winter’s SaleWith the nights drawn in, it’s a great time to curl up with your mouse and the flickering light of a glowing monitor to play some games. Th",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1851729137129494",
@@ -9992,7 +10754,9 @@
           "tags": [
             "赛事",
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "major"
         },
         {
           "gid": "1851729137121137",
@@ -10006,7 +10770,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1851729137115486",
@@ -10020,7 +10786,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1851729137110835",
@@ -10034,7 +10802,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1851095567592601",
@@ -10048,7 +10818,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1851095567577346",
@@ -10062,7 +10834,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1850460852999664",
@@ -10076,7 +10850,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1848664643355564",
@@ -10090,7 +10866,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1848664643345808",
@@ -10104,7 +10882,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Hotfix"
         },
         {
           "gid": "1848557880478544",
@@ -10118,7 +10898,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Hotfix"
         },
         {
           "gid": "1847286114049399",
@@ -10132,7 +10914,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "Update"
         },
         {
           "gid": "1847286114028340",
@@ -10144,7 +10928,9 @@
           "summary": "The modding community for Project Zomboid is huge and incredibly diverse, ranging from tiny system changes to massive overhauls. We're endlessly grateful to modders who spend their time making and maintaining mods, whether they're big or small. Recently we've seen an explosion in",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1844751498231307",
@@ -10156,7 +10942,9 @@
           "summary": "We released 42.21 into our Unstable beta last Wednesday, and extend our thanks to the community for checking it over and kicking the tires! If you’ve just seen your game updating and want to know what’s new, then read on below. Full patchnotes however can be found here. Going for",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1844751498218925",
@@ -10170,7 +10958,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1842212951296601",
@@ -10184,7 +10974,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1840944183785895",
@@ -10198,7 +10990,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Hotfix"
         },
         {
           "gid": "1840310314341636",
@@ -10210,7 +11004,9 @@
           "summary": "\"Welcome to Spiffo’s, how can we serve you today?\"Today we're launching our latest collaboration with the wonderful humans at Makeship. Here’s what’s on the menu:A Chef Spiffo plushie, with that cheeky raccoon looking as happy as can be in his adorable chef’s outfit!Our Spiffo's",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1840310314339441",
@@ -10224,7 +11020,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Hotfix"
         },
         {
           "gid": "1840310314338766",
@@ -10238,7 +11036,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Hotfix"
         }
       ],
       "update_news_30d": 7,
@@ -10493,7 +11293,9 @@
           "summary": "Hello Miners,Can you hear it? The subtle tune of bells jingling? The sound of festive brews pouring? The faint “ho ho ho’s”? It can only mean one thing: Yuletide 2026 is now live in Deep Rock Galactic!There's a sparkling new hat to grab and a holly tattoo to ink. Get in the Drop",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1852363463728961",
@@ -10507,7 +11309,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1851729137114455",
@@ -10521,7 +11325,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1851729137114226",
@@ -10535,7 +11341,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "holiday"
         },
         {
           "gid": "1851095567572706",
@@ -10549,7 +11357,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Season"
         },
         {
           "gid": "1850460852985222",
@@ -10563,7 +11373,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Season"
         },
         {
           "gid": "1849827110442902",
@@ -10575,7 +11387,9 @@
           "summary": "Hello Miners, It’s the 10th anniversary of the Steam Awards, and Deep Rock Galactic is once again eligible for nomination in the ‘Labor of Love’ category. If this sounds familiar, that’s because it is. That prize is our white whale. We’ve gotten close before, so close we could sm",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1849827110428071",
@@ -10589,7 +11403,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Season"
         },
         {
           "gid": "1849458702693395",
@@ -10603,7 +11419,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Season"
         },
         {
           "gid": "1849192144182641",
@@ -10615,7 +11433,9 @@
           "summary": "",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1847286114032168",
@@ -10629,7 +11449,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1846651706681604",
@@ -10641,7 +11463,9 @@
           "summary": "Four brave dwarves with just a little sign of fright Went back into the caves to look for a fight They dug even deeper, and stumbled on bones And what they found made the air fill with groans They considered their findings quite concerning Because Hoxxes Halloween is returning He",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1844751498235098",
@@ -10655,7 +11479,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Season"
         },
         {
           "gid": "1844751498224311",
@@ -10667,7 +11493,9 @@
           "summary": "Hello Miners, Two things: First, ROCKTOBERFEST is now live in Deep Rock Galactic! Pull on your lederhosen and rejoice in two weeks of free hats and meat in your beer. Second: The BIG BREAK SHOWCASE is just around the corner, going live on Tuesday, September 29th at 19:00 CEST/10a",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1844115010491670",
@@ -10679,7 +11507,9 @@
           "summary": "Hello Miners,We’re happy to announce that Rocktoberfest is back! The celebration kicks off on Thursday, September 24th at 13.00 CEST and runs for two weeks. Grab a pretzel, dust off the ol’ beer stein, and have a look at what delights await you.New celebratory headgearBeer should",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1844115010489006",
@@ -10691,7 +11521,9 @@
           "summary": "Hello Miners, Awfully quiet around here. Been a while since we’ve had some Deep Rock Galactic announcements. Time to do something about that. We’ll be part of Coffee Stain Publishing’s Big Break Showcase later this month, with some exciting stuff to share about good ol’ DRG. What",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1840310314341520",
@@ -10703,7 +11535,9 @@
           "summary": "Hello Miners,It is time to don those sunglasses because the lanterns are shining and the party has started. Management considered temporarily shutting down the air-conditioning units to set the stage for this one, but then remembered they had never installed any.We hope you will",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1840310314341287",
@@ -10717,7 +11551,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "PATCH"
         },
         {
           "gid": "1839676055884884",
@@ -10731,7 +11567,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "event"
         },
         {
           "gid": "1832065502808524",
@@ -10745,7 +11583,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Event"
         }
       ],
       "update_news_30d": 6,
@@ -11000,7 +11840,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Release Notes"
         },
         {
           "gid": "1851729137129014",
@@ -11014,7 +11856,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Season"
         },
         {
           "gid": "1851729137114549",
@@ -11028,7 +11872,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Release Notes"
         },
         {
           "gid": "1851729137110289",
@@ -11042,7 +11888,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "holiday"
         },
         {
           "gid": "1849827110427959",
@@ -11056,7 +11904,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Release Notes"
         },
         {
           "gid": "1848664643345281",
@@ -11068,7 +11918,9 @@
           "summary": "After October’s whirlwind of Live Events, it’s hard to believe that we’re already in November, but the calendar never lies – and thus, we’re here with another monthly round-up. Keep reading to find out what you can expect from November and how to make the most of it. Or don’t, an",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1847286114048528",
@@ -11082,7 +11934,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Season"
         },
         {
           "gid": "1847286114032326",
@@ -11096,7 +11950,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Release Notes"
         },
         {
           "gid": "1847286114027952",
@@ -11110,7 +11966,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Season"
         },
         {
           "gid": "1846018067925695",
@@ -11122,7 +11980,9 @@
           "summary": "The nights are drawing in and it’s been a little while since we last scanned what’s on the horizon, so it’s time for a fresh This Month in Sea of Thieves article! If you’ve already taken a glance at how long this article is, you’ll know that October’s set to be non-stop from star",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1845383656385295",
@@ -11134,7 +11994,9 @@
           "summary": "Have you ever looked at your ship’s sails and thought “those would be 100% better with a reference to our crew’s inside joke about Flameheart having a puppy called Hot Dog”? Of course you have, and now’s your chance to prove it!Our first ever Sail Design Competition is your invit",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1844115010494049",
@@ -11148,7 +12010,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Season"
         },
         {
           "gid": "1844115010491911",
@@ -11162,7 +12026,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Release Notes"
         },
         {
           "gid": "1843481262689576",
@@ -11174,7 +12040,9 @@
           "summary": "It’s been quite a while since we last invited you to follow along as a new cosmetic makes the leap from an idea to a fully realised in-game item. The last time we were here, we had some lantern secrets to share, following on from our prior deep dives into crow-themed cosmetics, a",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1842846814446246",
@@ -11188,7 +12056,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "holiday"
         },
         {
           "gid": "1841579228669301",
@@ -11202,7 +12072,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Season"
         },
         {
           "gid": "1841579228668241",
@@ -11216,7 +12088,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "Update"
         },
         {
           "gid": "1841579228665179",
@@ -11230,7 +12104,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Release Notes"
         },
         {
           "gid": "1840310314342461",
@@ -11242,7 +12118,9 @@
           "summary": "The sweltering heat of August has had a few days to settle in now, and even though we’re already acclimatised thanks to the last few weeks of sweltering heat, it still seems like a good time to browse the upcoming Sea of Thieves schedule and share highlights of the month ahead. L",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1839041357026563",
@@ -11256,7 +12134,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Release Notes"
         }
       ],
       "update_news_30d": 4,
@@ -11515,7 +12395,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Holiday"
         },
         {
           "gid": "1852363463730017",
@@ -11529,7 +12411,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1851729137115177",
@@ -11543,7 +12427,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1851095567591880",
@@ -11557,7 +12443,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1850460853004040",
@@ -11571,7 +12459,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1849827110447868",
@@ -11583,7 +12473,9 @@
           "summary": "Dead by Daylight: Terrifier brings horror icons The Terrifier and Sienna Shaw into The Fog alongside a new original Map, Hartshorne Mall. Purchasing this add-on unlocks the Art Crispies Cereal charm and the Clown Cafe Banner. Dead by Daylight: Terrifier brings horror icons The Te",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1849827110447019",
@@ -11597,7 +12489,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1849827110433575",
@@ -11611,7 +12505,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "sale"
         },
         {
           "gid": "1849827110432541",
@@ -11625,7 +12521,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1848664643356687",
@@ -11639,7 +12537,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1847920302240241",
@@ -11653,7 +12553,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "season"
         },
         {
           "gid": "1847920302235142",
@@ -11667,7 +12569,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1847920302231335",
@@ -11681,7 +12585,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1847286114037461",
@@ -11693,7 +12599,9 @@
           "summary": "Mother of Sanctuary. Lord of Hatred. Lord of Lies. Hell is coming to The Fog.Even in the Burning Hells, nothing escapes The Entity’s reach. With 30 years of soul-shattering horrors at its disposal, The Diablo Collection unleashes Sanctuary’s most iconic heroes and villains into T",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1847286114034014",
@@ -11707,7 +12615,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "UPDATE"
         },
         {
           "gid": "1846651706695628",
@@ -11721,7 +12631,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1846651706674577",
@@ -11735,7 +12647,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1845383656396647",
@@ -11747,7 +12661,9 @@
           "summary": "FeaturesSurvivor Intent SystemSurvivors can send and receive text messages during a matchBy pressing and holding the scroll-button when using a Mouse, or the right d-pad input on controllers, players can open the messages wheel8 messages are available for players to select and se",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1845383656394283",
@@ -11761,7 +12677,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "1844115010492341",
@@ -11775,7 +12693,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         }
       ],
       "update_news_30d": 5,
@@ -12035,7 +12955,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "update"
         },
         {
           "gid": "1825727806709248",
@@ -12047,7 +12969,9 @@
           "summary": "Hello everyone,Today is the 10-year Anniversary of Stardew Valley. Back when Stardew first came out, I was worried it might be a flop. Now, 10 years later, it's one of the highest rated games on Steam, and has sold over 50 million copies worldwide. It's been quite a journey. Of c",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1816849002015096",
@@ -12061,7 +12985,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "holiday"
         },
         {
           "gid": "1786573930663336",
@@ -12075,7 +13001,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "1786573930637526",
@@ -12087,7 +13015,9 @@
           "summary": "Hello everyone, Stardew Valley was successfully nominated for the Steam Awards, in the category \"Labor of Love\". Now it is in the final selection. Please consider voting for Stardew Valley in the final Steam Award vote! Thank you for your continued support of Stardew Valley throu",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1784506358991087",
@@ -12099,7 +13029,9 @@
           "summary": "Hello everyone, Stardew Valley is up for nomination in the Steam Awards, in the category \"Labor of Love\". This is for games that continue to provide updates and content well after their release date. If you feel like this is appropriate for Stardew Valley, It would be an honor if",
           "is_update": 1,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "1783238125358744",
@@ -12113,7 +13045,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Holiday"
         },
         {
           "gid": "6148070194801749418",
@@ -12127,7 +13061,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "6148070194801619948",
@@ -12141,7 +13077,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "update"
         },
         {
           "gid": "6148070194801588759",
@@ -12155,7 +13093,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "6148070194801553515",
@@ -12169,7 +13109,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "6146943657174044314",
@@ -12183,7 +13125,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "6146943657174036265",
@@ -12197,7 +13141,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Update"
         },
         {
           "gid": "5759616966673665763",
@@ -12211,7 +13157,9 @@
           "category": "活动",
           "tags": [
             "活动"
-          ]
+          ],
+          "matched_source": "body_300",
+          "matched_term": "festival"
         },
         {
           "gid": "5759616966669183785",
@@ -12225,7 +13173,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "5762994032407373731",
@@ -12237,7 +13187,9 @@
           "summary": "Dear Chinese players: We've received a lot of feedback about the changes made in Stardew Valley version 1.6.4. Therefore, we decided to revert the translation changes and fonts to version 1.6.3. (The smooth font will still be an option). This change will be made in the coming day",
           "is_update": 0,
           "category": "其他",
-          "tags": []
+          "tags": [],
+          "matched_source": "none",
+          "matched_term": null
         },
         {
           "gid": "5762994032395159679",
@@ -12251,7 +13203,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "patch"
         },
         {
           "gid": "5762994032393818369",
@@ -12265,7 +13219,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "hotfix"
         },
         {
           "gid": "5762994032391918138",
@@ -12279,7 +13235,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         },
         {
           "gid": "5749481331434481650",
@@ -12293,7 +13251,9 @@
           "category": "版本更新",
           "tags": [
             "版本更新"
-          ]
+          ],
+          "matched_source": "title",
+          "matched_term": "Patch"
         }
       ],
       "update_news_30d": 0,

@@ -513,12 +513,28 @@ main {
   color: var(--muted);
   font-size: 11.5px;
   flex: 0 0 auto;
+  flex-wrap: nowrap;
+}
+
+.list-bar > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .list-actions {
   display: flex;
   align-items: center;
   gap: 9px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.list-actions .mini-btn,
+.list-actions .text-btn {
+  white-space: nowrap;
+  flex: 0 0 auto;
 }
 
 .feed-list {

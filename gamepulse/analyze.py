@@ -67,6 +67,8 @@ def _enrich_news_row(row: dict[str, Any]) -> dict[str, Any]:
         "is_update": int(row.get("is_update") or 0),
         "category": classification["category"],
         "tags": classification["tags"],
+        "matched_source": classification["matched_source"],
+        "matched_term": classification["matched_term"],
     }
 
 
@@ -414,13 +416,18 @@ def build_news_archive(conn: sqlite3.Connection, config: dict) -> dict[str, Any]
         """
     ).fetchall()
     index: list[dict[str, Any]] = []
+    by_year: dict[str, list[dict[str, Any]]] = {}
     by_game: dict[str, list[dict[str, Any]]] = {
         game["slug"]: [] for game in config["games"]
     }
+    latest_date_str = ""
     for raw in rows:
         row = dict(raw)
         classification = classify_news(row.get("title"), row.get("contents"))
         content = (row.get("contents") or "").strip()
+        d_str = str(row.get("published_at") or "")[:10] or None
+        if d_str and d_str > latest_date_str:
+            latest_date_str = d_str
         item = {
             "gid": row["gid"],
             "slug": row["slug"],
@@ -429,17 +436,27 @@ def build_news_archive(conn: sqlite3.Connection, config: dict) -> dict[str, Any]
             "title": row.get("title") or "",
             "url": row.get("url") or "",
             "author": row.get("author"),
-            "date": str(row.get("published_at") or "")[:10] or None,
+            "date": d_str,
             "category": classification["category"],
+            "matched_source": classification["matched_source"],
+            "matched_term": classification["matched_term"],
             "snippet": _compact_text(content, 120),
         }
         index.append(item)
+        year_key = d_str[:4] if d_str and len(d_str) >= 4 else "unknown"
+        by_year.setdefault(year_key, []).append(item)
         detail = dict(item)
         detail["contents"] = content
         by_game.setdefault(row["slug"], []).append(detail)
+    ref_date = date.fromisoformat(latest_date_str) if latest_date_str else datetime.now(timezone.utc).date()
+    recent_cutoff = (ref_date - timedelta(days=90)).isoformat()
+    recent_items = [item for item in index if item.get("date") and item["date"] >= recent_cutoff]
     return {
         "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "total": len(index),
+        "recent_cutoff": recent_cutoff,
+        "recent": recent_items,
+        "by_year": dict(sorted(by_year.items(), key=lambda pair: pair[0], reverse=True)),
         "index": index,
         "by_game": by_game,
         "track_by_app": track_by_app,

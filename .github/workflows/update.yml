@@ -3,10 +3,16 @@ name: Refresh GamePulse
 on:
   schedule:
     - cron: "15 0 * * *"
+    - cron: "15 6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  issues: write
+
+env:
+  RELEASE_TAG: data-latest
+  GH_TOKEN: ${{ github.token }}
 
 jobs:
   refresh:
@@ -19,16 +25,89 @@ jobs:
           cache: pip
       - name: Install dependencies
         run: pip install -r requirements.txt
+
+      - name: Restore gamepulse.db from Release data-latest if available
+        id: restore
+        run: |
+          mkdir -p .tmp_release data
+          if gh release download "$RELEASE_TAG" --pattern "gamepulse.db.gz*" --dir .tmp_release; then
+            python -m gamepulse.release_db unpack --gz .tmp_release/gamepulse.db.gz --sha .tmp_release/gamepulse.db.gz.sha256 --db data/gamepulse.db
+            echo "source=release" >> "$GITHUB_OUTPUT"
+          elif [ -f data/gamepulse.db ]; then
+            echo "Release asset not found; bootstrapping from tracked data/gamepulse.db"
+            echo "source=repo" >> "$GITHUB_OUTPUT"
+          else
+            echo "No Release asset or tracked DB found!" >&2
+            exit 1
+          fi
+
+      - name: Guard duplicate run on fallback cron slot
+        id: guard
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && python -m gamepulse.release_db check-today --db data/gamepulse.db; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Today's UTC/Asia-Shanghai snapshot is already complete for all tracked games."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Collect official Steam data and rebuild dashboard
+        if: steps.guard.outputs.skip != 'true'
         run: python -m gamepulse update
+
       - name: Run SQL metric checks
+        if: steps.guard.outputs.skip != 'true'
         run: python -m gamepulse sql
+
       - name: Run tests
+        if: steps.guard.outputs.skip != 'true'
         run: python -m unittest discover -s tests -v
-      - name: Commit data and reports
+
+      - name: Publish compressed DB + SHA256 to Release data-latest
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          rm -rf .tmp_release && mkdir -p .tmp_release
+          python -m gamepulse.release_db pack --db data/gamepulse.db --out .tmp_release
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" .tmp_release/gamepulse.db.gz .tmp_release/gamepulse.db.gz.sha256 --clobber
+          else
+            gh release create "$RELEASE_TAG" .tmp_release/gamepulse.db.gz .tmp_release/gamepulse.db.gz.sha256 \
+              --title "GamePulse Latest SQLite Snapshot" \
+              --notes "Rolling compressed SQLite database with SHA256 verification. Updated automatically by Refresh GamePulse."
+          fi
+
+      - name: Commit generated dashboard and reports
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "gamepulse-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/gamepulse.db docs reports README.md
-          git diff --cached --quiet || git commit -m "chore: refresh GamePulse data"
-          git push
+          git add docs reports README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh GamePulse data"
+            git pull --rebase origin main
+            git push
+          fi
+
+      - name: Check snapshot staleness (>26h)
+        id: stale
+        if: always()
+        continue-on-error: true
+        run: |
+          if python -m gamepulse.release_db check-stale --db data/gamepulse.db --max-hours 26 > .tmp_stale.json; then
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          fi
+          cat .tmp_stale.json
+
+      - name: Open or update GitHub Issue alert on failure or staleness
+        if: failure() || steps.stale.outputs.stale == 'true'
+        run: |
+          TITLE="[GamePulse 告警] 数据刷新异常或逾期"
+          BODY="触发时间：$(date -u +%Y-%m-%dT%H:%M:%SZ)\n工作流：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\n状态：$(cat .tmp_stale.json 2>/dev/null || echo 'job failed')\n\n请检查 Actions 日志、Valve 接口连通性或 Release \`data-latest\` 资产。"
+          EXISTING=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "$(printf '%b' "$BODY")"
+          else
+            gh issue create --title "$TITLE" --body "$(printf '%b' "$BODY")"
+          fi

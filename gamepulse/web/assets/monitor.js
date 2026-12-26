@@ -16,6 +16,11 @@
   const state = {
     data: null,
     archive: null,
+    manifest: null,
+    archiveItems: [],
+    loadedShards: new Set(),
+    shardPromises: new Map(),
+    shardsLoading: false,
     view: "feed",
     range: 30,
     track: "all",
@@ -83,27 +88,101 @@
   const gameBySlug = (slug) => state.data?.games.find((game) => game.slug === slug) || null;
   const referenceDate = () => state.data?.cadence_reference_date || "";
 
+  function matchRuleLabel(item) {
+    if (!item || !item.matched_source || item.matched_source === "none") return "未命中规则（归入其他）";
+    const src = item.matched_source === "title" ? "标题" : "正文前300字";
+    return item.matched_term ? `${src}命中「${item.matched_term}」` : `${src}命中规则`;
+  }
+
   async function loadData() {
-    const [dataResponse, indexResponse] = await Promise.all([
+    const [dataResponse, manifestResponse, recentResponse] = await Promise.all([
       fetch("data.json", { cache: "no-store" }),
-      fetch("data/news-index.json", { cache: "no-store" }),
+      fetch("data/news-shards/manifest.json", { cache: "no-store" }),
+      fetch("data/news-shards/recent.json", { cache: "no-store" }),
     ]);
     if (!dataResponse.ok) throw new Error(`data.json: ${dataResponse.status}`);
-    if (!indexResponse.ok) throw new Error(`data/news-index.json: ${indexResponse.status}`);
+    if (!manifestResponse.ok) throw new Error(`news-shards/manifest.json: ${manifestResponse.status}`);
+    if (!recentResponse.ok) throw new Error(`news-shards/recent.json: ${recentResponse.status}`);
     const data = await dataResponse.json();
-    const indexPayload = await indexResponse.json();
-    return { data, archive: indexPayload };
+    const manifest = await manifestResponse.json();
+    const recent = await recentResponse.json();
+    return { data, manifest, archive: { total: manifest.total, items: recent.items || [] } };
+  }
+
+  function mergeArchiveItems(items) {
+    let added = false;
+    for (const item of items || []) {
+      if (!item || !item.gid || state.byGid.has(item.gid)) continue;
+      state.byGid.set(item.gid, item);
+      state.archiveItems.push(item);
+      if (!state.bySlug.has(item.slug)) state.bySlug.set(item.slug, []);
+      state.bySlug.get(item.slug).push(item);
+      added = true;
+    }
+    if (added) {
+      state.archiveItems.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || String(b.gid).localeCompare(String(a.gid)));
+      state.archive.items = state.archiveItems;
+      for (const list of state.bySlug.values()) {
+        list.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || String(b.gid).localeCompare(String(a.gid)));
+      }
+    }
+  }
+
+  function neededShardFiles(range, query) {
+    const shards = state.manifest?.shards || [];
+    if (!shards.length) return [];
+    const hasQuery = Boolean((query || "").trim());
+    if (range === 0 || hasQuery) return shards.map((s) => s.file);
+    if (range > 0 && range <= 90) return [];
+    const cutoffYear = Number(shiftDate(referenceDate(), -range).slice(0, 4));
+    return shards.filter((s) => Number(s.year) >= cutoffYear || s.year === "unknown").map((s) => s.file);
+  }
+
+  async function ensureShards(files) {
+    const missing = files.filter((file) => !state.loadedShards.has(file));
+    if (!missing.length) return false;
+    state.shardsLoading = true;
+    const countNode = $("#feedCount");
+    if (countNode) countNode.textContent = `正在加载历史分片（${missing.length} 个）…`;
+    await Promise.all(
+      missing.map((file) => {
+        if (state.shardPromises.has(file)) return state.shardPromises.get(file);
+        const promise = fetch(`data/news-shards/${encodeURIComponent(file)}`, { cache: "force-cache" })
+          .then((response) => {
+            if (!response.ok) throw new Error(`news-shards/${file}: ${response.status}`);
+            return response.json();
+          })
+          .then((payload) => {
+            mergeArchiveItems(payload.items || []);
+            state.loadedShards.add(file);
+            state.shardPromises.delete(file);
+          })
+          .catch((error) => {
+            state.shardPromises.delete(file);
+            console.error(error);
+          });
+        state.shardPromises.set(file, promise);
+        return promise;
+      })
+    );
+    state.shardsLoading = false;
+    return true;
+  }
+
+  function ensureShardsForCurrentFilter() {
+    const files = neededShardFiles(state.range, state.query);
+    if (!files.some((f) => !state.loadedShards.has(f))) return;
+    ensureShards(files).then((loaded) => {
+      if (loaded) renderFeed();
+    });
   }
 
   function buildMaps() {
     state.byGid.clear();
     state.bySlug.clear();
+    state.archiveItems = [];
     for (const game of state.data.games) state.bySlug.set(game.slug, []);
-    for (const item of state.archive.items || []) {
-      state.byGid.set(item.gid, item);
-      if (!state.bySlug.has(item.slug)) state.bySlug.set(item.slug, []);
-      state.bySlug.get(item.slug).push(item);
-    }
+    mergeArchiveItems(state.archive.items || []);
   }
 
   function populateStaticControls() {
@@ -175,7 +254,15 @@
 
   function renderFeedList(list = filteredFeed()) {
     ensureSelection(list);
-    $("#feedCount").textContent = `${fmtInt(list.length)} 条，显示前 ${fmtInt(Math.min(state.limit, list.length))} 条`;
+    const partialNote =
+      state.range === 0 || (state.query || "").trim()
+        ? state.loadedShards.size < (state.manifest?.shards || []).length
+          ? " · 加载中"
+          : " · 全量"
+        : state.range <= 90
+          ? " · 90天"
+          : "";
+    $("#feedCount").textContent = `${fmtInt(list.length)} 条，前 ${fmtInt(Math.min(state.limit, list.length))}${partialNote}`;
     const shown = list.slice(0, state.limit);
     $("#feedList").innerHTML = shown.length
       ? shown
@@ -256,7 +343,7 @@
         <span>发布 <b>${esc(item.date || "—")}</b></span>
         <span>${esc(item.author || "Steam 官方")}</span>
         <span>${esc(item.feed_label || "Community Announcements")}</span>
-        <span>类型由关键词规则判定</span>
+        <span>分类依据：<b>${esc(matchRuleLabel(detail || item))}</b></span>
       </div>
       <div class="detail-body ${detail ? "" : "loading"}" id="detailBody">${esc(bodyText)}</div>
       <div class="detail-actions">
@@ -800,6 +887,7 @@
       state.limit = 40;
       syncFeedControls();
       renderFeed();
+      ensureShardsForCurrentFilter();
     });
     $("#feedSearch").addEventListener(
       "input",
@@ -807,6 +895,7 @@
         state.query = event.target.value;
         state.limit = 40;
         renderFeed();
+        ensureShardsForCurrentFilter();
       })
     );
     $("#feedSearch").addEventListener("keydown", (event) => {
@@ -931,6 +1020,7 @@
     try {
       const loaded = await loadData();
       state.data = loaded.data;
+      state.manifest = loaded.manifest;
       state.archive = loaded.archive;
       buildMaps();
       populateStaticControls();

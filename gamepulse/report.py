@@ -296,54 +296,11 @@ def build_readme(data: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def build_career_prep(data: dict[str, Any]) -> str:
-    stats = data["stats"]
-    return "\n".join(
-        [
-            "# GamePulse 面试准备材料",
-            "",
-            "> 本地材料，不进入公开仓库。",
-            "",
-            "## 简历写法（3 条）",
-            "",
-            f"- 把 Steam 公开数据做成 24 款游戏、5 条赛道的竞品运营动态台：全量回填并清洗 {stats['news_items']:,} 条官方公告，"
-            "按关键词规则分类，提供公告搜索、节奏指标与 CSV / Markdown 简报导出。",
-            "- 设计 14 天观察期门槛：在线快照未满 14 天只保留采样日志，不把不同时刻的点连成趋势线；"
-            "满 14 天后才启用 7 日均值 vs 基线、z-score 与公告前后初筛。",
-            "- 用 GitHub Actions 每日刷新 Valve 官方接口，SQLite 幂等入库、数据质量检查、SQL 视图与测试覆盖，"
-            "静态工作台发布到 GitHub Pages。",
-            "",
-            "## 60–90 秒演示稿",
-            "",
-            "“GamePulse 是给游戏运营用的竞品动态台，不是又一个 Steam 排行榜。它跟踪 5 条赛道 24 款游戏，"
-            "把 Valve 官方社区公告全量回填、清洗并按关键词规则分类，运营可以按时间、赛道、游戏、类型和关键词搜索，"
-            "在档案里看版本更新节奏、SteamCharts 月度背景和采样日志，并导出简报。"
-            "我特意把在线人数放在采样日志里：当前在线不是 DAU，只有累计满 14 个快照才启用趋势规则，"
-            "因为之前 4 个不同时刻的快照连线看起来像暴跌，其实是采集时刻差异。”",
-            "",
-            "## 面试高频 10 问",
-            "",
-            "1. **为什么从 6 款扩到 24 款？** 单一品类样本无法支撑竞品情报；按 5 条赛道分层后可跨游戏比节奏，且逐个验证了 app_id 与公告量。",
-            "2. **公告怎么拿全？** GetNewsForApp 使用 count=5000 回填；各游戏历史总量 75–1,450 条，daily 只抓最新 20 条 upsert。",
-            "3. **公告分类可靠吗？** 标题优先、正文前 300 字回退的关键词规则；是复核线索，不是官方分类，所以页面给了原文链接和类型计数。",
-            "4. **节奏指标怎么算？** 近 30/90/365 天按发布日期计数；更新间隔中位数只取近 12 个月“版本更新”公告，少于 3 个间隔不计算。",
-            "5. **为什么当前在线不能算 DAU？** 它是每日 08:15 的单点观测，不知道一天内的去重用户；且不同日期采集时刻不同。",
-            "6. **为什么采样日志不画折线？** 不同时刻的快照连线会把采样时刻差异误读成趋势；14 天门槛前只展示表格和进度。",
-            "7. **14 天后能做什么？** 7 日均值 vs 剔除最近 7 天后的最多 28 天基线、比值、z-score（|z|≥2 标记）与公告前后 3 天初筛，都不是因果。",
-            "8. **怎么保证每日管道可靠？** 固定请求间隔与重试、SQLite 主键 upsert、质量检查（24 款快照/公告归档/分类）、测试和 Actions 失败监控。",
-            "9. **为什么不是 GitHub Pages 直接渲染数据库？** 预生成 JSON 分片发布，浏览器只加载索引与当前游戏的公告详情，静态托管无后端。",
-            "10. **这个工具最有价值的判断？** 把“可检索的公告归档与节奏”作为立即可用的主体，把“在线趋势”留在观察期门槛之后，不把噪声写成洞察。",
-            "",
-        ]
-    )
-
-
 def write_outputs(data: dict[str, Any], archive: dict[str, Any] | None = None) -> dict[str, str]:
     ensure_dirs()
     markdown = build_markdown(data)
     weekly = build_weekly_markdown(data)
     readme = build_readme(data)
-    (ROOT / "CAREER_PREP.md").write_text(build_career_prep(data), encoding="utf-8")
 
     iso = datetime.now(timezone.utc).isocalendar()
     week_label = f"{iso[0]}-W{iso[1]:02d}"
@@ -371,14 +328,50 @@ def write_outputs(data: dict[str, Any], archive: dict[str, Any] | None = None) -
     news_dir.mkdir(parents=True, exist_ok=True)
     archive_paths: dict[str, str] = {}
     if archive is not None:
-        index_payload = {
+        shards_dir = data_dir / "news-shards"
+        shards_dir.mkdir(parents=True, exist_ok=True)
+        # Remove legacy monolithic 5.69 MB index so homepage stays lean
+        legacy_index = data_dir / "news-index.json"
+        if legacy_index.exists():
+            legacy_index.unlink()
+
+        recent_items = archive.get("recent", [])
+        recent_path = shards_dir / "recent.json"
+        recent_payload = {
+            "generated_at": archive.get("generated_at"),
+            "cutoff": archive.get("recent_cutoff"),
+            "count": len(recent_items),
+            "items": recent_items,
+        }
+        recent_path.write_text(json.dumps(recent_payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+        by_year = archive.get("by_year", {})
+        shard_meta = []
+        valid_files = {"manifest.json", "recent.json"}
+        for year, items in by_year.items():
+            fname = f"{year}.json"
+            valid_files.add(fname)
+            fpath = shards_dir / fname
+            payload = {"year": year, "count": len(items), "items": items}
+            fpath.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            shard_meta.append({"year": year, "file": fname, "count": len(items), "bytes": fpath.stat().st_size})
+        for stale in shards_dir.glob("*.json"):
+            if stale.name not in valid_files:
+                stale.unlink()
+
+        manifest = {
             "generated_at": archive.get("generated_at"),
             "total": archive.get("total", len(archive.get("index", []))),
-            "items": archive.get("index", []),
+            "recent_cutoff": archive.get("recent_cutoff"),
+            "recent_count": len(recent_items),
+            "recent_bytes": recent_path.stat().st_size,
+            "shards": shard_meta,
         }
-        index_path = data_dir / "news-index.json"
-        index_path.write_text(json.dumps(index_payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        archive_paths["news_index"] = str(index_path)
+        manifest_path = shards_dir / "manifest.json"
+        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        archive_paths["news_manifest"] = str(manifest_path)
+        archive_paths["news_shards_dir"] = str(shards_dir)
+
         known_slugs = set()
         for slug, items in archive.get("by_game", {}).items():
             known_slugs.add(slug)

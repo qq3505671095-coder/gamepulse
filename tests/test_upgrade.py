@@ -22,9 +22,17 @@ class ClassifierTests(unittest.TestCase):
         r = classify_news("Anti-Cheat Enforcement Update")
         self.assertEqual(r["category"], "反作弊")
         self.assertIn("版本更新", r["tags"])
-        self.assertEqual(classify_news("A Letter From The Team")["category"], "其他")
+        self.assertEqual(r["matched_source"], "title")
+        self.assertTrue(r["matched_term"])
+        other = classify_news("A Letter From The Team")
+        self.assertEqual(other["category"], "其他")
+        self.assertEqual(other["matched_source"], "none")
+        self.assertIsNone(other["matched_term"])
         # body is checked only when the title has no match
-        self.assertEqual(classify_news("Community Post", "We published a patch yesterday")["category"], "版本更新")
+        body_hit = classify_news("Community Post", "We published a patch yesterday")
+        self.assertEqual(body_hit["category"], "版本更新")
+        self.assertEqual(body_hit["matched_source"], "body_300")
+        self.assertEqual(body_hit["matched_term"].lower(), "patch")
 
 
 class CleanHtmlTests(unittest.TestCase):
@@ -163,12 +171,22 @@ class DashboardUpgradeTests(unittest.TestCase):
         self.assertIn("track_news_coverage", checks)
 
     def test_news_archive_contract(self):
-        index_payload = json.loads((ROOT / "docs" / "data" / "news-index.json").read_text(encoding="utf-8"))
+        shards_dir = ROOT / "docs" / "data" / "news-shards"
+        manifest = json.loads((shards_dir / "manifest.json").read_text(encoding="utf-8"))
+        recent = json.loads((shards_dir / "recent.json").read_text(encoding="utf-8"))
         data = json.loads((ROOT / "docs" / "data.json").read_text(encoding="utf-8"))
-        self.assertEqual(index_payload["total"], len(index_payload["items"]))
-        self.assertEqual(index_payload["total"], data["stats"]["news_items"])
-        first = index_payload["items"][0]
-        for key in ["gid", "slug", "game", "track", "title", "url", "date", "category", "snippet"]:
+        self.assertFalse((ROOT / "docs" / "data" / "news-index.json").exists(), "legacy 5.69MB index should be replaced by shards")
+        self.assertEqual(manifest["total"], data["stats"]["news_items"])
+        self.assertEqual(manifest["recent_count"], len(recent["items"]))
+        self.assertLess(manifest["recent_bytes"], 1024 * 1024, "recent shard should stay under 1MB")
+        yearly_total = 0
+        for shard in manifest["shards"]:
+            payload = json.loads((shards_dir / shard["file"]).read_text(encoding="utf-8"))
+            self.assertEqual(payload["count"], len(payload["items"]))
+            yearly_total += payload["count"]
+        self.assertEqual(yearly_total, manifest["total"])
+        first = recent["items"][0]
+        for key in ["gid", "slug", "game", "track", "title", "url", "date", "category", "matched_source", "matched_term", "snippet"]:
             self.assertIn(key, first)
         self.assertNotIn("contents", first)
         cs2 = json.loads((ROOT / "docs" / "data" / "news" / "cs2.json").read_text(encoding="utf-8"))
@@ -177,6 +195,25 @@ class DashboardUpgradeTests(unittest.TestCase):
         self.assertIn("contents", cs2["items"][0])
         for game in data["games"]:
             self.assertTrue((ROOT / "docs" / "data" / "news" / f"{game['slug']}.json").exists())
+
+    def test_release_db_roundtrip(self):
+        import sqlite3
+        import tempfile
+        from gamepulse.release_db import pack_db, unpack_db
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            src = tdir / "src.db"
+            conn = sqlite3.connect(src)
+            conn.execute("CREATE TABLE t (id INTEGER PRIMARY KEY, val TEXT)")
+            conn.execute("INSERT INTO t VALUES (1, 'ok')")
+            conn.commit()
+            conn.close()
+            meta = pack_db(src, tdir / "out")
+            dst = tdir / "dst.db"
+            res = unpack_db(Path(meta["gz_path"]), Path(meta["sha_path"]), dst)
+            self.assertTrue(res["verified"])
+            self.assertEqual(dst.stat().st_size, src.stat().st_size)
 
     def test_monitor_workbench_contract(self):
         html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")

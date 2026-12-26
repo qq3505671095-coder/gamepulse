@@ -34,7 +34,7 @@
   - `build_news_archive` 生成 `news-index`（不含正文）与按游戏的正文分片；`compute_cadence` 计算近 30/90/365 天、类型计数、近 12 个月月度计数、版本更新间隔中位数（至少 3 个间隔）。
   - `build_dashboard` 保留旧 `data.json` 字段并新增 `track`、`cadence`、`tracks`、`cadence_reference_date` 等增量字段；`stats.news_items` 为公告归档总量。
   - `compute_observation` / `build_event_study` / 14 天门槛保持原逻辑。
-- `gamepulse/report.py` 输出 `docs/index.html`、`docs/assets/monitor.*`、`docs/data.json`、`docs/data/news-index.json`、`docs/data/news/<slug>.json`、`README.md`、`reports/latest.md`、`reports/weekly_<ISO周>.md`、`docs/report.md`、`docs/weekly.md`、`CAREER_PREP.md`。
+- `gamepulse/report.py` 输出 `docs/index.html`、`docs/assets/monitor.*`、`docs/data.json`、`docs/data/news-index.json`、`docs/data/news/<slug>.json`、`README.md`、`reports/latest.md`、`reports/weekly_<ISO周>.md`、`docs/report.md`、`docs/weekly.md`。
 - 前端 `gamepulse/web/assets/monitor.js` 首页并行加载 `data.json` + `data/news-index.json`，点击公告时按游戏懒加载 `data/news/<slug>.json`。
 
 ## 模板与自动刷新
@@ -60,6 +60,7 @@ py -3 -m unittest discover -s tests -v
 - **不要把观察期内的采样画成趋势线**：页面已移除 `snapshotChart` / sparkline；在线只做采样日志。`observation.ready` 在满 14 个快照前必须保持 false，不要补造趋势/异常/事件结论。
 - 当前在线是每天 08:15 北京时间的时间点快照，不是 DAU；不同日期采集时刻不同，不能算日环比。SteamCharts 是第三方背景，官方周榜只代表是否进入周榜。
 - 公告类型是关键词规则（补偿 > 反作弊 > 维护 > 赛事 > 版本更新 > 活动 > 其他），会有误判；页面上必须保留原文链接与口径提醒。24 款为编辑样本，不是 Steam 全市场。
-- `news-index.json` 不含正文（约 6MB 原始、gzip 约 1MB），正文在 `docs/data/news/<slug>.json`；不要把全部正文塞回 `data.json` 或 index。`data.json` 每款只保留最近 20 条摘要用于兼容旧字段。
-- 旧 `DECISION_BRIEF.md`、`search-index.json`、workbench 模板/全局命令面板已删除，不要重新引入跨项目入口或求职口径。
+- 公告分片：`docs/data/news-shards/manifest.json` + `recent.json`（近 90 天，约 195 KB）+ `<year>.json`（15 个按年分片，按需懒加载）；旧 `news-index.json` 已移除。每条公告含 `matched_source`（`title` / `body_300` / `none`）与 `matched_term`。
+- `.github/workflows/update.yml` 改为双槽定时（`00:15` + `06:15 UTC`，当天 24 款快照已齐时自动跳过）+ `git pull --rebase` + `permissions: contents: write, issues: write`，失败或超 26 小时未成功时用内置 `GITHUB_TOKEN` 自动开/评论单条告警 Issue。
+- DB 资产外置（含切流门禁）：`gamepulse/release_db.py` 打包 `gamepulse.db.gz` + SHA256 至 Release tag `data-latest`；首次 Release 上传与校验通过后，再在 `main` 执行 `git rm --cached data/gamepulse.db` 并写入 `.gitignore`（不改写历史）。详见 `docs/adr/0004-sharded-news-and-github-release-db.md`。
 - 依赖 `pandas` / `requests` 的 SteamCharts 抓取只在 `init` / `backfill` 时运行；日常 `update` 不抓 SteamCharts。

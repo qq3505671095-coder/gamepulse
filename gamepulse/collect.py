@@ -20,7 +20,7 @@ STEAM_TOP_GAMES_URL = "https://api.steampowered.com/ISteamChartsService/GetMostP
 STEAMCHARTS_APP_URL = "https://steamcharts.com/app/{app_id}"
 
 HEADERS = {
-    "User-Agent": "GamePulse/0.1 (portfolio data project; polite low-volume collector)",
+    "User-Agent": "GamePulse/0.1 (independent public data project; polite low-volume collector)",
     "Accept": "application/json, text/html;q=0.9, */*;q=0.8",
 }
 
@@ -102,11 +102,32 @@ def classify_news(title: str, contents: str | None = None) -> dict[str, Any]:
     Title is checked first; only when no rule matches do we look at the first
     300 characters of the body (to avoid incidental words deep in patch notes).
     """
-    tags = [name for name, pattern in CATEGORY_RULES if pattern.search(title or "")]
+    tags: list[str] = []
+    matches: list[dict[str, str]] = []
+    title_text = title or ""
+    for name, pattern in CATEGORY_RULES:
+        hit = pattern.search(title_text)
+        if hit:
+            tags.append(name)
+            matches.append({"category": name, "source": "title", "term": hit.group(0)})
+    source = "title" if tags else "none"
     if not tags and contents:
         body = str(contents)[:300]
-        tags = [name for name, pattern in CATEGORY_RULES if pattern.search(body)]
-    return {"category": tags[0] if tags else "其他", "tags": tags}
+        for name, pattern in CATEGORY_RULES:
+            hit = pattern.search(body)
+            if hit:
+                tags.append(name)
+                matches.append({"category": name, "source": "body_300", "term": hit.group(0)})
+        if tags:
+            source = "body_300"
+    primary = matches[0] if matches else None
+    return {
+        "category": tags[0] if tags else "其他",
+        "tags": tags,
+        "matched_source": source,
+        "matched_term": primary["term"] if primary else None,
+        "matches": matches,
+    }
 
 
 def _number(value: Any) -> float | None:
@@ -292,7 +313,7 @@ def collect_steamcharts_history(
     """Seed monthly history from SteamCharts.
 
     This is intentionally separate from the daily official update. Run it once
-    to bootstrap the portfolio demo; daily updates only use Valve's endpoints.
+    to seed historical monthly background; daily updates only use Valve's endpoints.
     """
 
     session = session or requests.Session()

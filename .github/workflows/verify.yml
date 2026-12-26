@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+env:
+  RELEASE_TAG: data-latest
+  GH_TOKEN: ${{ github.token }}
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -19,6 +23,17 @@ jobs:
           cache: pip
       - name: Install dependencies
         run: pip install -r requirements.txt
+      - name: Restore gamepulse.db from Release data-latest if available
+        run: |
+          mkdir -p .tmp_release data
+          if gh release download "$RELEASE_TAG" --pattern "gamepulse.db.gz*" --dir .tmp_release; then
+            python -m gamepulse.release_db unpack --gz .tmp_release/gamepulse.db.gz --sha .tmp_release/gamepulse.db.gz.sha256 --db data/gamepulse.db
+          elif [ -f data/gamepulse.db ]; then
+            echo "Using tracked bootstrap data/gamepulse.db"
+          else
+            echo "Missing gamepulse.db in both Release and repository" >&2
+            exit 1
+          fi
       - name: Run tests and data invariants
         run: python -m unittest discover -s tests -v
       - name: Run SQL metric checks
