@@ -12,4 +12,7 @@ data/*.db-shm
 .tmp/
 .tmp_*.json
 .tmp_*.err
+.tmp_release/
+data/gamepulse.db
+data/gamepulse.db.tmp
 CAREER_PREP.md

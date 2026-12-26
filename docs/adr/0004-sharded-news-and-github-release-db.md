@@ -22,3 +22,4 @@
 - 首屏公告索引载荷从 5.69 MB 降至百 KB 级。
 - 零新账号、零外部 Secret，每日定时任务可靠性与可观测性显著提升。
 - 历史 `main` 仓库体积在首次 Release 切流后不再随每日刷新继续膨胀。
+- **切流执行记录（2026-12-26）**：已发布 Release `data-latest`（2026-12-26 快照，gzip 3,410,740 字节，SHA256 `5f5492f3e9273b18023937068e91742f645c1242bbc2148adedac351ca3927df` 已远程核对），并从 `main` 执行 `git rm --cached data/gamepulse.db` + `.gitignore`。
