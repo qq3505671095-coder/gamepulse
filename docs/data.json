@@ -1,6 +1,6 @@
 {
   "title": "GamePulse · Steam 竞品运营动态台",
-  "generated_at": "2026-12-27T05:44:37+00:00",
+  "generated_at": "2026-12-27T22:55:51+00:00",
   "games": [
     {
       "app_id": 730,
@@ -466,10 +466,10 @@
         "reference_date": "2026-12-27",
         "news_total": 466,
         "last_30d": 4,
-        "last_90d": 18,
+        "last_90d": 17,
         "last_12m": 79,
         "category_counts_90d": {
-          "版本更新": 15,
+          "版本更新": 14,
           "赛事": 3
         },
         "category_counts_12m": {
@@ -478,7 +478,7 @@
           "其他": 6,
           "活动": 2
         },
-        "updates_90d": 15,
+        "updates_90d": 14,
         "updates_12m": 63,
         "last_news_at": "2026-12-16",
         "last_update_at": "2026-12-16",
@@ -1052,10 +1052,10 @@
         "reference_date": "2026-12-27",
         "news_total": 632,
         "last_30d": 11,
-        "last_90d": 46,
+        "last_90d": 45,
         "last_12m": 198,
         "category_counts_90d": {
-          "版本更新": 23,
+          "版本更新": 22,
           "反作弊": 8,
           "活动": 8,
           "其他": 6,
@@ -1068,7 +1068,7 @@
           "活动": 24,
           "赛事": 2
         },
-        "updates_90d": 23,
+        "updates_90d": 22,
         "updates_12m": 110,
         "last_news_at": "2026-12-23",
         "last_update_at": "2026-12-16",
@@ -6154,18 +6154,18 @@
       ],
       "update_news_30d": 7,
       "signal_counts_30d": {
-        "其他": 6,
+        "其他": 4,
         "活动": 4,
         "版本更新": 4
       },
       "cadence": {
         "reference_date": "2026-12-27",
         "news_total": 1450,
-        "last_30d": 14,
-        "last_90d": 37,
+        "last_30d": 12,
+        "last_90d": 36,
         "last_12m": 125,
         "category_counts_90d": {
-          "其他": 22,
+          "其他": 21,
           "活动": 7,
           "版本更新": 6,
           "赛事": 2
@@ -11145,11 +11145,11 @@
         "reference_date": "2026-12-27",
         "news_total": 588,
         "last_30d": 8,
-        "last_90d": 14,
+        "last_90d": 13,
         "last_12m": 47,
         "category_counts_90d": {
           "版本更新": 10,
-          "其他": 3,
+          "其他": 2,
           "赛事": 1
         },
         "category_counts_12m": {
@@ -13493,15 +13493,15 @@
     "tracks": 5,
     "official_snapshots": 87,
     "news_items": 13657,
-    "news_last_30d": 146,
-    "news_last_90d": 404,
+    "news_last_30d": 144,
+    "news_last_90d": 400,
     "news_last_12m": 1631,
     "latest_snapshot_date": "2026-12-27",
     "first_news_date": "2012-06-01",
     "latest_news_date": "2026-12-24",
     "tracked_days_max": 6,
     "games_observing": 24,
-    "freshness_days": 0
+    "freshness_days": 1
   },
   "observation_config": {
     "min_days": 14,
@@ -13535,7 +13535,7 @@
     },
     {
       "item": "快照新鲜度",
-      "value": "0 天前",
+      "value": "1 天前",
       "expect": "≤ 2 天",
       "ok": true
     },
@@ -13583,7 +13583,7 @@
     },
     {
       "field": "news / cadence",
-      "meaning": "Valve 官方 Community Announcements 全量回填；cadence 按最新快照日为基准计算近 30/90/365 天公告与版本更新节奏。"
+      "meaning": "Valve 官方 Community Announcements 全量回填；按公告的 UTC 发布日期计数。近 N 天包含最新快照日期及此前 N−1 个日期。"
     },
     {
       "field": "category",
@@ -13611,7 +13611,7 @@
     },
     {
       "field": "event_study",
-      "meaning": "快照满 14 天后，对版本/活动/赛事公告比较公告前后各 3 个自然日的快照均值；是初筛，未控制周末与叠加活动。"
+      "meaning": "快照满 14 天后，对版本/活动/赛事公告按北京时间剔除发布当天，比较前后各 3 个自然日的快照均值；是初筛，未控制周末与叠加活动。"
     },
     {
       "field": "ranking",
@@ -13619,7 +13619,7 @@
     },
     {
       "field": "monthly_history",
-      "meaning": "SteamCharts 月度平均/峰值在线（第三方历史背景），仅用于档案例背景。"
+      "meaning": "SteamCharts 月度平均/峰值在线（第三方历史背景），仅用于档案背景。"
     }
   ],
   "sources": [
@@ -13630,7 +13630,7 @@
     "24 款游戏是按赛道挑选的编辑样本，不是 Steam 全市场；未入样游戏不代表热度低。",
     "公告类型是关键词规则，存在漏判/误判；公告可能包含重复、跨区或社区活动内容，需要点开原文复核。",
     "公告数量与版本节奏是官方公告行为，不等于玩家活跃、收入或版本质量；不能据此断言公告带来玩家涨跌。",
-    "Steam 当前在线人数是每日 08:15（北京时间）的时间点快照，不是 DAU；不同日期的采集时刻差异让它不能充当严格日环比。",
+    "Steam 在线人数按实际采集时刻记录。单次采样无法估计 DAU，时刻差异也会影响跨日比较。",
     "观察期规则：累计快照 ≥14 天后才计算 7 日均值 vs 基线；|z|≥2 仅表示相对自身基线波动较大，不等于版本更新带来的因果效果。",
     "事件研究仅为公告前后各 3 天均值对比的初筛，未控制周末、节假日与叠加活动，不构成因果结论；快照不足 14 天时只显示观察中。",
     "SteamCharts 月度数据为第三方统计，适合做趋势背景，不作为官方口径。"

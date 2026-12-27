@@ -34,6 +34,7 @@
   <nav class="gp-nav" aria-label="主导航">
     <div class="nav-inner">
       <button type="button" class="nav-tab active" data-view="feed">动态流</button>
+      <button type="button" class="nav-tab" data-view="calendar">公告日历</button>
       <button type="button" class="nav-tab" data-view="dossiers">游戏档案</button>
       <button type="button" class="nav-tab" data-view="rules">数据与规则</button>
       <span class="nav-status" id="navStatus"></span>
@@ -50,7 +51,7 @@
           </div>
           <label class="search-box">
             <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
-            <input id="feedSearch" type="search" placeholder="搜索公告标题、摘要、游戏…" autocomplete="off" aria-label="搜索公告">
+            <input id="feedSearch" type="search" placeholder="搜游戏名、App ID、公告标题或摘要" autocomplete="off" aria-label="搜索公告">
             <kbd>/</kbd>
           </label>
           <div class="chip-row" id="dateChips" role="group" aria-label="时间范围"></div>
@@ -60,19 +61,48 @@
             <label>公告类型<select id="feedCategory"></select></label>
           </div>
           <div class="list-bar">
-            <span id="feedCount">载入中…</span>
+            <span id="feedCount" role="status">载入中…</span>
             <div class="list-actions">
               <button type="button" class="mini-btn" id="exportCsv">导出 CSV</button>
               <button type="button" class="text-btn" id="feedReset">重置</button>
             </div>
           </div>
+          <div id="shardStatus" role="status" hidden></div>
           <div class="feed-list" id="feedList" role="list" aria-label="公告列表"></div>
           <button type="button" class="load-more" id="feedMore" hidden>加载更多</button>
         </aside>
         <section class="feed-main" id="feedMain" aria-live="polite">
+          <button type="button" class="text-btn back-feed" id="backFeed">返回公告列表</button>
           <article class="detail-panel" id="feedDetail"></article>
           <section class="context-panel" id="feedContext"></section>
         </section>
+      </div>
+    </section>
+
+    <section class="view" id="view-calendar" data-view-panel="calendar" hidden>
+      <div class="page-wrap calendar-wrap">
+        <div class="calendar-title">
+          <div>
+            <h1>公告日历</h1>
+            <p id="calendarRange"></p>
+          </div>
+          <div class="calendar-filters">
+            <label>时间<select id="calendarDays"><option value="7">近 7 天</option><option value="30" selected>近 30 天</option></select></label>
+            <label>赛道<select id="calendarTrack"></select></label>
+            <label>公告类型<select id="calendarCategory"></select></label>
+            <button type="button" class="mini-btn" id="calendarExport">导出对照表</button>
+          </div>
+        </div>
+        <div class="calendar-layout">
+          <section class="calendar-board" aria-label="分游戏公告时间表">
+            <div class="calendar-legend"><span id="calendarSummary" role="status"></span>
+              <span class="scale">0 <i></i><i></i><i></i><i></i> 4 条及以上</span>
+            </div>
+            <div id="calendarGrid"></div>
+          </section>
+          <aside class="calendar-detail" id="calendarDetail" aria-live="polite" tabindex="-1"></aside>
+        </div>
+        <p class="note-line">按公告的 UTC 发布日期计数。类型来自关键词匹配，点击日期格可核对原文。公告条数仅反映收录的发布频次。</p>
       </div>
     </section>
 
@@ -108,6 +138,7 @@
       <a href="https://github.com/qq3505671095-coder/gamepulse/blob/main/README.md" target="_blank" rel="noopener">复现说明</a>
     </div>
   </footer>
+  <script src="assets/calendar.js"></script>
   <script src="assets/monitor.js"></script>
 </body>
 </html>

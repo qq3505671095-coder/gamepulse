@@ -6,7 +6,7 @@ import statistics
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
-from .collect import classify_news
+from .collect import CHINA_TZ, classify_news, today_china
 
 
 def fmt_number(value: int | float | None) -> str:
@@ -45,6 +45,13 @@ def parse_published_date(value: Any) -> date | None:
         return date.fromisoformat(str(value)[:10])
     except ValueError:
         return None
+
+
+def window_start(reference_date: date, days: int) -> date:
+    """First date of exactly N calendar dates, including the reference date."""
+    if days < 1:
+        raise ValueError("days must be positive")
+    return reference_date - timedelta(days=days - 1)
 
 
 def _compact_text(value: str | None, limit: int | None = None) -> str:
@@ -89,8 +96,8 @@ def compute_cadence(news: list[dict[str, Any]], reference_date: date) -> dict[st
     dated.sort(key=lambda pair: pair[0])
 
     def window(days: int) -> list[tuple[date, str]]:
-        cutoff = reference_date - timedelta(days=days)
-        return [pair for pair in dated if pair[0] >= cutoff]
+        cutoff = window_start(reference_date, days)
+        return [pair for pair in dated if cutoff <= pair[0] <= reference_date]
 
     last_30 = window(30)
     last_90 = window(90)
@@ -113,7 +120,8 @@ def compute_cadence(news: list[dict[str, Any]], reference_date: date) -> dict[st
     month_counts: dict[str, int] = {}
     for published, _ in dated:
         label = f"{published.year:04d}-{published.month:02d}"
-        month_counts[label] = month_counts.get(label, 0) + 1
+        if published <= reference_date:
+            month_counts[label] = month_counts.get(label, 0) + 1
 
     return {
         "reference_date": reference_date.isoformat(),
@@ -194,11 +202,11 @@ def compute_observation(
     z = ((avg7 - bmean) / bstd) if (bstd is not None and bstd > 0) else None
     anomaly = bool(z is not None and abs(z) >= 2.0)
     status = (
-        f"7 日均值 {avg7:,.0f} vs 基线 {bmean:,.0f}（{ratio:+.1%}）"
+        f"{recent_days} 次采样均值 {avg7:,.0f}，较基线 {bmean:,.0f} 变化 {ratio - 1:+.1%}"
         if ratio is not None
-        else f"7 日均值 {avg7:,.0f}"
+        else f"{recent_days} 次采样均值 {avg7:,.0f}"
     )
-    status += " · 异常波动" if anomaly else " · 正常范围"
+    status += "，基线波动不足，无法计算 z" if z is None else ("，需复查" if anomaly else "，未达异常阈值")
     result.update(
         {
             "observing": False,
@@ -238,10 +246,14 @@ def build_event_study(snapshots: list[dict], news: list[dict], ready: bool) -> d
     for item in news:
         if item.get("category") not in {"版本更新", "活动", "赛事"}:
             continue
-        published = parse_published_date(item.get("published_at"))
-        if not published:
+        # Snapshot dates use Asia/Shanghai. Exclude the announcement day,
+        # since the sample may precede or follow publication.
+        try:
+            ts = datetime.fromisoformat(str(item["published_at"]).replace("Z", "+00:00"))
+            published = ts.astimezone(CHINA_TZ).date() if ts.tzinfo else ts.date()
+        except (KeyError, TypeError, ValueError):
             continue
-        pre = [value for day, value in pairs if 0 <= (published - day).days <= 3]
+        pre = [value for day, value in pairs if 0 < (published - day).days <= 3]
         post = [value for day, value in pairs if 0 < (day - published).days <= 3]
         if len(pre) >= 2 and len(post) >= 2:
             pre_mean = sum(pre) / len(pre)
@@ -261,7 +273,7 @@ def build_event_study(snapshots: list[dict], news: list[dict], ready: bool) -> d
     events.sort(key=lambda event: event["date"], reverse=True)
     return {
         "ready": True,
-        "note": "初筛：比较公告前后各 3 个自然日的官方快照均值；未控制周末与叠加活动，仅作方向性信号，不是因果效应。",
+        "note": "按北京时间排除发布当天，比较前后各 3 天的快照均值，每侧至少 2 次采样。未控制周末与叠加活动，不是因果效应。",
         "events": events[:8],
     }
 
@@ -356,10 +368,10 @@ def build_game_card(
         for item in enriched_news[:20]
     ]
     counts_30d: dict[str, int] = {}
-    cutoff_30d = reference_date - timedelta(days=30)
+    cutoff_30d = window_start(reference_date, 30)
     for item in enriched_news:
         published = parse_published_date(item.get("published_at"))
-        if published and published >= cutoff_30d:
+        if published and cutoff_30d <= published <= reference_date:
             counts_30d[item["category"]] = counts_30d.get(item["category"], 0) + 1
     observation = compute_observation(snapshot_history, **(obs_cfg or {}))
     event_study = build_event_study(snapshot_history, enriched_news, observation["ready"])
@@ -375,7 +387,7 @@ def build_game_card(
         for item in enriched_news
         if item.get("is_update")
         and (published := parse_published_date(item.get("published_at"))) is not None
-        and published >= cutoff_30d
+        and cutoff_30d <= published <= reference_date
     )
     return {
         "app_id": app_id,
@@ -420,14 +432,11 @@ def build_news_archive(conn: sqlite3.Connection, config: dict) -> dict[str, Any]
     by_game: dict[str, list[dict[str, Any]]] = {
         game["slug"]: [] for game in config["games"]
     }
-    latest_date_str = ""
     for raw in rows:
         row = dict(raw)
         classification = classify_news(row.get("title"), row.get("contents"))
         content = (row.get("contents") or "").strip()
         d_str = str(row.get("published_at") or "")[:10] or None
-        if d_str and d_str > latest_date_str:
-            latest_date_str = d_str
         item = {
             "gid": row["gid"],
             "slug": row["slug"],
@@ -448,9 +457,13 @@ def build_news_archive(conn: sqlite3.Connection, config: dict) -> dict[str, Any]
         detail = dict(item)
         detail["contents"] = content
         by_game.setdefault(row["slug"], []).append(detail)
-    ref_date = date.fromisoformat(latest_date_str) if latest_date_str else datetime.now(timezone.utc).date()
-    recent_cutoff = (ref_date - timedelta(days=90)).isoformat()
-    recent_items = [item for item in index if item.get("date") and item["date"] >= recent_cutoff]
+    snapshot = conn.execute("SELECT MAX(snapshot_date) FROM player_snapshots").fetchone()[0]
+    ref_date = date.fromisoformat(snapshot or today_china())
+    recent_cutoff = window_start(ref_date, 90).isoformat()
+    recent_items = [
+        item for item in index
+        if item.get("date") and recent_cutoff <= item["date"] <= ref_date.isoformat()
+    ]
     return {
         "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "total": len(index),
@@ -471,14 +484,14 @@ def build_dashboard(conn: sqlite3.Connection, config: dict) -> dict[str, Any]:
     reference_date = (
         date.fromisoformat(str(latest_snapshot)[:10])
         if latest_snapshot
-        else datetime.now(timezone.utc).date()
+        else date.fromisoformat(today_china())
     )
     games = [
         build_game_card(conn, game, history_months, obs_cfg, reference_date)
         for game in config["games"]
     ]
     snapshot_dates = [game["snapshot"]["snapshot_date"] for game in games if game.get("snapshot")]
-    today = datetime.now(timezone.utc).date()
+    today = date.fromisoformat(today_china())
     latest_date = date.fromisoformat(max(snapshot_dates)) if snapshot_dates else None
     freshness_days = (today - latest_date).days if latest_date else None
     tracks = list(config.get("tracks") or [])
@@ -499,14 +512,22 @@ def build_dashboard(conn: sqlite3.Connection, config: dict) -> dict[str, Any]:
     check("跟踪游戏数", f"{len(games)} 款", len(games) == len(config["games"]), f"{len(config['games'])} 款")
     check("覆盖赛道数", f"{len(tracks)} 条", len(tracks) == len(config.get("tracks", tracks)), "5 条")
     check("每款游戏均有官方快照", f"{sum(1 for g in games if g.get('snapshot'))}/{len(games)}", all(g.get("snapshot") for g in games), "全部")
-    check("最新快照日期", str(latest_snapshot or "—"), bool(latest_snapshot), "不晚于今天")
-    check("快照新鲜度", f"{freshness_days} 天前" if freshness_days is not None else "—", freshness_days is not None and freshness_days <= 2, "≤ 2 天")
+    check("最新快照日期", str(latest_snapshot or "—"), bool(latest_snapshot) and latest_date <= today, "不晚于今天")
+    check("快照新鲜度", f"{freshness_days} 天前" if freshness_days is not None else "—", freshness_days is not None and 0 <= freshness_days <= 2, "≤ 2 天")
     check("公告归档总量", f"{total_news:,} 条", total_news > 0 and all(count > 0 for count in news_counts), "每款游戏均有公告")
     check("每款游戏公告数", f"最少 {min(news_counts) if news_counts else 0} 条", bool(news_counts) and min(news_counts) >= 50, "≥ 50 条")
     check("公告历史跨度", f"{str(first_news or '—')[:10]} — {str(latest_news or '—')[:10]}", bool(first_news), "覆盖多年历史")
     check("公告分类完整", f"{sum(1 for g in games if g['cadence']['news_total'])}/{len(games)}", all(g["cadence"]["news_total"] > 0 for g in games), "每款可分类")
     check("每款游戏快照天数", f"最少 {min(snapshot_counts) if snapshot_counts else 0} / 最多 {max(snapshot_counts) if snapshot_counts else 0} 天", all(day >= 1 for day in snapshot_counts), "≥ 1 天")
-    check("观察期保护", f"{sum(1 for g in games if g['observation']['observing'])}/{len(games)} 款观察中", True, "未满 14 天不输出趋势结论")
+    protected = all(
+        g["observation"]["ready"] == g["event_study"]["ready"]
+        == (g["observation"]["days"] >= g["observation"]["needed"])
+        and (g["observation"]["ready"] or (
+            g["observation"]["avg_7d"] is None and not g["event_study"]["events"]
+        ))
+        for g in games
+    )
+    check("观察期保护", f"{sum(1 for g in games if g['observation']['observing'])}/{len(games)} 款观察中", protected, "未满 14 天不输出趋势结论")
 
     return {
         "title": "GamePulse · Steam 竞品运营动态台",
@@ -533,16 +554,16 @@ def build_dashboard(conn: sqlite3.Connection, config: dict) -> dict[str, Any]:
         "data_quality": checks,
         "data_dictionary": [
             {"field": "track", "meaning": "项目自选的 5 条赛道分层（竞技射击 / MOBA·竞技动作 / MMO·刷宝 / 生存建造 / 合作·长线独立）；是编辑分组，不是 Steam 官方品类。"},
-            {"field": "news / cadence", "meaning": "Valve 官方 Community Announcements 全量回填；cadence 按最新快照日为基准计算近 30/90/365 天公告与版本更新节奏。"},
+            {"field": "news / cadence", "meaning": "Valve 官方 Community Announcements 全量回填；按公告的 UTC 发布日期计数。近 N 天包含最新快照日期及此前 N−1 个日期。"},
             {"field": "category", "meaning": "公告类型：按标题优先、正文前 300 字回退的关键词规则分为版本更新 / 活动 / 赛事 / 补偿 / 维护 / 反作弊 / 其他；可复核，不等于官方分类。"},
             {"field": "update_interval_median_days", "meaning": "近 12 个月相邻“版本更新”公告的间隔中位数（天），至少 3 个间隔才计算；仅作节奏参考。"},
             {"field": "current_players", "meaning": "官方 GetNumberOfCurrentPlayers 的最新时间点在线人数；不是 DAU，也不是全平台在线。"},
             {"field": "current_vs_30d_pct", "meaning": "最新时间点在线相对 SteamCharts 近 30 日均值的偏离；采样时点不同，仅作方向性参考。"},
             {"field": "snapshot_history", "meaning": "每款游戏的采样日志：日期、采集时刻、时间点在线人数；只展示记录，不把不同时刻的点连成趋势线。"},
             {"field": "observation", "meaning": "累计 ≥14 个每日快照后，比较最近 7 日均值与此前最多 28 天基线；|z|≥2 标为异常波动。未满 14 天只显示“观察中”。"},
-            {"field": "event_study", "meaning": "快照满 14 天后，对版本/活动/赛事公告比较公告前后各 3 个自然日的快照均值；是初筛，未控制周末与叠加活动。"},
+            {"field": "event_study", "meaning": "快照满 14 天后，对版本/活动/赛事公告按北京时间剔除发布当天，比较前后各 3 个自然日的快照均值；是初筛，未控制周末与叠加活动。"},
             {"field": "ranking", "meaning": "Valve Steam 官方周榜（GetMostPlayedGames）中的名次与周内峰值；未入榜不代表热度低。"},
-            {"field": "monthly_history", "meaning": "SteamCharts 月度平均/峰值在线（第三方历史背景），仅用于档案例背景。"},
+            {"field": "monthly_history", "meaning": "SteamCharts 月度平均/峰值在线（第三方历史背景），仅用于档案背景。"},
         ],
         "sources": [
             "Valve Steam Web API：GetNumberOfCurrentPlayers / GetNewsForApp（Community Announcements 全量回填）/ GetMostPlayedGames",
@@ -552,7 +573,7 @@ def build_dashboard(conn: sqlite3.Connection, config: dict) -> dict[str, Any]:
             "24 款游戏是按赛道挑选的编辑样本，不是 Steam 全市场；未入样游戏不代表热度低。",
             "公告类型是关键词规则，存在漏判/误判；公告可能包含重复、跨区或社区活动内容，需要点开原文复核。",
             "公告数量与版本节奏是官方公告行为，不等于玩家活跃、收入或版本质量；不能据此断言公告带来玩家涨跌。",
-            "Steam 当前在线人数是每日 08:15（北京时间）的时间点快照，不是 DAU；不同日期的采集时刻差异让它不能充当严格日环比。",
+            "Steam 在线人数按实际采集时刻记录。单次采样无法估计 DAU，时刻差异也会影响跨日比较。",
             "观察期规则：累计快照 ≥14 天后才计算 7 日均值 vs 基线；|z|≥2 仅表示相对自身基线波动较大，不等于版本更新带来的因果效果。",
             "事件研究仅为公告前后各 3 天均值对比的初筛，未控制周末、节假日与叠加活动，不构成因果结论；快照不足 14 天时只显示观察中。",
             "SteamCharts 月度数据为第三方统计，适合做趋势背景，不作为官方口径。",

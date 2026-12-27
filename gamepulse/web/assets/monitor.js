@@ -9,7 +9,7 @@
     { value: 7, label: "7 天" },
     { value: 30, label: "30 天" },
     { value: 90, label: "90 天" },
-    { value: 365, label: "12 个月" },
+    { value: 365, label: "365 天" },
     { value: 0, label: "全部" },
   ];
 
@@ -20,7 +20,8 @@
     archiveItems: [],
     loadedShards: new Set(),
     shardPromises: new Map(),
-    shardsLoading: false,
+    failedShards: new Set(),
+    calendar: { days: 30, track: "all", category: "all", slug: "", bin: -1 },
     view: "feed",
     range: 30,
     track: "all",
@@ -59,12 +60,7 @@
   };
 
   const dateTime = (value) => String(value || "").replace("T", " ").slice(0, 16);
-  const shiftDate = (iso, deltaDays) => {
-    if (!iso) return "";
-    const [year, month, day] = String(iso).slice(0, 10).split("-").map(Number);
-    const stamp = Date.UTC(year, (month || 1) - 1, day || 1) + deltaDays * 86400000;
-    return new Date(stamp).toISOString().slice(0, 10);
-  };
+  const shiftDate = PulseCalendar.offset;
 
   const categoryClass = (category) => {
     if (category === "版本更新") return "cat-update";
@@ -106,6 +102,11 @@
     const data = await dataResponse.json();
     const manifest = await manifestResponse.json();
     const recent = await recentResponse.json();
+    if (recent.count !== recent.items?.length || recent.count !== manifest.recent_count ||
+        recent.cutoff !== manifest.recent_cutoff || manifest.total !== data.stats.news_items ||
+        recent.cutoff !== shiftDate(data.cadence_reference_date, -89)) {
+      throw new Error("索引版本不一致，请待页面更新完成后刷新");
+    }
     return { data, manifest, archive: { total: manifest.total, items: recent.items || [] } };
   }
 
@@ -128,53 +129,57 @@
     }
   }
 
-  function neededShardFiles(range, query) {
-    const shards = state.manifest?.shards || [];
-    if (!shards.length) return [];
-    const hasQuery = Boolean((query || "").trim());
-    if (range === 0 || hasQuery) return shards.map((s) => s.file);
-    if (range > 0 && range <= 90) return [];
-    const cutoffYear = Number(shiftDate(referenceDate(), -range).slice(0, 4));
-    return shards.filter((s) => Number(s.year) >= cutoffYear || s.year === "unknown").map((s) => s.file);
+  function missingFiles() {
+    return PulseCalendar.filesForRange(state.manifest.shards, referenceDate(), state.range,
+      state.manifest.recent_cutoff).filter(file => !state.loadedShards.has(file));
   }
 
-  async function ensureShards(files) {
-    const missing = files.filter((file) => !state.loadedShards.has(file));
-    if (!missing.length) return false;
-    state.shardsLoading = true;
-    const countNode = $("#feedCount");
-    if (countNode) countNode.textContent = `正在加载历史分片（${missing.length} 个）…`;
-    await Promise.all(
-      missing.map((file) => {
-        if (state.shardPromises.has(file)) return state.shardPromises.get(file);
-        const promise = fetch(`data/news-shards/${encodeURIComponent(file)}`, { cache: "force-cache" })
-          .then((response) => {
-            if (!response.ok) throw new Error(`news-shards/${file}: ${response.status}`);
-            return response.json();
-          })
-          .then((payload) => {
-            mergeArchiveItems(payload.items || []);
-            state.loadedShards.add(file);
-            state.shardPromises.delete(file);
-          })
-          .catch((error) => {
-            state.shardPromises.delete(file);
-            console.error(error);
-          });
-        state.shardPromises.set(file, promise);
-        return promise;
-      })
-    );
-    state.shardsLoading = false;
-    return true;
+  async function fetchShard(file) {
+    const meta = state.manifest.shards.find(shard => shard.file === file);
+    const url = `data/news-shards/${encodeURIComponent(file)}?v=${encodeURIComponent(state.manifest.generated_at)}`;
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const payload = await response.json();
+    if (!Array.isArray(payload.items) || payload.items.length !== meta.count ||
+        new Set(payload.items.map(row => row.gid)).size !== meta.count) {
+      throw new Error("分片条目不完整");
+    }
+    return payload.items;
   }
 
-  function ensureShardsForCurrentFilter() {
-    const files = neededShardFiles(state.range, state.query);
-    if (!files.some((f) => !state.loadedShards.has(f))) return;
-    ensureShards(files).then((loaded) => {
-      if (loaded) renderFeed();
+  async function ensureShardsForCurrentFilter() {
+    const files = missingFiles().filter(f => !state.failedShards.has(f));
+    if (!files.length) return;
+    const payloads = await Promise.all(files.map(file => {
+      if (!state.shardPromises.has(file)) {
+        const request = fetchShard(file).catch(() => {
+          state.failedShards.add(file);
+          return null;
+        });
+        state.shardPromises.set(file, request);
+      }
+      return state.shardPromises.get(file);
+    }));
+    const rows = [];
+    files.forEach((file, i) => {
+      state.shardPromises.delete(file);
+      if (payloads[i] && !state.loadedShards.has(file)) {
+        rows.push(...payloads[i]);
+        state.loadedShards.add(file);
+      }
     });
+    if (rows.length) mergeArchiveItems(rows);
+    if (state.view === "feed") renderFeed();
+  }
+
+  // The dashboard already contains each game's 20 most recent items, even
+  // when none of them are in the last 90 days. Never derive a brief from
+  // whichever archive shards a visitor happens to have opened.
+  function recentFor(game) {
+    return (game.news || []).map(item => ({
+      ...item, date: item.published_at?.slice(0, 10), slug: game.slug,
+      game: game.short_name, track: game.track, snippet: item.summary,
+    }));
   }
 
   function buildMaps() {
@@ -195,6 +200,8 @@
     $("#feedCategory").innerHTML =
       '<option value="all">全部类型</option>' +
       categories.map((category) => `<option value="${esc(category)}">${esc(category)}</option>`).join("");
+    $("#calendarTrack").innerHTML = $("#feedTrack").innerHTML;
+    $("#calendarCategory").innerHTML = $("#feedCategory").innerHTML;
     $("#dateChips").innerHTML = RANGE_OPTIONS.map(
       (option) => `<button type="button" class="date-chip" data-range="${option.value}">${option.label}</button>`
     ).join("");
@@ -227,16 +234,21 @@
 
   function filteredFeed() {
     if (!state.data || !state.archive) return [];
-    const cutoff = state.range ? shiftDate(referenceDate(), -state.range) : null;
+    const cutoff = state.range ? shiftDate(referenceDate(), 1 - state.range) : null;
     const query = state.query.trim().toLowerCase();
+    const app = state.data.games.find(g => String(g.app_id) === query);
+    const terms = query.split(/\s+/);
     return (state.archive.items || []).filter((item) => {
-      if (cutoff && (!item.date || item.date < cutoff)) return false;
+      if (cutoff && (!item.date || item.date < cutoff || item.date > referenceDate())) return false;
       if (state.track !== "all" && item.track !== state.track) return false;
       if (state.game !== "all" && item.slug !== state.game) return false;
       if (state.category !== "all" && item.category !== state.category) return false;
+      if (app) return item.slug === app.slug;
       if (query) {
-        const haystack = `${item.title || ""} ${item.snippet || ""} ${item.game || ""} ${item.track || ""} ${item.category || ""} ${item.author || ""}`.toLowerCase();
-        if (!haystack.includes(query)) return false;
+        const game = gameBySlug(item.slug);
+        const haystack = [item.title, item.snippet, item.game, item.track, item.category,
+          item.author, item.slug, game?.app_id, game?.name].join(" ").toLowerCase();
+        if (!terms.every(token => haystack.includes(token))) return false;
       }
       return true;
     });
@@ -254,21 +266,23 @@
 
   function renderFeedList(list = filteredFeed()) {
     ensureSelection(list);
-    const partialNote =
-      state.range === 0 || (state.query || "").trim()
-        ? state.loadedShards.size < (state.manifest?.shards || []).length
-          ? " · 加载中"
-          : " · 全量"
-        : state.range <= 90
-          ? " · 90天"
-          : "";
-    $("#feedCount").textContent = `${fmtInt(list.length)} 条，前 ${fmtInt(Math.min(state.limit, list.length))}${partialNote}`;
+    const missing = missingFiles();
+    const failed = missing.filter(f => state.failedShards.has(f));
+    const label = state.range ? `近 ${state.range} 天` : "全部年份";
+    const status = $("#shardStatus");
+    status.hidden = !missing.length;
+    status.innerHTML = failed.length
+      ? `${failed.length} 个年份未载入，结果不全。<button type="button" class="text-btn" id="retryShards">重新加载</button>`
+      : `正在补齐 ${missing.length} 个年份，完成后可导出。`;
+    $("#exportCsv").disabled = !!missing.length || !list.length;
+    $("#feedCount").textContent = `${label} · ${missing.length ? "已载入 " : ""}${fmtInt(list.length)} 条`;
+    $("#feedList").setAttribute("aria-busy", String(missing.length > failed.length));
     const shown = list.slice(0, state.limit);
     $("#feedList").innerHTML = shown.length
       ? shown
           .map(
             (item) => `
-            <button type="button" class="feed-row ${item.gid === state.selectedGid ? "selected" : ""}" data-gid="${esc(item.gid)}" role="listitem">
+            <button type="button" class="feed-row ${item.gid === state.selectedGid ? "selected" : ""}" data-gid="${esc(item.gid)}" aria-pressed="${item.gid === state.selectedGid}">
               <span class="feed-row-top">
                 <span class="feed-row-date">${esc(item.date || "—")}</span>
                 <span class="game-chip">${esc(item.game)}</span>
@@ -279,6 +293,7 @@
             </button>`
           )
           .join("")
+      : missing.length ? '<div class="empty-state">历史公告尚未全部载入。</div>'
       : '<div class="empty-state">没有匹配的公告。<br>可以放宽时间范围或清空关键词。</div>';
     const more = $("#feedMore");
     more.hidden = list.length <= state.limit;
@@ -288,7 +303,7 @@
   function loadGameDetails(slug) {
     if (state.detailCache.has(slug)) return Promise.resolve(state.detailCache.get(slug));
     if (state.detailPromises.has(slug)) return state.detailPromises.get(slug);
-    const promise = fetch(`data/news/${encodeURIComponent(slug)}.json`, { cache: "force-cache" })
+    const promise = fetch(`data/news/${encodeURIComponent(slug)}.json`, { cache: "no-cache" })
       .then((response) => {
         if (!response.ok) throw new Error(`news/${slug}.json: ${response.status}`);
         return response.json();
@@ -328,7 +343,7 @@
     const host = $("#feedDetail");
     const item = state.selectedGid ? state.byGid.get(state.selectedGid) : null;
     if (!item) {
-      host.innerHTML = '<div class="empty-state">请选择左侧一条公告查看详情。</div>';
+      host.innerHTML = missingFiles().length ? "" : '<div class="empty-state">当前条件下没有公告。调整时间或清空搜索后重试。</div>';
       return;
     }
     const game = gameBySlug(item.slug);
@@ -351,10 +366,7 @@
         <button type="button" class="mini-btn" data-open-dossier="${esc(item.slug)}">查看游戏档案</button>
         <button type="button" class="mini-btn" data-export-one="${esc(item.slug)}">导出该游戏简报 .md</button>
       </div>
-      <p class="callout" style="margin-top:16px">
-        <b>口径提醒：</b>公告类型是按标题优先、正文前 300 字回退的关键词规则判定的检索线索，不代表 Valve 官方分类；
-        公告数量与节奏也不能证明公告带来了玩家变化。请打开原文核对完整内容。
-      </p>`;
+      <p class="source-note">公告类型由关键词匹配，完整内容以 Steam 原文为准。</p>`;
     loadGameDetails(item.slug)
       .then(() => updateDetailBody(item))
       .catch(() => {
@@ -379,20 +391,21 @@
       return;
     }
     const cadence = game.cadence;
-    const related = (state.bySlug.get(item.slug) || []).filter((row) => row.gid !== item.gid).slice(0, 4);
+    const related = recentFor(game).filter((row) => row.gid !== item.gid).slice(0, 4);
     const interval =
       cadence.update_interval_median_days !== null && cadence.update_interval_median_days !== undefined
         ? `${Number(cadence.update_interval_median_days).toFixed(1)} 天`
         : "—";
     host.innerHTML = `
+      ${peerStrip(game)}
       <section class="context-panel">
         <div class="context-title">
-          <h2>${esc(game.short_name)} 节奏上下文</h2>
+          <h2>${esc(game.short_name)} 公告节奏</h2>
           <button type="button" class="text-btn" data-open-dossier="${esc(game.slug)}">打开完整档案</button>
         </div>
         <div class="context-grid">
           <div class="context-box">
-            <h3>近 90 天公告 ${cadence.last_90d} 条，近 12 个月 ${cadence.last_12m} 条</h3>
+            <h3>以 ${esc(referenceDate())} 为基准</h3>
             <div class="mini-stats">
               <div class="mini-stat"><b>${fmtInt(cadence.last_30d)}</b><span>近 30 天公告</span></div>
               <div class="mini-stat"><b>${fmtInt(cadence.last_90d)}</b><span>近 90 天公告</span></div>
@@ -402,7 +415,7 @@
             </div>
             <div class="sample-banner">
               <span>最近更新：<b>${esc(cadence.last_update_at || "—")}</b></span>
-              <span>采样：<b>${esc(game.observation.status_text)}</b>（只记录，不推断趋势）</span>
+              <span>采样：<b>${esc(game.observation.status_text)}</b>${game.observation.ready ? "" : "（只记录，不推断趋势）"}</span>
             </div>
           </div>
           <div class="context-box">
@@ -426,6 +439,155 @@
     renderFeedList(list);
     renderFeedDetail();
     renderFeedContext();
+  }
+
+  /* ---------- Calendar: equal-length windows, not player activity ---------- */
+
+  const dayLabel = day => day.slice(5).replace("-", "/");
+  const periodLabel = bin => bin.start === bin.end ? dayLabel(bin.start) : `${dayLabel(bin.start)}–${dayLabel(bin.end)}`;
+  const changeLabel = row => `${row.total > row.previous ? "+" : ""}${row.total - row.previous}`;
+  const band = n => Math.min(4, n);
+
+  function calendarData() {
+    const { days, track, category } = state.calendar;
+    const games = state.data.games.filter(g => track === "all" || g.track === track);
+    return PulseCalendar.compare(games, state.archiveItems, referenceDate(), days, category);
+  }
+
+  function peerStrip(game) {
+    const period = PulseCalendar.compare(gamesByTrack(game.track), state.archiveItems, referenceDate(), 30, "all");
+    return `<section class="peer-strip">
+      <div class="context-title"><h2>同赛道近 30 天公告</h2>
+        <button type="button" class="text-btn" data-compare="${esc(game.slug)}">打开公告日历</button>
+      </div>
+      <div class="peer-grid">${period.rows.map(row => `<button type="button" data-compare="${esc(row.game.slug)}"
+        class="peer${row.game.slug === game.slug ? " current" : ""}"
+        title="${esc(row.game.name)}，近 30 天 ${row.total} 条，前 30 天 ${row.previous} 条">
+        <span>${esc(row.game.short_name)}</span><b>${row.total}</b>
+        <span aria-hidden="true" class="peer-bins">${row.cells.map(c => `<i data-band="${band(c.length)}"></i>`).join("")}</span>
+      </button>`).join("")}</div>
+      <p class="source-note">${dayLabel(period.start)} 至 ${dayLabel(period.end)}，每格 3 天。颜色越亮，发布越密集。</p>
+    </section>`;
+  }
+
+  function renderCalendar() {
+    const c = state.calendar;
+    $("#calendarDays").value = String(c.days);
+    $("#calendarTrack").value = c.track;
+    $("#calendarCategory").value = c.category;
+    const period = calendarData();
+    const { rows, bins, step } = period;
+    const sum = rows.reduce((total, row) => total + row.total, 0);
+    const active = rows.filter(row => row.total > 0).length;
+    $("#calendarRange").textContent = `${period.start} 至 ${period.end}，对比 ${period.priorStart} 至 ${period.priorEnd}`;
+    $("#calendarSummary").textContent = `${rows.length} 款中 ${active} 款有公告，共 ${sum} 条。每格 ${step} 天。`;
+    if (!rows.some(r => r.game.slug === c.slug)) { c.slug = rows[0]?.game.slug || ""; c.bin = -1; }
+    const grid = $("#calendarGrid");
+    grid.style.setProperty("--bins", bins.length);
+    const labels = bins.map(b => `<span title="${periodLabel(b)}">${dayLabel(b.start)}</span>`).join("");
+    grid.innerHTML = `<div class="cal-row cal-head">
+        <span>游戏</span><div class="cal-dates">${labels}</div>
+        <span>本期</span><span>上期</span><span>变化</span>
+      </div>` +
+      rows.map(row => {
+        const slug = esc(row.game.slug);
+        return `<div class="cal-row" data-row="${slug}">
+          <button class="cal-game" type="button" data-cal-game="${slug}" data-bin="-1">${esc(row.game.short_name)}</button>
+          <div class="cal-dates">${row.cells.map((items, i) => {
+            const label = `${esc(row.game.short_name)} ${periodLabel(bins[i])}，${items.length} 条`;
+            return `<button type="button" data-cal-game="${slug}" data-bin="${i}" data-band="${band(items.length)}"
+              title="${label}" aria-label="${label}" ${items.length ? "" : "disabled"}>${items.length || "·"}</button>`;
+          }).join("")}</div>
+          <b><span>本期 </span>${row.total}</b>
+          <span class="cal-prev"><span>上期 </span>${row.previous}</span>
+          <span class="cal-change ${row.total > row.previous ? "rising" : ""}"><span>变化 </span>${changeLabel(row)}</span>
+        </div>`;
+      }).join("");
+    renderPeriodDetails(period);
+  }
+
+  function renderPeriodDetails(period) {
+    const { slug, bin } = state.calendar;
+    const row = period.rows.find(r => r.game.slug === slug);
+    if (!row) return;
+    const selected = row.cells[bin];
+    const items = selected || row.cells.slice().reverse().flat();
+    const days = selected ? period.bins[bin] : period;
+    $$("#calendarGrid [data-row]").forEach(el => el.classList.toggle("current", el.dataset.row === slug));
+    $$("#calendarGrid [data-bin]").forEach(el => el.setAttribute("aria-pressed",
+      String(el.dataset.calGame === slug && Number(el.dataset.bin) === bin)));
+    $("#calendarDetail").innerHTML = `<div class="cal-selected">
+        <button type="button" class="text-btn cal-back" data-back-grid>返回日历</button>
+        <h2>${esc(row.game.short_name)}</h2>
+        <div>${periodLabel(days)}，${items.length} 条公告
+        ${selected ? '<button type="button" class="text-btn" data-entire-period>查看整期</button>' : ""}</div>
+      </div>
+      ${items.length ? items.map(item => `<button type="button" class="cal-news" data-calendar-gid="${esc(item.gid)}">
+          <span>${esc(item.date)} ${categoryTag(item.category)}</span>
+          <strong>${esc(item.title)}</strong>
+        </button>`).join("") : '<p class="cal-empty">本期未收录匹配的公告。可切换公告类型或查看其他游戏。</p>'}
+      <button type="button" class="mini-btn" data-archive="${esc(row.game.slug)}">查看游戏档案</button>`;
+    $("#calendarDetail").scrollTop = 0;
+  }
+
+  function exportCalendar() {
+    const { bins, rows, start, end, priorStart, priorEnd } = calendarData();
+    const header = ["游戏", "赛道", "公告类型", "开始日期", "结束日期", "本期", "上期开始", "上期结束", "上期", "变化",
+      ...bins.map(b => `${b.start}~${b.end}`)];
+    const body = rows.map(row => [row.game.short_name, row.game.track, $("#calendarCategory").selectedOptions[0].textContent,
+      start, end, row.total, priorStart, priorEnd, row.previous, row.total - row.previous, ...row.cells.map(cell => cell.length)]);
+    const csv = "\ufeff" + [header, ...body].map(line => line.map(v => typeof v === "number" ? v : csvCell(v)).join(",")).join("\r\n");
+    downloadFile(`gamepulse_calendar_${start}_${end}.csv`, csv, "text/csv;charset=utf-8");
+  }
+
+  function focusArticle() {
+    $("#feedMain").scrollTop = 0;
+    if (window.matchMedia("(max-width: 860px)").matches) {
+      $("#feedDetail").setAttribute("tabindex", "-1");
+      $("#feedDetail").focus({ preventScroll: true });
+      $("#feedMain").scrollIntoView({ block: "start" });
+    }
+  }
+
+  function bindCalendar() {
+    for (const [selector, key] of [["#calendarDays", "days"], ["#calendarTrack", "track"], ["#calendarCategory", "category"]]) {
+      $(selector).addEventListener("change", e => {
+        state.calendar[key] = key === "days" ? Number(e.target.value) : e.target.value;
+        Object.assign(state.calendar, { bin: -1, slug: "" });
+        renderCalendar();
+      });
+    }
+    $("#calendarExport").addEventListener("click", exportCalendar);
+    $("#calendarGrid").addEventListener("click", e => {
+      const button = e.target.closest("[data-cal-game]");
+      if (!button) return;
+      Object.assign(state.calendar, { slug: button.dataset.calGame, bin: Number(button.dataset.bin) });
+      renderPeriodDetails(calendarData());
+      if (window.matchMedia("(max-width: 980px)").matches) {
+        $("#calendarDetail").focus({ preventScroll: true });
+        $("#calendarDetail").scrollIntoView({ block: "start" });
+      }
+    });
+    $("#calendarDetail").addEventListener("click", e => {
+      const button = e.target.closest("button");
+      if (!button) return;
+      if (button.hasAttribute("data-back-grid")) {
+        const cell = $('#calendarGrid [aria-pressed="true"]');
+        cell?.focus({ preventScroll: true });
+        cell?.scrollIntoView({ block: "center" });
+      } else if (button.hasAttribute("data-entire-period")) {
+        state.calendar.bin = -1;
+        renderPeriodDetails(calendarData());
+      } else if (button.dataset.archive) {
+        state.dossierSlug = button.dataset.archive;
+        showView("dossiers");
+      } else if (button.dataset.calendarGid) {
+        const { category, days, slug } = state.calendar;
+        Object.assign(state, { category, game: slug, range: days, track: "all", query: "", limit: 40 });
+        syncFeedControls();
+        jumpToGid(button.dataset.calendarGid);
+      }
+    });
   }
 
   /* ---------- Dossiers ---------- */
@@ -454,7 +616,7 @@
             }>
             <button type="button" class="dossier-select" data-dossier-slug="${esc(game.slug)}">
               <b>${esc(game.short_name)}</b>
-              <small>${esc(game.name)}，App ${game.app_id}，观察 ${game.observation.days}/${game.observation.needed} 天</small>
+              <small>${esc(game.name)}，App ${game.app_id}，采样 ${game.observation.days} 天</small>
             </button>
           </div>`;
       }
@@ -545,11 +707,11 @@
     const shownSnaps = snapshots.slice(0, 30);
     const snapshotTable = shownSnaps.length
       ? `<div class="table-scroll"><table class="data-table">
-          <thead><tr><th>日期</th><th>采集时刻（UTC）</th><th class="num">时间点在线</th></tr></thead>
+          <thead><tr><th>日期（北京）</th><th>采集时刻（北京）</th><th class="num">时间点在线</th></tr></thead>
           <tbody>${shownSnaps
             .map(
               (row) =>
-                `<tr><td>${esc(row.snapshot_date)}</td><td>${esc(dateTime(row.captured_at).slice(11, 16) || "—")}</td><td class="num">${fmtInt(row.player_count)}</td></tr>`
+                `<tr><td>${esc(row.snapshot_date)}</td><td>${esc(row.captured_at ? new Date(row.captured_at).toLocaleTimeString("zh-CN", { timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit", hour12: false }) : "—")}</td><td class="num">${fmtInt(row.player_count)}</td></tr>`
             )
             .join("")}</tbody>
         </table></div>${snapshots.length > shownSnaps.length ? `<p class="note-line">仅展示最近 30 条，共 ${snapshots.length} 条采样记录。</p>` : ""}`
@@ -557,12 +719,12 @@
 
     const observationBlock = observation.ready
       ? `<div class="observation-line"><span class="observation-pill ready">已满 ${observation.needed} 天</span><span>${esc(observation.status_text)}</span></div>
-         <p class="note-line">7 日均值 ${fmtInt(observation.avg_7d)}，基线 ${fmtInt(observation.baseline)}（${observation.baseline_n} 个快照），z = ${observation.z ?? "—"}，${observation.anomaly ? "标记为异常波动，待复查" : "未达异常阈值"}。事件初筛：${game.event_study.ready ? "已启用（仍不是因果）" : "观察中，尚未启用"}。</p>`
+         <p class="note-line">最近 7 次采样均值 ${fmtInt(observation.avg_7d)}，基线 ${fmtInt(observation.baseline)}（${observation.baseline_n} 个快照），z = ${observation.z ?? "—"}，${observation.z == null ? "基线方差不足" : observation.anomaly ? "标记为异常波动，待复查" : "未达异常阈值"}。事件初筛：${game.event_study.ready ? "已启用（仍不是因果）" : "观察中，尚未启用"}。</p>`
       : `<div class="observation-line"><span class="observation-pill">观察中</span><span>${esc(observation.status_text)}</span></div>
          <div class="progress"><i style="width:${Math.min(100, (observation.days / Math.max(1, observation.needed)) * 100).toFixed(1)}%"></i></div>
          <p class="note-line">未满 14 天：只保留采样日志，不计算 7 日均值、基线、z-score、异常波动或公告前后变化。</p>`;
 
-    const recent = (state.bySlug.get(game.slug) || []).slice(0, 10);
+    const recent = recentFor(game).slice(0, 10);
     const recentHtml = recent.length
       ? `<ul class="news-list-mini">${recent
           .map(
@@ -669,9 +831,9 @@
         <section class="rule-card">
           <h2>采样与观察期</h2>
           <ul>
-            <li>当前在线来自 GetNumberOfCurrentPlayers，是每天 08:15（北京时间）的一个时间点快照，不是 DAU；不同日期采集时刻可能不同。</li>
+            <li>GetNumberOfCurrentPlayers 记录每天一次的在线人数。北京时间 08:15 和 14:15 为计划刷新时段，实际采集时间见日志。</li>
             <li>采样日志只展示日期、采集时刻和在线人数；在累计满 14 个快照前不计算趋势、异常或公告前后变化。</li>
-            <li>满 14 天后：7 日均值 vs 剔除最近 7 天后此前最多 28 天基线，给出比值与 z-score；|z| ≥ 2 仅表示相对自身基线波动较大，是复查标记。</li>
+            <li>满 14 个采样日后，比较最近 7 次采样和之前最多 28 次采样的均值。|z| ≥ 2 时提示复查。事件初筛按北京时间剔除公告当日，比较前后各 3 天。</li>
             <li>事件初筛比较公告前后各 3 个自然日快照均值，未控制周末与叠加活动，不是因果。</li>
             <li>SteamCharts 月度均值为第三方历史背景；官方周榜只代表是否进入 GetMostPlayedGames 榜单。</li>
           </ul>
@@ -713,7 +875,7 @@
 
   function flashButton(button, message) {
     if (!button) return;
-    button.dataset.originalText = button.textContent;
+    button.dataset.originalText ||= button.textContent;
     button.textContent = message;
     clearTimeout(button._flashTimer);
     button._flashTimer = setTimeout(() => {
@@ -726,14 +888,14 @@
 
   function csvCell(value) {
     let text = String(value ?? "");
-    if (/^[=+\-@]/.test(text)) text = `'${text}`;
+    if (/^\s*[=+\-@]/.test(text)) text = `'${text}`;
     return `"${text.replace(/"/g, '""')}"`;
   }
 
   function exportCsv(button) {
     const rows = filteredFeed();
-    if (!rows.length) return;
-    const header = ["日期", "游戏", "赛道", "公告类型", "标题", "链接", "作者"];
+    if (missingFiles().length || !rows.length) return;
+    const header = ["日期 (UTC)", "游戏", "赛道", "公告类型", "标题", "链接", "作者", "分类依据"];
     const body = rows.map((item) => [
       item.date || "",
       item.game || "",
@@ -742,6 +904,7 @@
       item.title || "",
       item.url || "",
       item.author || "",
+      matchRuleLabel(item),
     ]);
     const csv = "\ufeff" + [header, ...body].map((row) => row.map(csvCell).join(",")).join("\r\n");
     downloadFile(`gamepulse_announcements_${referenceDate()}.csv`, csv, "text/csv;charset=utf-8");
@@ -787,7 +950,7 @@
       }
       lines.push(`- 采样：${observation.status_text} · 最新时间点在线 ${fmtInt(game.current_players)}（${game.snapshot?.snapshot_date || "—"}，非 DAU）`);
       lines.push("");
-      const items = (state.bySlug.get(game.slug) || []).slice(0, 10);
+      const items = recentFor(game).slice(0, 10);
       if (items.length) {
         lines.push("最近官方公告（10 条）：", "");
         for (const item of items) {
@@ -817,12 +980,12 @@
     const raw = location.hash.replace(/^#\/?/, "").split("?")[0];
     if (raw === "monitor" || raw === "news") return "feed";
     if (raw === "archive") return "dossiers";
-    if (["feed", "dossiers", "rules"].includes(raw)) return raw;
+    if (["feed", "calendar", "dossiers", "rules"].includes(raw)) return raw;
     return "feed";
   }
 
   function showView(view, updateHash = true) {
-    if (!["feed", "dossiers", "rules"].includes(view)) view = "feed";
+    if (!["feed", "calendar", "dossiers", "rules"].includes(view)) view = "feed";
     state.view = view;
     $$(".nav-tab").forEach((button) => button.classList.toggle("active", button.dataset.view === view));
     $$(".view").forEach((panel) => {
@@ -834,7 +997,11 @@
       history.replaceState(null, "", `#${view}`);
       window.scrollTo({ top: 0, behavior: "auto" });
     }
-    if (view === "feed") renderFeed();
+    if (view === "feed") {
+      renderFeed();
+      ensureShardsForCurrentFilter();
+    }
+    if (view === "calendar") renderCalendar();
     if (view === "dossiers") {
       renderDossierList();
       renderDossierDetail();
@@ -843,19 +1010,22 @@
   }
 
   function jumpToGid(gid) {
-    const item = state.byGid.get(gid);
+    const item = state.byGid.get(gid) || state.data.games.flatMap(recentFor).find(n => n.gid === gid);
     if (!item) return;
+    if (!state.byGid.has(gid)) mergeArchiveItems([item]);
     state.selectedGid = gid;
     if (!filteredFeed().some((row) => row.gid === gid)) {
-      state.range = 0;
+      state.range = item.date >= state.manifest.recent_cutoff ? 90 : 0;
       state.track = "all";
-      state.game = "all";
+      state.game = item.slug;
       state.category = "all";
       state.query = "";
       state.limit = 40;
       syncFeedControls();
     }
+    state.limit = Math.max(state.limit, filteredFeed().findIndex(row => row.gid === gid) + 1);
     showView("feed");
+    focusArticle();
   }
 
   function openGameInFeed(slug) {
@@ -872,6 +1042,18 @@
   }
 
   function attachEvents() {
+    bindCalendar();
+    $("#shardStatus").addEventListener("click", e => {
+      if (!e.target.closest("#retryShards")) return;
+      state.failedShards.clear();
+      renderFeedList();
+      ensureShardsForCurrentFilter();
+    });
+    $("#backFeed").addEventListener("click", () => {
+      const row = $("#feedList .selected") || $("#feedSearch");
+      row.focus({ preventScroll: true });
+      row.scrollIntoView({ block: "center" });
+    });
     $$(".nav-tab").forEach((button) => button.addEventListener("click", () => showView(button.dataset.view)));
     $$("[data-view-link]").forEach((link) =>
       link.addEventListener("click", (event) => {
@@ -942,9 +1124,13 @@
       const row = event.target.closest("[data-gid]");
       if (!row) return;
       state.selectedGid = row.dataset.gid;
-      renderFeedList();
+      $$("#feedList [data-gid]").forEach(el => {
+        el.classList.toggle("selected", el === row);
+        el.setAttribute("aria-pressed", String(el === row));
+      });
       renderFeedDetail();
       renderFeedContext();
+      focusArticle();
     });
     $("#feedDetail").addEventListener("click", (event) => {
       const dossierButton = event.target.closest("[data-open-dossier]");
@@ -963,13 +1149,15 @@
         showView("dossiers");
         return;
       }
-      const pick = event.target.closest("[data-pick-gid]");
-      if (pick) {
-        state.selectedGid = pick.dataset.pickGid;
-        renderFeedList();
-        renderFeedDetail();
-        renderFeedContext();
+      const peer = event.target.closest("[data-compare]");
+      if (peer) {
+        const game = gameBySlug(peer.dataset.compare);
+        Object.assign(state.calendar, { slug: game.slug, track: game.track, category: "all", days: 30, bin: -1 });
+        showView("calendar");
+        return;
       }
+      const pick = event.target.closest("[data-pick-gid]");
+      if (pick) jumpToGid(pick.dataset.pickGid);
     });
     $("#dossierList").addEventListener("change", (event) => {
       const checkbox = event.target.closest("[data-brief-slug]");
@@ -985,6 +1173,7 @@
       state.dossierSlug = button.dataset.dossierSlug;
       renderDossierList();
       renderDossierDetail();
+      if (window.innerWidth <= 860) $("#dossierDetail").scrollIntoView({ block: "start" });
     });
     $("#dossierDetail").addEventListener("click", (event) => {
       const newsButton = event.target.closest("[data-open-gid]");
@@ -1029,7 +1218,7 @@
       state.category = "all";
       syncFeedControls();
       $("#headerStatus").textContent = `数据基准 ${state.data.cadence_reference_date}，${state.data.stats.games} 款游戏，${fmtInt(state.data.stats.news_items)} 条公告`;
-      $("#navStatus").textContent = `${state.data.stats.games} 款游戏，${state.data.stats.tracks} 条赛道，${fmtInt(state.data.stats.news_items)} 条公告`;
+      $("#navStatus").textContent = "公告日期按 UTC 统计";
       $("#feedSub").textContent = `${state.data.stats.tracks} 条赛道，${state.data.stats.games} 款游戏，官方公告 ${state.data.stats.first_news_date || "—"} 至 ${state.data.stats.latest_news_date || "—"}`;
       if (Number(state.data.stats.freshness_days) > 2) $("#freshnessDot").classList.add("stale");
       attachEvents();

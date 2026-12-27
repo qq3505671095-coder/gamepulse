@@ -407,6 +407,7 @@ main {
   background: #0f1a24;
   padding: 0 10px;
   height: 36px;
+  flex-shrink: 0;
 }
 
 .search-box:focus-within {
@@ -435,7 +436,7 @@ main {
 }
 
 .search-box input::placeholder {
-  color: #51606c;
+  color: #90a5b6;
 }
 
 .search-box kbd {
@@ -1647,4 +1648,115 @@ main {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* A lit square represents a publication count, never a player estimate. */
+.mini-btn:disabled { opacity:.5; cursor:not-allowed }
+#shardStatus { padding:9px 20px; background:#34280f; color:#ffda96; font-size:13px }
+#shardStatus button { margin-left:8px; color:inherit; text-decoration:underline }
+.source-note { color:var(--muted); font-size:12px; margin:10px 0 0 }
+.detail-title { font-size:clamp(22px,2.1vw,28px); line-height:1.25 }
+.detail-body { margin:15px 0; line-height:1.66 }
+.detail-panel { padding-bottom:14px }
+#feedContext { margin-top:16px }
+.peer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(122px,100%),1fr)); gap:9px }
+.peer {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+  gap:6px; background:var(--bg); color:var(--ink-soft); border:1px solid var(--line);
+  text-align:left; border-radius:3px; padding:9px; font-size:12px; line-height:1.3;
+}
+.peer.current { border-color:#bd9143 }
+.peer:hover { border-color:var(--teal) }
+.peer b { font-variant-numeric:tabular-nums; color:var(--ink); font-size:15px }
+.peer-bins { grid-column:1/-1; display:grid; grid-template-columns:repeat(10,1fr); gap:2px }
+.peer-bins i { height:12px }
+[data-band="0"] { background:#213341; color:#7b95a8 }
+[data-band="1"], .scale i:nth-child(1) { background:#1c4c50; color:#e8ffff }
+[data-band="2"], .scale i:nth-child(2) { background:#206b68; color:#efffff }
+[data-band="3"], .scale i:nth-child(3) { background:#47bcb0; color:#061c21 }
+[data-band="4"], .scale i:nth-child(4) { background:#9de7d7; color:#061c21 }
+.back-feed, .cal-back { display:none }
+.calendar-title, .calendar-legend, .calendar-filters, .scale {
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:space-between;
+}
+.calendar-title { align-items:end; margin-bottom:20px }
+.calendar-title h1 { font-size:27px; margin:0 }
+.calendar-title p { font-size:13px; color:var(--ink-soft); margin:4px 0 0 }
+.calendar-filters { align-items:flex-end; gap:10px }
+.calendar-filters label { display:grid; gap:4px; font-size:12px; color:var(--muted) }
+.calendar-filters select {
+  min-width:108px; height:34px; background:#111e2a; color:var(--ink); font-size:13px;
+  padding:4px 8px; border:1px solid #385062; border-radius:3px;
+}
+.calendar-filters .mini-btn { height:34px }
+.calendar-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(290px,28%); gap:20px; align-items:start }
+.calendar-legend { padding:12px 14px; font-size:13px; color:var(--ink-soft); border-bottom:1px solid var(--line) }
+.scale { gap:4px; color:var(--muted); font-size:12px }
+.scale i { width:13px; height:13px; border-radius:2px }
+.calendar-board, .calendar-detail { min-width:0; background:var(--paper); border:1px solid var(--line); border-radius:4px }
+.cal-row {
+  display:grid; grid-template-columns:142px minmax(0,1fr) 46px 46px 46px; gap:8px; padding:6px 14px;
+  align-items:center; text-align:right; font-size:13px; border-left:3px solid transparent;
+  font-variant-numeric:tabular-nums; line-height:1.35;
+}
+.cal-row + .cal-row { border-top:1px solid var(--line-soft) }
+.cal-row.current { background:#1a2e3b; border-left-color:var(--amber) }
+.cal-row.current .cal-game { color:#ffd486 }
+.cal-head { padding-block:10px; font-size:12px; color:var(--muted); position:sticky; top:0; background:var(--paper); z-index:2 }
+.cal-head > :first-child { text-align:left }
+.cal-game { text-align:left; padding:4px 0; font-weight:600; color:var(--ink); background:transparent; border:0; overflow-wrap:anywhere }
+.cal-game:hover { text-decoration:underline }
+.cal-dates { display:grid; grid-template-columns:repeat(var(--bins),1fr); gap:4px; min-width:0; text-align:center }
+.cal-dates button { border:0; border-radius:2px; min-height:30px; font-weight:600; font-size:13px; padding:0 }
+.cal-dates button:disabled { cursor:default }
+.cal-dates button[aria-pressed="true"], .cal-dates button:enabled:hover { box-shadow:inset 0 0 0 2px #ffcc69 }
+.cal-row > b span, .cal-prev span, .cal-change span { display:none }
+.cal-prev, .cal-change { color:#a2b5c2 }
+.cal-change.rising { color:#60d8c5 }
+.calendar-detail { position:sticky; top:14px; max-height:calc(100vh - 28px); overflow:auto; scrollbar-width:thin; scrollbar-color:#335063 var(--bg) }
+.cal-selected { position:sticky; top:0; background:var(--paper-2); padding:16px; font-size:13px; color:var(--ink-soft) }
+.cal-selected h2 { font-size:20px; margin:0 0 4px; color:var(--ink) }
+.cal-selected button { float:right }
+.cal-news { background:transparent; border:0; border-bottom:1px solid var(--line); width:100%; padding:12px 16px; text-align:left }
+.cal-news:hover { background:var(--paper-2) }
+.cal-news > span { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:12px }
+.cal-news strong { display:block; font-weight:550; margin-top:5px; line-height:1.4; overflow-wrap:anywhere }
+.calendar-detail > .mini-btn, .cal-empty { margin:16px }
+@media(max-width:1180px) {
+  .cal-row { grid-template-columns:112px minmax(0,1fr) 35px 35px 35px; font-size:12px; padding-inline:8px; gap:5px }
+  .cal-head .cal-dates { font-size:10px }
+}
+@media(max-width:980px) {
+  .calendar-layout { grid-template-columns:minmax(0,1fr) }
+  .calendar-detail { position:static; max-height:none }
+  .cal-back { display:inline-flex }
+  .calendar-title { align-items:start; flex-direction:column }
+}
+@media(max-width:860px) {
+  .back-feed { display:inline-flex; margin-bottom:12px }
+  .nav-tab { padding:0 9px }
+  .nav-inner { justify-content:space-between; padding:0 6px; gap:0 }
+}
+@media(max-width:680px) {
+  .calendar-wrap { padding:16px 10px }
+  .calendar-title { margin-bottom:12px }
+  .calendar-title h1 { font-size:23px }
+  .calendar-title p { font-size:12px }
+  .calendar-filters { display:grid; grid-template-columns:1fr 1.3fr; width:100%; gap:6px 10px }
+  .calendar-filters select { width:100%; min-width:0 }
+  .calendar-legend { font-size:12px; padding:10px; gap:5px }
+  .cal-row { grid-template-columns:minmax(0,1fr) auto auto auto; gap:6px; padding-block:8px }
+  .cal-dates { grid-row:2; grid-column:1/-1; gap:3px }
+  .cal-dates button { min-height:32px }
+  .cal-row > b span, .cal-prev span, .cal-change span { display:inline; font-size:10px; color:var(--muted); font-weight:400 }
+  .cal-head > span { display:none }
+  .cal-head { gap:0 }
+  .cal-head .cal-dates { font-size:clamp(9px,2.6vw,12px) }
+  .cal-game { font-size:13px }
+  .peer-grid { grid-template-columns:1fr 1fr }
+  .feed-list { max-height:310px }
+  .nav-tab { font-size:13px; padding:0 5px }
+  .search-box kbd { display:none }
+  .list-bar { flex-wrap:wrap }
+  .search-box { height:40px }
 }

@@ -46,6 +46,14 @@ class CleanHtmlTests(unittest.TestCase):
 
 
 class CadenceTests(unittest.TestCase):
+    def test_calendar_boundaries(self):
+        anchor = date(2024, 3, 1)
+        # Exercise leap day, inclusive start/end and future dates.
+        for span, key in [(30, "last_30d"), (90, "last_90d"), (365, "last_12m")]:
+            rows = [{"published_at": (anchor - timedelta(days=i)).isoformat()}
+                    for i in [-1, 0, 1, span - 1, span, span + 1]]
+            self.assertEqual(compute_cadence(rows, anchor)[key], 3)
+
     def test_cadence_windows_and_update_intervals(self):
         news = [
             {"published_at": "2026-12-20T00:00:00+00:00", "category": "版本更新"},
@@ -93,6 +101,18 @@ class ObservationTests(unittest.TestCase):
         self.assertIn("观察中 3/14 天", r["status_text"])
         self.assertAlmostEqual(r["latest_change_pct"], 0.99, places=2)
 
+    def test_crossing_the_gate_and_reporting_change_not_ratio(self):
+        values = [97, 98, 99, 100, 101, 102, 103] + [120] * 7
+        self.assertFalse(compute_observation(self._snaps(values[:-1]))["ready"])
+        result = compute_observation(self._snaps(values))
+        self.assertTrue(result["ready"])
+        self.assertAlmostEqual(result["ratio"], 1.2)
+        self.assertIn("+20.0%", result["status_text"])
+        self.assertNotIn("+120.0%", result["status_text"])
+        flat = compute_observation(self._snaps([20] * 14))
+        self.assertIsNone(flat["z"])
+        self.assertNotIn("正常范围", flat["status_text"])
+
     def test_ready_anomaly_and_normal(self):
         base = [90, 92, 94, 96, 98, 100, 102]
         hot = compute_observation(self._snaps(base + [120] * 7), min_days=14, recent_days=7, baseline_days=28)
@@ -114,6 +134,15 @@ class EventStudyTests(unittest.TestCase):
         self.assertFalse(r["ready"])
         self.assertEqual(r["events"], [])
 
+    def test_evening_utc_publication_skips_the_local_event_day(self):
+        snaps = [{"snapshot_date": f"2026-01-{i:02d}", "player_count": 900 if i == 11 else 10}
+                 for i in range(8, 15)]
+        news = [{"category": "活动", "published_at": "2026-01-10T20:00:00+00:00"}]
+        e = build_event_study(snaps, news, ready=True)["events"][0]
+        self.assertEqual(e["date"], "2026-01-11")
+        self.assertEqual(e["pre_mean"], e["post_mean"])
+        self.assertEqual(e["pct_change"], 0)
+
     def test_ready_event_window(self):
         start = date(2026, 1, 1)
         snaps = [{"snapshot_date": (start + timedelta(days=i)).isoformat(), "player_count": 100 + i} for i in range(20)]
@@ -126,7 +155,9 @@ class EventStudyTests(unittest.TestCase):
         self.assertEqual(len(r["events"]), 1)
         e = r["events"][0]
         self.assertEqual(e["title"], "Big Update")
-        self.assertEqual(e["n_pre"], 4)   # Jan 7,8,9,10
+        self.assertEqual(e["n_pre"], 3)   # Jan 7,8,9. Exclude Jan 10.
+        self.assertEqual(e["pre_mean"], 107)
+        self.assertEqual(e["post_mean"], 111)
         self.assertEqual(e["n_post"], 3)  # Jan 11,12,13
         self.assertGreater(e["pct_change"], 0)
         self.assertIn("不是因果", r["note"])
@@ -153,8 +184,15 @@ class DashboardUpgradeTests(unittest.TestCase):
             self.assertIn("cadence", g)
             self.assertIn("track", g)
             self.assertGreaterEqual(g["observation"]["days"], 1)
-            self.assertTrue(g["observation"]["observing"], "all games are still within the 14-day window")
-            self.assertFalse(g["event_study"]["ready"])
+            obs = g["observation"]
+            eligible = obs["days"] >= obs["needed"]
+            self.assertEqual(obs["observing"], not eligible)
+            self.assertEqual(obs["ready"], eligible)
+            self.assertEqual(g["event_study"]["ready"], eligible)
+            self.assertEqual(obs["avg_7d"] is not None, eligible)
+            if not eligible:
+                self.assertFalse(obs["anomaly"])
+                self.assertFalse(g["event_study"]["events"])
             self.assertGreater(len(g["news"]), 0)
             self.assertTrue(all(n["category"] for n in g["news"]))
             self.assertGreater(g["cadence"]["news_total"], 0)
@@ -178,6 +216,15 @@ class DashboardUpgradeTests(unittest.TestCase):
         self.assertFalse((ROOT / "docs" / "data" / "news-index.json").exists(), "legacy 5.69MB index should be replaced by shards")
         self.assertEqual(manifest["total"], data["stats"]["news_items"])
         self.assertEqual(manifest["recent_count"], len(recent["items"]))
+        anchor = date.fromisoformat(data["cadence_reference_date"])
+        self.assertEqual(manifest["recent_cutoff"], (anchor - timedelta(days=89)).isoformat())
+        self.assertEqual(len(recent["items"]), data["stats"]["news_last_90d"])
+        self.assertEqual(len({row["gid"] for row in recent["items"]}), len(recent["items"]))
+        for game in data["games"]:
+            rows = [r for r in recent["items"] if r["slug"] == game["slug"]]
+            self.assertEqual(len(rows), game["cadence"]["last_90d"])
+            self.assertEqual(sum(0 <= (anchor - date.fromisoformat(r["date"])).days < 30
+                                 for r in rows), game["cadence"]["last_30d"])
         self.assertLess(manifest["recent_bytes"], 1024 * 1024, "recent shard should stay under 1MB")
         yearly_total = 0
         for shard in manifest["shards"]:
@@ -214,6 +261,12 @@ class DashboardUpgradeTests(unittest.TestCase):
             res = unpack_db(Path(meta["gz_path"]), Path(meta["sha_path"]), dst)
             self.assertTrue(res["verified"])
             self.assertEqual(dst.stat().st_size, src.stat().st_size)
+
+    def test_published_ui_follows_templates(self):
+        for filename in ("index.html", "assets/calendar.js", "assets/monitor.css", "assets/monitor.js"):
+            source = ROOT / "gamepulse" / "web" / filename
+            output = ROOT / "docs" / filename
+            self.assertEqual(source.read_text(encoding="utf-8"), output.read_text(encoding="utf-8"), filename)
 
     def test_monitor_workbench_contract(self):
         html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")

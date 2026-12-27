@@ -81,7 +81,9 @@ SELECT substr(published_at, 1, 7) AS month,
        COUNT(*) AS news_items,
        SUM(CASE WHEN is_update = 1 THEN 1 ELSE 0 END) AS update_keyword_items
 FROM news
-WHERE published_at >= date((SELECT MAX(published_at) FROM news), '-365 days')
+WHERE substr(published_at, 1, 10) BETWEEN
+      date((SELECT MAX(snapshot_date) FROM player_snapshots), '-364 days')
+      AND (SELECT MAX(snapshot_date) FROM player_snapshots)
 GROUP BY substr(published_at, 1, 7)
 ORDER BY month;
 
