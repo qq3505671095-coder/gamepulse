@@ -4,24 +4,24 @@
     "preview": [
       {
         "short_name": "CS2",
-        "snapshot_date": "2026-12-30",
-        "player_count": 577991,
-        "prev_players": 1105353,
-        "pct_change": -47.71
+        "snapshot_date": "2026-12-31",
+        "player_count": 562593,
+        "prev_players": 577991,
+        "pct_change": -2.66
       },
       {
         "short_name": "Dota 2",
-        "snapshot_date": "2026-12-30",
-        "player_count": 406151,
-        "prev_players": 736572,
-        "pct_change": -44.86
+        "snapshot_date": "2026-12-31",
+        "player_count": 405321,
+        "prev_players": 406151,
+        "pct_change": -0.2
       },
       {
         "short_name": "PUBG",
-        "snapshot_date": "2026-12-30",
-        "player_count": 313896,
-        "prev_players": 486447,
-        "pct_change": -35.47
+        "snapshot_date": "2026-12-31",
+        "player_count": 312689,
+        "prev_players": 313896,
+        "pct_change": -0.38
       }
     ]
   },
@@ -30,26 +30,26 @@
     "preview": [
       {
         "short_name": "Apex",
-        "snapshot_days": 9,
+        "snapshot_days": 10,
         "first_date": "2026-12-22",
-        "last_date": "2026-12-30"
+        "last_date": "2026-12-31"
       },
       {
         "short_name": "CS2",
-        "snapshot_days": 9,
+        "snapshot_days": 10,
         "first_date": "2026-12-22",
-        "last_date": "2026-12-30"
+        "last_date": "2026-12-31"
       },
       {
         "short_name": "Dota 2",
-        "snapshot_days": 9,
+        "snapshot_days": 10,
         "first_date": "2026-12-22",
-        "last_date": "2026-12-30"
+        "last_date": "2026-12-31"
       }
     ]
   },
   "snapshot_totals_by_day": {
-    "rows": 9,
+    "rows": 10,
     "preview": [
       {
         "snapshot_date": "2026-12-22",
@@ -101,7 +101,7 @@
       },
       {
         "short_name": "PUBG",
-        "news_items": 1435,
+        "news_items": 1437,
         "keyword_update_signals": 711
       },
       {
@@ -165,24 +165,24 @@
     "preview": [
       {
         "short_name": "CS2",
-        "snapshot_date": "2026-12-29",
+        "snapshot_date": "2026-12-30",
         "rank": 1,
         "last_week_rank": 1,
-        "peak_in_game": 1227608
+        "peak_in_game": 1311202
       },
       {
         "short_name": "Dota 2",
-        "snapshot_date": "2026-12-29",
+        "snapshot_date": "2026-12-30",
         "rank": 2,
         "last_week_rank": 2,
-        "peak_in_game": 779730
+        "peak_in_game": 770898
       },
       {
         "short_name": "PUBG",
-        "snapshot_date": "2026-12-29",
+        "snapshot_date": "2026-12-30",
         "rank": 3,
         "last_week_rank": 3,
-        "peak_in_game": 872122
+        "peak_in_game": 882601
       }
     ]
   },
@@ -196,7 +196,7 @@
     ]
   },
   "snapshot_history_cs2": {
-    "rows": 9,
+    "rows": 10,
     "preview": [
       {
         "snapshot_date": "2026-12-22",
@@ -225,9 +225,9 @@
       {
         "track": "MOBA/竞技动作",
         "games": 5,
-        "news_items": 3235,
+        "news_items": 3236,
         "first_news": "2012-06-01T15:21:27+00:00",
-        "latest_news": "2026-12-30T03:12:31+00:00"
+        "latest_news": "2026-12-31T06:09:00+00:00"
       },
       {
         "track": "生存建造",
@@ -239,13 +239,8 @@
     ]
   },
   "news_items_by_month_last_12": {
-    "rows": 13,
+    "rows": 12,
     "preview": [
-      {
-        "month": "2025-12",
-        "news_items": 2,
-        "update_keyword_items": 0
-      },
       {
         "month": "2026-01",
         "news_items": 103,
@@ -255,6 +250,11 @@
         "month": "2026-02",
         "news_items": 119,
         "update_keyword_items": 85
+      },
+      {
+        "month": "2026-03",
+        "news_items": 134,
+        "update_keyword_items": 93
       }
     ]
   }
