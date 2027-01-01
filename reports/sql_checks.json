@@ -4,24 +4,24 @@
     "preview": [
       {
         "short_name": "CS2",
-        "snapshot_date": "2026-12-31",
-        "player_count": 562593,
-        "prev_players": 577991,
-        "pct_change": -2.66
-      },
-      {
-        "short_name": "Dota 2",
-        "snapshot_date": "2026-12-31",
-        "player_count": 405321,
-        "prev_players": 406151,
-        "pct_change": -0.2
+        "snapshot_date": "2027-01-01",
+        "player_count": 613174,
+        "prev_players": 562593,
+        "pct_change": 8.99
       },
       {
         "short_name": "PUBG",
-        "snapshot_date": "2026-12-31",
-        "player_count": 312689,
-        "prev_players": 313896,
-        "pct_change": -0.38
+        "snapshot_date": "2027-01-01",
+        "player_count": 456253,
+        "prev_players": 312689,
+        "pct_change": 45.91
+      },
+      {
+        "short_name": "Dota 2",
+        "snapshot_date": "2027-01-01",
+        "player_count": 406258,
+        "prev_players": 405321,
+        "pct_change": 0.23
       }
     ]
   },
@@ -30,26 +30,26 @@
     "preview": [
       {
         "short_name": "Apex",
-        "snapshot_days": 10,
+        "snapshot_days": 11,
         "first_date": "2026-12-22",
-        "last_date": "2026-12-31"
+        "last_date": "2027-01-01"
       },
       {
         "short_name": "CS2",
-        "snapshot_days": 10,
+        "snapshot_days": 11,
         "first_date": "2026-12-22",
-        "last_date": "2026-12-31"
+        "last_date": "2027-01-01"
       },
       {
         "short_name": "Dota 2",
-        "snapshot_days": 10,
+        "snapshot_days": 11,
         "first_date": "2026-12-22",
-        "last_date": "2026-12-31"
+        "last_date": "2027-01-01"
       }
     ]
   },
   "snapshot_totals_by_day": {
-    "rows": 10,
+    "rows": 11,
     "preview": [
       {
         "snapshot_date": "2026-12-22",
@@ -196,7 +196,7 @@
     ]
   },
   "snapshot_history_cs2": {
-    "rows": 10,
+    "rows": 11,
     "preview": [
       {
         "snapshot_date": "2026-12-22",
@@ -218,9 +218,9 @@
       {
         "track": "MMO/刷宝",
         "games": 5,
-        "news_items": 2651,
+        "news_items": 2652,
         "first_news": "2013-04-08T13:49:24+00:00",
-        "latest_news": "2026-12-24T21:10:55+00:00"
+        "latest_news": "2027-01-01T00:00:02+00:00"
       },
       {
         "track": "MOBA/竞技动作",
@@ -239,12 +239,12 @@
     ]
   },
   "news_items_by_month_last_12": {
-    "rows": 12,
+    "rows": 13,
     "preview": [
       {
         "month": "2026-01",
-        "news_items": 103,
-        "update_keyword_items": 70
+        "news_items": 100,
+        "update_keyword_items": 68
       },
       {
         "month": "2026-02",

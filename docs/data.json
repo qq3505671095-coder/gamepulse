@@ -1,6 +1,6 @@
 {
   "title": "GamePulse · Steam 竞品运营动态台",
-  "generated_at": "2026-12-31T06:20:53+00:00",
+  "generated_at": "2027-01-01T06:54:26+00:00",
   "games": [
     {
       "app_id": 730,
@@ -9,12 +9,12 @@
       "short_name": "CS2",
       "track": "竞技射击",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 562593
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 613174
       },
-      "current_players": 562593,
-      "current_vs_30d_pct": -28.348325310394053,
+      "current_players": 613174,
+      "current_vs_30d_pct": -21.906344415724266,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 785177.74,
@@ -463,7 +463,7 @@
         "版本更新": 1
       },
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 466,
         "last_30d": 4,
         "last_90d": 15,
@@ -485,10 +485,6 @@
         "update_interval_median_days": 5.0,
         "update_interval_n": 58,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 5
-          },
           {
             "month": "2026-02",
             "count": 4
@@ -532,6 +528,10 @@
           {
             "month": "2026-12",
             "count": 4
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -585,13 +585,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 562593
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 613174
         }
       ],
       "observation": {
-        "days": 10,
+        "days": 11,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": -2.66,
+        "latest_change_pct": 8.99,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -599,7 +604,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 10/14 天"
+        "status_text": "观察中 11/14 天"
       },
       "event_study": {
         "ready": false,
@@ -614,12 +619,12 @@
       "short_name": "Apex",
       "track": "竞技射击",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 89986
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 110813
       },
-      "current_players": 89986,
-      "current_vs_30d_pct": -5.361306292885226,
+      "current_players": 110813,
+      "current_vs_30d_pct": 16.542546237931568,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 95083.73,
@@ -1068,7 +1073,7 @@
         "反作弊": 1
       },
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 632,
         "last_30d": 10,
         "last_90d": 40,
@@ -1094,10 +1099,6 @@
         "update_interval_median_days": 2.0,
         "update_interval_n": 93,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 11
-          },
           {
             "month": "2026-02",
             "count": 22
@@ -1141,6 +1142,10 @@
           {
             "month": "2026-12",
             "count": 11
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -1194,13 +1199,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 89986
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 110813
         }
       ],
       "observation": {
-        "days": 10,
+        "days": 11,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": 3.77,
+        "latest_change_pct": 23.14,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -1208,7 +1218,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 10/14 天"
+        "status_text": "观察中 11/14 天"
       },
       "event_study": {
         "ready": false,
@@ -1223,12 +1233,12 @@
       "short_name": "PUBG",
       "track": "竞技射击",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 312689
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 456253
       },
-      "current_players": 312689,
-      "current_vs_30d_pct": -6.620920158227406,
+      "current_players": 456253,
+      "current_vs_30d_pct": 36.251947830106815,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 334859.8,
@@ -1665,22 +1675,22 @@
           "matched_term": "Patch"
         }
       ],
-      "update_news_30d": 5,
+      "update_news_30d": 3,
       "signal_counts_30d": {
-        "赛事": 9,
-        "反作弊": 5,
-        "其他": 2
+        "赛事": 7,
+        "反作弊": 4,
+        "其他": 1
       },
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 1437,
-        "last_30d": 16,
-        "last_90d": 69,
+        "last_30d": 12,
+        "last_90d": 67,
         "last_12m": 289,
         "category_counts_90d": {
-          "赛事": 30,
-          "其他": 14,
+          "赛事": 29,
           "反作弊": 14,
+          "其他": 13,
           "版本更新": 9,
           "活动": 2
         },
@@ -1698,10 +1708,6 @@
         "update_interval_median_days": 28.0,
         "update_interval_n": 15,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 7
-          },
           {
             "month": "2026-02",
             "count": 9
@@ -1745,6 +1751,10 @@
           {
             "month": "2026-12",
             "count": 21
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -1793,13 +1803,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 312689
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 456253
         }
       ],
       "observation": {
-        "days": 9,
+        "days": 10,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": -0.38,
+        "latest_change_pct": 45.91,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -1807,7 +1822,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 9/14 天"
+        "status_text": "观察中 10/14 天"
       },
       "event_study": {
         "ready": false,
@@ -1822,12 +1837,12 @@
       "short_name": "R6S",
       "track": "竞技射击",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 73516
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 62863
       },
-      "current_players": 73516,
-      "current_vs_30d_pct": 28.352702807693554,
+      "current_players": 62863,
+      "current_vs_30d_pct": 9.753468042331459,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 57276.55,
@@ -2266,7 +2281,7 @@
         "活动": 2
       },
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 781,
         "last_30d": 4,
         "last_90d": 13,
@@ -2292,10 +2307,6 @@
         "update_interval_median_days": 21.0,
         "update_interval_n": 15,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 5
-          },
           {
             "month": "2026-02",
             "count": 2
@@ -2339,6 +2350,10 @@
           {
             "month": "2026-12",
             "count": 5
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -2377,13 +2392,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 73516
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 62863
         }
       ],
       "observation": {
-        "days": 7,
+        "days": 8,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": 7.19,
+        "latest_change_pct": -14.49,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -2391,7 +2411,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 7/14 天"
+        "status_text": "观察中 8/14 天"
       },
       "event_study": {
         "ready": false,
@@ -2406,12 +2426,12 @@
       "short_name": "Helldivers 2",
       "track": "竞技射击",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 27661
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 30135
       },
-      "current_players": 27661,
-      "current_vs_30d_pct": 1.3791612148933208,
+      "current_players": 30135,
+      "current_vs_30d_pct": 10.446513980362626,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 27284.7,
@@ -2840,7 +2860,7 @@
         "赛事": 1
       },
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 178,
         "last_30d": 6,
         "last_90d": 16,
@@ -2868,10 +2888,6 @@
         "update_interval_median_days": 13.5,
         "update_interval_n": 18,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 3
-          },
           {
             "month": "2026-02",
             "count": 3
@@ -2915,6 +2931,10 @@
           {
             "month": "2026-12",
             "count": 7
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -2953,13 +2973,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 27661
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 30135
         }
       ],
       "observation": {
-        "days": 7,
+        "days": 8,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": 6.46,
+        "latest_change_pct": 8.94,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -2967,7 +2992,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 7/14 天"
+        "status_text": "观察中 8/14 天"
       },
       "event_study": {
         "ready": false,
@@ -2982,12 +3007,12 @@
       "short_name": "Dota 2",
       "track": "MOBA/竞技动作",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 405321
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 406258
       },
-      "current_players": 405321,
-      "current_vs_30d_pct": -32.349735316405415,
+      "current_players": 406258,
+      "current_vs_30d_pct": -32.193344954177626,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 599141.78,
@@ -3416,7 +3441,7 @@
         "版本更新": 1
       },
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 777,
         "last_30d": 3,
         "last_90d": 6,
@@ -3437,10 +3462,6 @@
         "update_interval_median_days": 26.0,
         "update_interval_n": 13,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 2
-          },
           {
             "month": "2026-02",
             "count": 1
@@ -3484,6 +3505,10 @@
           {
             "month": "2026-12",
             "count": 3
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -3537,13 +3562,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 405321
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 406258
         }
       ],
       "observation": {
-        "days": 10,
+        "days": 11,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": -0.2,
+        "latest_change_pct": 0.23,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -3551,7 +3581,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 10/14 天"
+        "status_text": "观察中 11/14 天"
       },
       "event_study": {
         "ready": false,
@@ -3566,12 +3596,12 @@
       "short_name": "Marvel Rivals",
       "track": "MOBA/竞技动作",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 71190
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 65670
       },
-      "current_players": 71190,
-      "current_vs_30d_pct": 42.392758391151865,
+      "current_players": 65670,
+      "current_vs_30d_pct": 31.35176911851303,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 49995.52,
@@ -4013,32 +4043,28 @@
         "活动": 1
       },
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 178,
         "last_30d": 7,
         "last_90d": 23,
-        "last_12m": 84,
+        "last_12m": 83,
         "category_counts_90d": {
           "版本更新": 14,
           "其他": 6,
           "活动": 3
         },
         "category_counts_12m": {
-          "版本更新": 54,
+          "版本更新": 53,
           "其他": 15,
           "活动": 15
         },
         "updates_90d": 14,
-        "updates_12m": 54,
+        "updates_12m": 53,
         "last_news_at": "2026-12-31",
         "last_update_at": "2026-12-31",
         "update_interval_median_days": 7.0,
-        "update_interval_n": 51,
+        "update_interval_n": 50,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 7
-          },
           {
             "month": "2026-02",
             "count": 5
@@ -4082,6 +4108,10 @@
           {
             "month": "2026-12",
             "count": 7
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -4120,13 +4150,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 71190
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 65670
         }
       ],
       "observation": {
-        "days": 7,
+        "days": 8,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": 5.42,
+        "latest_change_pct": -7.75,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -4134,7 +4169,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 7/14 天"
+        "status_text": "观察中 8/14 天"
       },
       "event_study": {
         "ready": false,
@@ -4149,12 +4184,12 @@
       "short_name": "Naraka",
       "track": "MOBA/竞技动作",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 34686
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 44788
       },
-      "current_players": 34686,
-      "current_vs_30d_pct": 54.78478016598554,
+      "current_players": 44788,
+      "current_vs_30d_pct": 99.86451980839995,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 22409.18,
@@ -4595,17 +4630,17 @@
           "matched_term": "Banned"
         }
       ],
-      "update_news_30d": 5,
+      "update_news_30d": 4,
       "signal_counts_30d": {
         "反作弊": 4,
-        "版本更新": 3,
+        "版本更新": 2,
         "其他": 1,
         "活动": 1
       },
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 392,
-        "last_30d": 9,
+        "last_30d": 8,
         "last_90d": 22,
         "last_12m": 78,
         "category_counts_90d": {
@@ -4630,10 +4665,6 @@
         "update_interval_median_days": 14.0,
         "update_interval_n": 21,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 6
-          },
           {
             "month": "2026-02",
             "count": 6
@@ -4677,6 +4708,10 @@
           {
             "month": "2026-12",
             "count": 10
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -4715,13 +4750,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 34686
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 44788
         }
       ],
       "observation": {
-        "days": 7,
+        "days": 8,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": -5.55,
+        "latest_change_pct": 29.12,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -4729,7 +4769,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 7/14 天"
+        "status_text": "观察中 8/14 天"
       },
       "event_study": {
         "ready": false,
@@ -4744,12 +4784,12 @@
       "short_name": "Rocket League",
       "track": "MOBA/竞技动作",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 14146
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 11635
       },
-      "current_players": 14146,
-      "current_vs_30d_pct": -15.182896996325756,
+      "current_players": 11635,
+      "current_vs_30d_pct": -30.23844242557968,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 16678.24,
@@ -5194,7 +5234,7 @@
         "版本更新": 1
       },
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 887,
         "last_30d": 2,
         "last_90d": 2,
@@ -5216,10 +5256,6 @@
         "update_interval_median_days": 49.0,
         "update_interval_n": 5,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 2
-          },
           {
             "month": "2026-02",
             "count": 2
@@ -5263,6 +5299,10 @@
           {
             "month": "2026-12",
             "count": 2
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -5301,13 +5341,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 14146
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 11635
         }
       ],
       "observation": {
-        "days": 7,
+        "days": 8,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": 4.81,
+        "latest_change_pct": -17.75,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -5315,7 +5360,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 7/14 天"
+        "status_text": "观察中 8/14 天"
       },
       "event_study": {
         "ready": false,
@@ -5330,12 +5375,12 @@
       "short_name": "Brawlhalla",
       "track": "MOBA/竞技动作",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 7602
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 7089
       },
-      "current_players": 7602,
-      "current_vs_30d_pct": -19.657662589661186,
+      "current_players": 7089,
+      "current_vs_30d_pct": -25.079343606696682,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 9462.01,
@@ -5782,7 +5827,7 @@
         "版本更新": 1
       },
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 1002,
         "last_30d": 1,
         "last_90d": 11,
@@ -5808,10 +5853,6 @@
         "update_interval_median_days": 23.0,
         "update_interval_n": 15,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 5
-          },
           {
             "month": "2026-02",
             "count": 5
@@ -5855,6 +5896,10 @@
           {
             "month": "2026-12",
             "count": 1
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -5893,13 +5938,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 7602
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 7089
         }
       ],
       "observation": {
-        "days": 7,
+        "days": 8,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": 4.83,
+        "latest_change_pct": -6.75,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -5907,7 +5957,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 7/14 天"
+        "status_text": "观察中 8/14 天"
       },
       "event_study": {
         "ready": false,
@@ -5922,12 +5972,12 @@
       "short_name": "Warframe",
       "track": "MMO/刷宝",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 53862
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 58293
       },
-      "current_players": 53862,
-      "current_vs_30d_pct": -14.996379668318284,
+      "current_players": 58293,
+      "current_vs_30d_pct": -8.003489658855544,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 63364.36,
@@ -6359,7 +6409,7 @@
         "活动": 2
       },
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 1450,
         "last_30d": 9,
         "last_90d": 30,
@@ -6383,10 +6433,6 @@
         "update_interval_median_days": 10.0,
         "update_interval_n": 21,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 8
-          },
           {
             "month": "2026-02",
             "count": 11
@@ -6430,6 +6476,10 @@
           {
             "month": "2026-12",
             "count": 11
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -6478,13 +6528,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 53862
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 58293
         }
       ],
       "observation": {
-        "days": 9,
+        "days": 10,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": 1.68,
+        "latest_change_pct": 8.23,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -6492,7 +6547,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 9/14 天"
+        "status_text": "观察中 10/14 天"
       },
       "event_study": {
         "ready": false,
@@ -6507,12 +6562,12 @@
       "short_name": "Destiny 2",
       "track": "MMO/刷宝",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 14541
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 14161
       },
-      "current_players": 14541,
-      "current_vs_30d_pct": -6.467453040756544,
+      "current_players": 14161,
+      "current_vs_30d_pct": -8.911739392762074,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 15546.46,
@@ -6931,7 +6986,7 @@
       "update_news_30d": 0,
       "signal_counts_30d": {},
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 434,
         "last_30d": 0,
         "last_90d": 1,
@@ -6952,10 +7007,6 @@
         "update_interval_median_days": 6.0,
         "update_interval_n": 5,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 4
-          },
           {
             "month": "2026-02",
             "count": 4
@@ -6999,6 +7050,10 @@
           {
             "month": "2026-12",
             "count": 0
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -7037,13 +7092,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 14541
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 14161
         }
       ],
       "observation": {
-        "days": 7,
+        "days": 8,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": 2.6,
+        "latest_change_pct": -2.61,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -7051,7 +7111,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 7/14 天"
+        "status_text": "观察中 8/14 天"
       },
       "event_study": {
         "ready": false,
@@ -7066,12 +7126,12 @@
       "short_name": "PoE 2",
       "track": "MMO/刷宝",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 266877
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 254269
       },
-      "current_players": 266877,
-      "current_vs_30d_pct": 40.79630363342748,
+      "current_players": 254269,
+      "current_vs_30d_pct": 34.14470084933499,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 189548.3,
@@ -7482,21 +7542,21 @@
       ],
       "update_news_30d": 5,
       "signal_counts_30d": {
-        "其他": 19,
+        "其他": 18,
         "活动": 3
       },
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 284,
-        "last_30d": 22,
+        "last_30d": 21,
         "last_90d": 37,
-        "last_12m": 136,
+        "last_12m": 135,
         "category_counts_90d": {
           "其他": 31,
           "活动": 6
         },
         "category_counts_12m": {
-          "其他": 100,
+          "其他": 99,
           "活动": 16,
           "版本更新": 16,
           "赛事": 4
@@ -7508,10 +7568,6 @@
         "update_interval_median_days": 7.0,
         "update_interval_n": 13,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 7
-          },
           {
             "month": "2026-02",
             "count": 5
@@ -7555,6 +7611,10 @@
           {
             "month": "2026-12",
             "count": 23
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -7593,13 +7653,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 266877
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 254269
         }
       ],
       "observation": {
-        "days": 7,
+        "days": 8,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": 2.66,
+        "latest_change_pct": -4.72,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -7607,7 +7672,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 7/14 天"
+        "status_text": "观察中 8/14 天"
       },
       "event_study": {
         "ready": false,
@@ -7622,12 +7687,12 @@
       "short_name": "Lost Ark",
       "track": "MMO/刷宝",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 7475
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 7384
       },
-      "current_players": 7475,
-      "current_vs_30d_pct": 66.86645995316579,
+      "current_players": 7384,
+      "current_vs_30d_pct": 64.83504217982288,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 4479.63,
@@ -7744,6 +7809,22 @@
       "ranking": null,
       "ranking_text": "未进入官方周榜",
       "news": [
+        {
+          "gid": "1852363463783673",
+          "title": "Happy Holidays and Happy New Year!",
+          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463783673",
+          "author": "mathusto",
+          "feed_label": "Community Announcements",
+          "published_at": "2027-01-01T00:00:02+00:00",
+          "summary": "HEROES OF ARKESIA,Happy Holidays and Happy New Year! Thank you for spending another year in Arkesia. As 2027 begins, the first sunrise of 2027 has broken over Illios Island.ILLIOS ISLANDThe island is open now until before the weekly maintenance on January 13, 2027. Complete two l",
+          "is_update": 1,
+          "category": "活动",
+          "tags": [
+            "活动"
+          ],
+          "matched_source": "title",
+          "matched_term": "Holiday"
+        },
         {
           "gid": "1852363463753454",
           "title": "Lost Ark Part 2: Changes to Time-Limited Services and Shop Products",
@@ -8042,39 +8123,25 @@
           ],
           "matched_source": "title",
           "matched_term": "Update"
-        },
-        {
-          "gid": "1826362059933357",
-          "title": "Ends of the Abyss Release Notes",
-          "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1826362059933357",
-          "author": "timmyopa",
-          "feed_label": "Community Announcements",
-          "published_at": "2026-03-10T16:21:51+00:00",
-          "summary": "Heroes of Arkesia,Welcome to the Ends of the Abyss.This update features the epic conclusion to the Kazeros storyline, balance changes, Guardian Raid improvements, Paradise Season 3, and more. Downtime will begin on March 11 at 12 a.m. PT (7AM UTC) and is expected to last 7 hours.",
-          "is_update": 1,
-          "category": "版本更新",
-          "tags": [
-            "版本更新"
-          ],
-          "matched_source": "title",
-          "matched_term": "Release Notes"
         }
       ],
-      "update_news_30d": 2,
+      "update_news_30d": 3,
       "signal_counts_30d": {
+        "活动": 1,
         "版本更新": 1,
         "维护": 1,
         "补偿": 1,
         "赛事": 1
       },
       "cadence": {
-        "reference_date": "2026-12-31",
-        "news_total": 346,
-        "last_30d": 4,
-        "last_90d": 6,
-        "last_12m": 31,
+        "reference_date": "2027-01-01",
+        "news_total": 347,
+        "last_30d": 5,
+        "last_90d": 7,
+        "last_12m": 32,
         "category_counts_90d": {
           "版本更新": 3,
+          "活动": 1,
           "维护": 1,
           "补偿": 1,
           "赛事": 1
@@ -8082,22 +8149,18 @@
         "category_counts_12m": {
           "版本更新": 21,
           "其他": 5,
-          "活动": 2,
+          "活动": 3,
           "维护": 1,
           "补偿": 1,
           "赛事": 1
         },
         "updates_90d": 3,
         "updates_12m": 21,
-        "last_news_at": "2026-12-23",
+        "last_news_at": "2027-01-01",
         "last_update_at": "2026-12-15",
         "update_interval_median_days": 17.0,
         "update_interval_n": 20,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 5
-          },
           {
             "month": "2026-02",
             "count": 4
@@ -8141,6 +8204,10 @@
           {
             "month": "2026-12",
             "count": 4
+          },
+          {
+            "month": "2027-01",
+            "count": 1
           }
         ]
       },
@@ -8179,13 +8246,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 7475
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 7384
         }
       ],
       "observation": {
-        "days": 7,
+        "days": 8,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": 12.22,
+        "latest_change_pct": -1.22,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -8193,7 +8265,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 7/14 天"
+        "status_text": "观察中 8/14 天"
       },
       "event_study": {
         "ready": false,
@@ -8208,12 +8280,12 @@
       "short_name": "MH Wilds",
       "track": "MMO/刷宝",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 24547
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 28353
       },
-      "current_players": 24547,
-      "current_vs_30d_pct": 41.281600873002525,
+      "current_players": 28353,
+      "current_vs_30d_pct": 63.187242007261204,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 17374.52,
@@ -8645,7 +8717,7 @@
         "维护": 1
       },
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 137,
         "last_30d": 3,
         "last_90d": 4,
@@ -8669,10 +8741,6 @@
         "update_interval_median_days": 7.5,
         "update_interval_n": 10,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 2
-          },
           {
             "month": "2026-02",
             "count": 8
@@ -8716,6 +8784,10 @@
           {
             "month": "2026-12",
             "count": 3
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -8754,13 +8826,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 24547
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 28353
         }
       ],
       "observation": {
-        "days": 7,
+        "days": 8,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": 6.14,
+        "latest_change_pct": 15.5,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -8768,7 +8845,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 7/14 天"
+        "status_text": "观察中 8/14 天"
       },
       "event_study": {
         "ready": false,
@@ -8783,12 +8860,12 @@
       "short_name": "Rust",
       "track": "生存建造",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 53706
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 58517
       },
-      "current_players": 53706,
-      "current_vs_30d_pct": -32.593771732785385,
+      "current_players": 58517,
+      "current_vs_30d_pct": -26.555501070409303,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 79675.13,
@@ -9213,18 +9290,18 @@
         "活动": 1
       },
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 972,
         "last_30d": 2,
         "last_90d": 4,
-        "last_12m": 15,
+        "last_12m": 14,
         "category_counts_90d": {
           "其他": 2,
           "活动": 2
         },
         "category_counts_12m": {
           "其他": 8,
-          "活动": 4,
+          "活动": 3,
           "版本更新": 3
         },
         "updates_90d": 0,
@@ -9234,10 +9311,6 @@
         "update_interval_median_days": null,
         "update_interval_n": 0,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 2
-          },
           {
             "month": "2026-02",
             "count": 1
@@ -9281,6 +9354,10 @@
           {
             "month": "2026-12",
             "count": 2
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -9329,13 +9406,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 53706
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 58517
         }
       ],
       "observation": {
-        "days": 9,
+        "days": 10,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": -6.95,
+        "latest_change_pct": 8.96,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -9343,7 +9425,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 9/14 天"
+        "status_text": "观察中 10/14 天"
       },
       "event_study": {
         "ready": false,
@@ -9358,12 +9440,12 @@
       "short_name": "Valheim",
       "track": "生存建造",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 18235
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 16920
       },
-      "current_players": 18235,
-      "current_vs_30d_pct": -26.08368372815496,
+      "current_players": 16920,
+      "current_vs_30d_pct": -31.414089864567153,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 24669.79,
@@ -9793,7 +9875,7 @@
         "其他": 1
       },
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 206,
         "last_30d": 1,
         "last_90d": 8,
@@ -9813,10 +9895,6 @@
         "update_interval_median_days": 10.0,
         "update_interval_n": 12,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 1
-          },
           {
             "month": "2026-02",
             "count": 3
@@ -9860,6 +9938,10 @@
           {
             "month": "2026-12",
             "count": 1
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -9898,13 +9980,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 18235
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 16920
         }
       ],
       "observation": {
-        "days": 7,
+        "days": 8,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": 4.21,
+        "latest_change_pct": -7.21,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -9912,7 +9999,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 7/14 天"
+        "status_text": "观察中 8/14 天"
       },
       "event_study": {
         "ready": false,
@@ -9927,12 +10014,12 @@
       "short_name": "Palworld",
       "track": "生存建造",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 44390
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 50670
       },
-      "current_players": 44390,
-      "current_vs_30d_pct": 33.409911043028686,
+      "current_players": 50670,
+      "current_vs_30d_pct": 52.28385205114356,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 33273.39,
@@ -10358,7 +10445,7 @@
         "赛事": 1
       },
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 129,
         "last_30d": 6,
         "last_90d": 10,
@@ -10382,10 +10469,6 @@
         "update_interval_median_days": 37.0,
         "update_interval_n": 5,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 2
-          },
           {
             "month": "2026-02",
             "count": 1
@@ -10429,6 +10512,10 @@
           {
             "month": "2026-12",
             "count": 6
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -10467,13 +10554,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 44390
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 50670
         }
       ],
       "observation": {
-        "days": 7,
+        "days": 8,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": 2.09,
+        "latest_change_pct": 14.15,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -10481,7 +10573,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 7/14 天"
+        "status_text": "观察中 8/14 天"
       },
       "event_study": {
         "ready": false,
@@ -10496,12 +10588,12 @@
       "short_name": "7DTD",
       "track": "生存建造",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 17583
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 19628
       },
-      "current_players": 17583,
-      "current_vs_30d_pct": -3.4465034982315346,
+      "current_players": 19628,
+      "current_vs_30d_pct": 7.7832013499807395,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 18210.63,
@@ -10928,16 +11020,16 @@
           "matched_term": null
         }
       ],
-      "update_news_30d": 3,
+      "update_news_30d": 2,
       "signal_counts_30d": {
-        "版本更新": 2,
         "其他": 1,
-        "反作弊": 1
+        "反作弊": 1,
+        "版本更新": 1
       },
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 477,
-        "last_30d": 4,
+        "last_30d": 3,
         "last_90d": 8,
         "last_12m": 30,
         "category_counts_90d": {
@@ -10958,10 +11050,6 @@
         "update_interval_median_days": 19.0,
         "update_interval_n": 14,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 3
-          },
           {
             "month": "2026-02",
             "count": 1
@@ -11005,6 +11093,10 @@
           {
             "month": "2026-12",
             "count": 4
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -11043,13 +11135,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 17583
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 19628
         }
       ],
       "observation": {
-        "days": 7,
+        "days": 8,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": 4.02,
+        "latest_change_pct": 11.63,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -11057,7 +11154,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 7/14 天"
+        "status_text": "观察中 8/14 天"
       },
       "event_study": {
         "ready": false,
@@ -11072,12 +11169,12 @@
       "short_name": "Project Zomboid",
       "track": "生存建造",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 33230
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 33599
       },
-      "current_players": 33230,
-      "current_vs_30d_pct": 0.854945215703018,
+      "current_players": 33599,
+      "current_vs_30d_pct": 1.9748812609812205,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 32948.31,
@@ -11520,7 +11617,7 @@
         "赛事": 1
       },
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 588,
         "last_30d": 7,
         "last_90d": 13,
@@ -11544,10 +11641,6 @@
         "update_interval_median_days": 6.0,
         "update_interval_n": 29,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 1
-          },
           {
             "month": "2026-02",
             "count": 3
@@ -11591,6 +11684,10 @@
           {
             "month": "2026-12",
             "count": 7
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -11629,13 +11726,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 33230
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 33599
         }
       ],
       "observation": {
-        "days": 7,
+        "days": 8,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": 3.41,
+        "latest_change_pct": 1.11,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -11643,7 +11745,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 7/14 天"
+        "status_text": "观察中 8/14 天"
       },
       "event_study": {
         "ready": false,
@@ -11658,12 +11760,12 @@
       "short_name": "DRG",
       "track": "合作/长线独立",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 6870
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 8072
       },
-      "current_players": 6870,
-      "current_vs_30d_pct": -27.318738541063848,
+      "current_players": 8072,
+      "current_vs_30d_pct": -14.602162664260177,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 9452.23,
@@ -12092,7 +12194,7 @@
         "其他": 1
       },
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 510,
         "last_30d": 5,
         "last_90d": 12,
@@ -12114,10 +12216,6 @@
         "update_interval_median_days": 12.5,
         "update_interval_n": 8,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 4
-          },
           {
             "month": "2026-02",
             "count": 7
@@ -12161,6 +12259,10 @@
           {
             "month": "2026-12",
             "count": 5
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -12199,13 +12301,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 6870
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 8072
         }
       ],
       "observation": {
-        "days": 7,
+        "days": 8,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": 7.36,
+        "latest_change_pct": 17.5,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -12213,7 +12320,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 7/14 天"
+        "status_text": "观察中 8/14 天"
       },
       "event_study": {
         "ready": false,
@@ -12228,12 +12335,12 @@
       "short_name": "Sea of Thieves",
       "track": "合作/长线独立",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 4323
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 4146
       },
-      "current_players": 4323,
-      "current_vs_30d_pct": 6.3607309194064765,
+      "current_players": 4146,
+      "current_vs_30d_pct": 2.005919590992189,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 4064.47,
@@ -12667,7 +12774,7 @@
         "版本更新": 2
       },
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 369,
         "last_30d": 4,
         "last_90d": 10,
@@ -12689,10 +12796,6 @@
         "update_interval_median_days": 14.0,
         "update_interval_n": 19,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 6
-          },
           {
             "month": "2026-02",
             "count": 3
@@ -12736,6 +12839,10 @@
           {
             "month": "2026-12",
             "count": 4
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -12774,13 +12881,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 4323
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 4146
         }
       ],
       "observation": {
-        "days": 7,
+        "days": 8,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": 2.01,
+        "latest_change_pct": -4.09,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -12788,7 +12900,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 7/14 天"
+        "status_text": "观察中 8/14 天"
       },
       "event_study": {
         "ready": false,
@@ -12803,12 +12915,12 @@
       "short_name": "Dead by Daylight",
       "track": "合作/长线独立",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 37000
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 37796
       },
-      "current_players": 37000,
-      "current_vs_30d_pct": -14.653311370785449,
+      "current_players": 37796,
+      "current_vs_30d_pct": -12.81720423162721,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 43352.59,
@@ -13251,7 +13363,7 @@
         "活动": 1
       },
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 956,
         "last_30d": 4,
         "last_90d": 19,
@@ -13274,10 +13386,6 @@
         "update_interval_median_days": 7.0,
         "update_interval_n": 39,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 5
-          },
           {
             "month": "2026-02",
             "count": 8
@@ -13321,6 +13429,10 @@
           {
             "month": "2026-12",
             "count": 5
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -13359,13 +13471,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 37000
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 37796
         }
       ],
       "observation": {
-        "days": 7,
+        "days": 8,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": 2.85,
+        "latest_change_pct": 2.15,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -13373,7 +13490,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 7/14 天"
+        "status_text": "观察中 8/14 天"
       },
       "event_study": {
         "ready": false,
@@ -13388,12 +13505,12 @@
       "short_name": "Stardew Valley",
       "track": "合作/长线独立",
       "snapshot": {
-        "snapshot_date": "2026-12-31",
-        "captured_at": "2026-12-31T06:20:24+00:00",
-        "player_count": 56639
+        "snapshot_date": "2027-01-01",
+        "captured_at": "2027-01-01T06:53:55+00:00",
+        "player_count": 65889
       },
-      "current_players": 56639,
-      "current_vs_30d_pct": 23.27654110912105,
+      "current_players": 65889,
+      "current_vs_30d_pct": 43.40945315310787,
       "last_30_days": {
         "period": "Last 30 Days",
         "avg_players": 45944.67,
@@ -13831,7 +13948,7 @@
       "update_news_30d": 0,
       "signal_counts_30d": {},
       "cadence": {
-        "reference_date": "2026-12-31",
+        "reference_date": "2027-01-01",
         "news_total": 75,
         "last_30d": 0,
         "last_90d": 1,
@@ -13850,10 +13967,6 @@
         "update_interval_median_days": null,
         "update_interval_n": 0,
         "monthly_counts_12m": [
-          {
-            "month": "2026-01",
-            "count": 0
-          },
           {
             "month": "2026-02",
             "count": 1
@@ -13897,6 +14010,10 @@
           {
             "month": "2026-12",
             "count": 0
+          },
+          {
+            "month": "2027-01",
+            "count": 0
           }
         ]
       },
@@ -13935,13 +14052,18 @@
           "snapshot_date": "2026-12-31",
           "captured_at": "2026-12-31T06:20:24+00:00",
           "player_count": 56639
+        },
+        {
+          "snapshot_date": "2027-01-01",
+          "captured_at": "2027-01-01T06:53:55+00:00",
+          "player_count": 65889
         }
       ],
       "observation": {
-        "days": 7,
+        "days": 8,
         "needed": 14,
         "ready": false,
-        "latest_change_pct": -0.9,
+        "latest_change_pct": 16.33,
         "observing": true,
         "avg_7d": null,
         "baseline": null,
@@ -13949,7 +14071,7 @@
         "ratio": null,
         "z": null,
         "anomaly": false,
-        "status_text": "观察中 7/14 天"
+        "status_text": "观察中 8/14 天"
       },
       "event_study": {
         "ready": false,
@@ -13965,19 +14087,19 @@
     "生存建造",
     "合作/长线独立"
   ],
-  "cadence_reference_date": "2026-12-31",
+  "cadence_reference_date": "2027-01-01",
   "stats": {
     "games": 24,
     "tracks": 5,
-    "official_snapshots": 183,
-    "news_items": 13663,
-    "news_last_30d": 133,
-    "news_last_90d": 380,
-    "news_last_12m": 1632,
-    "latest_snapshot_date": "2026-12-31",
+    "official_snapshots": 207,
+    "news_items": 13664,
+    "news_last_30d": 127,
+    "news_last_90d": 379,
+    "news_last_12m": 1630,
+    "latest_snapshot_date": "2027-01-01",
     "first_news_date": "2012-06-01",
-    "latest_news_date": "2026-12-31",
-    "tracked_days_max": 10,
+    "latest_news_date": "2027-01-01",
+    "tracked_days_max": 11,
     "games_observing": 24,
     "freshness_days": 0
   },
@@ -14007,7 +14129,7 @@
     },
     {
       "item": "最新快照日期",
-      "value": "2026-12-31",
+      "value": "2027-01-01",
       "expect": "不晚于今天",
       "ok": true
     },
@@ -14019,7 +14141,7 @@
     },
     {
       "item": "公告归档总量",
-      "value": "13,663 条",
+      "value": "13,664 条",
       "expect": "每款游戏均有公告",
       "ok": true
     },
@@ -14031,7 +14153,7 @@
     },
     {
       "item": "公告历史跨度",
-      "value": "2012-06-01 — 2026-12-31",
+      "value": "2012-06-01 — 2027-01-01",
       "expect": "覆盖多年历史",
       "ok": true
     },
@@ -14043,7 +14165,7 @@
     },
     {
       "item": "每款游戏快照天数",
-      "value": "最少 7 / 最多 10 天",
+      "value": "最少 8 / 最多 11 天",
       "expect": "≥ 1 天",
       "ok": true
     },
