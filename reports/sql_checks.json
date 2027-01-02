@@ -4,24 +4,24 @@
     "preview": [
       {
         "short_name": "CS2",
-        "snapshot_date": "2027-01-01",
-        "player_count": 613174,
-        "prev_players": 562593,
-        "pct_change": 8.99
-      },
-      {
-        "short_name": "PUBG",
-        "snapshot_date": "2027-01-01",
-        "player_count": 456253,
-        "prev_players": 312689,
-        "pct_change": 45.91
+        "snapshot_date": "2027-01-02",
+        "player_count": 585452,
+        "prev_players": 613174,
+        "pct_change": -4.52
       },
       {
         "short_name": "Dota 2",
-        "snapshot_date": "2027-01-01",
-        "player_count": 406258,
-        "prev_players": 405321,
-        "pct_change": 0.23
+        "snapshot_date": "2027-01-02",
+        "player_count": 445089,
+        "prev_players": 406258,
+        "pct_change": 9.56
+      },
+      {
+        "short_name": "PUBG",
+        "snapshot_date": "2027-01-02",
+        "player_count": 374032,
+        "prev_players": 456253,
+        "pct_change": -18.02
       }
     ]
   },
@@ -30,26 +30,26 @@
     "preview": [
       {
         "short_name": "Apex",
-        "snapshot_days": 11,
+        "snapshot_days": 12,
         "first_date": "2026-12-22",
-        "last_date": "2027-01-01"
+        "last_date": "2027-01-02"
       },
       {
         "short_name": "CS2",
-        "snapshot_days": 11,
+        "snapshot_days": 12,
         "first_date": "2026-12-22",
-        "last_date": "2027-01-01"
+        "last_date": "2027-01-02"
       },
       {
         "short_name": "Dota 2",
-        "snapshot_days": 11,
+        "snapshot_days": 12,
         "first_date": "2026-12-22",
-        "last_date": "2027-01-01"
+        "last_date": "2027-01-02"
       }
     ]
   },
   "snapshot_totals_by_day": {
-    "rows": 11,
+    "rows": 12,
     "preview": [
       {
         "snapshot_date": "2026-12-22",
@@ -196,7 +196,7 @@
     ]
   },
   "snapshot_history_cs2": {
-    "rows": 11,
+    "rows": 12,
     "preview": [
       {
         "snapshot_date": "2026-12-22",
@@ -243,7 +243,7 @@
     "preview": [
       {
         "month": "2026-01",
-        "news_items": 100,
+        "news_items": 99,
         "update_keyword_items": 68
       },
       {
